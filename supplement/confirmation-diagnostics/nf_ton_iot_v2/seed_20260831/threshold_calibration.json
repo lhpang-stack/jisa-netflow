@@ -1,0 +1,527 @@
+{
+  "domain": "nf_ton_iot_v2",
+  "seed": 20260831,
+  "role": "threshold_calibration",
+  "normal_frequency_available": true,
+  "source_row_id_sha256": "27a18b4b4fde25c36368e6e9adcaf643b486433775709edef15c99a828e29cdd",
+  "models": {
+    "ordinary": {
+      "score_origin": "post-review replay of archived fit decisions",
+      "all_checked_historical_summaries_exact": true,
+      "historical_cutoff_recovery": {
+        "fixed_fpr_1pct": true,
+        "fixed_fpr_5pct": true
+      },
+      "thresholds": {
+        "1pct": 0.035782162100076675,
+        "5pct": 0.008565874770283699
+      },
+      "normal_tail": {
+        "normal_records": 15000,
+        "unique_observed_signatures": 14652,
+        "sum_of_weights": {
+          "role_records": 15000.0,
+          "equal_observed_signatures": 14652.0,
+          "source_occurrences_of_observed_signatures": 38574.0
+        },
+        "tail": [
+          {
+            "calibration_quantile": 0.5,
+            "cutoff": 4.9013215175364166e-05,
+            "calibration_survival": 0.5,
+            "survival": {
+              "role_records": 0.5,
+              "equal_observed_signatures": 0.5011602511602512,
+              "source_occurrences_of_observed_signatures": 0.43954477108933476
+            }
+          },
+          {
+            "calibration_quantile": 0.75,
+            "cutoff": 0.00058408931363374,
+            "calibration_survival": 0.25,
+            "survival": {
+              "role_records": 0.25,
+              "equal_observed_signatures": 0.2547092547092547,
+              "source_occurrences_of_observed_signatures": 0.12456576968942812
+            }
+          },
+          {
+            "calibration_quantile": 0.9,
+            "cutoff": 0.004136283881962299,
+            "calibration_survival": 0.1,
+            "survival": {
+              "role_records": 0.1,
+              "equal_observed_signatures": 0.10217035217035217,
+              "source_occurrences_of_observed_signatures": 0.044667392544200754
+            }
+          },
+          {
+            "calibration_quantile": 0.925,
+            "cutoff": 0.005400489084422588,
+            "calibration_survival": 0.075,
+            "survival": {
+              "role_records": 0.075,
+              "equal_observed_signatures": 0.07671307671307671,
+              "source_occurrences_of_observed_signatures": 0.0305387048270856
+            }
+          },
+          {
+            "calibration_quantile": 0.95,
+            "cutoff": 0.008565874770283699,
+            "calibration_survival": 0.05,
+            "survival": {
+              "role_records": 0.05,
+              "equal_observed_signatures": 0.05111930111930112,
+              "source_occurrences_of_observed_signatures": 0.020117177373360294
+            }
+          },
+          {
+            "calibration_quantile": 0.975,
+            "cutoff": 0.01822291687130928,
+            "calibration_survival": 0.025,
+            "survival": {
+              "role_records": 0.025,
+              "equal_observed_signatures": 0.025525525525525526,
+              "source_occurrences_of_observed_signatures": 0.00990304350080365
+            }
+          },
+          {
+            "calibration_quantile": 0.985,
+            "cutoff": 0.028150441125035286,
+            "calibration_survival": 0.015,
+            "survival": {
+              "role_records": 0.015,
+              "equal_observed_signatures": 0.015288015288015287,
+              "source_occurrences_of_observed_signatures": 0.005962565458599057
+            }
+          },
+          {
+            "calibration_quantile": 0.99,
+            "cutoff": 0.035782162100076675,
+            "calibration_survival": 0.01,
+            "survival": {
+              "role_records": 0.01,
+              "equal_observed_signatures": 0.01016926016926017,
+              "source_occurrences_of_observed_signatures": 0.003992326437496759
+            }
+          },
+          {
+            "calibration_quantile": 0.9925,
+            "cutoff": 0.041439514607191086,
+            "calibration_survival": 0.007533333333333334,
+            "survival": {
+              "role_records": 0.007533333333333334,
+              "equal_observed_signatures": 0.007644007644007644,
+              "source_occurrences_of_observed_signatures": 0.0029812827292995283
+            }
+          },
+          {
+            "calibration_quantile": 0.995,
+            "cutoff": 0.05372122675180435,
+            "calibration_survival": 0.005,
+            "survival": {
+              "role_records": 0.005,
+              "equal_observed_signatures": 0.005050505050505051,
+              "source_occurrences_of_observed_signatures": 0.0019961632187483797
+            }
+          },
+          {
+            "calibration_quantile": 0.9975,
+            "cutoff": 0.07443186640739441,
+            "calibration_survival": 0.002533333333333333,
+            "survival": {
+              "role_records": 0.002533333333333333,
+              "equal_observed_signatures": 0.0025252525252525255,
+              "source_occurrences_of_observed_signatures": 0.0010369679058433142
+            }
+          },
+          {
+            "calibration_quantile": 0.999,
+            "cutoff": 0.10200586915016174,
+            "calibration_survival": 0.001,
+            "survival": {
+              "role_records": 0.001,
+              "equal_observed_signatures": 0.0010237510237510238,
+              "source_occurrences_of_observed_signatures": 0.0003888629646912428
+            }
+          }
+        ]
+      },
+      "by_cohort": {
+        "all": {
+          "normal_retained": 15000,
+          "normal_eligible": 15000,
+          "attack_retained": 0,
+          "attack_eligible": 0,
+          "families": {},
+          "fixed": {
+            "1pct": {
+              "fp": 150,
+              "tn": 14850,
+              "tp": 0,
+              "fn": 0,
+              "fpr": 0.01,
+              "recall": null
+            },
+            "5pct": {
+              "fp": 750,
+              "tn": 14250,
+              "tp": 0,
+              "fn": 0,
+              "fpr": 0.05,
+              "recall": null
+            }
+          },
+          "macro_1pct_over_represented_families": null,
+          "families_represented": 0
+        }
+      }
+    },
+    "rf": {
+      "score_origin": "post-review replay of archived fit decisions",
+      "all_checked_historical_summaries_exact": true,
+      "historical_cutoff_recovery": {
+        "fixed_fpr_1pct": true,
+        "fixed_fpr_5pct": true
+      },
+      "thresholds": {
+        "1pct": 0.11154849082231522,
+        "5pct": 0.02696194499731064
+      },
+      "normal_tail": {
+        "normal_records": 15000,
+        "unique_observed_signatures": 14652,
+        "sum_of_weights": {
+          "role_records": 15000.0,
+          "equal_observed_signatures": 14652.0,
+          "source_occurrences_of_observed_signatures": 38574.0
+        },
+        "tail": [
+          {
+            "calibration_quantile": 0.5,
+            "cutoff": 0.00011452731268946081,
+            "calibration_survival": 0.5,
+            "survival": {
+              "role_records": 0.5,
+              "equal_observed_signatures": 0.5026617526617526,
+              "source_occurrences_of_observed_signatures": 0.42028309223829524
+            }
+          },
+          {
+            "calibration_quantile": 0.75,
+            "cutoff": 0.001146384864114225,
+            "calibration_survival": 0.25,
+            "survival": {
+              "role_records": 0.25,
+              "equal_observed_signatures": 0.2547092547092547,
+              "source_occurrences_of_observed_signatures": 0.12433245191061337
+            }
+          },
+          {
+            "calibration_quantile": 0.9,
+            "cutoff": 0.009742549620568752,
+            "calibration_survival": 0.1,
+            "survival": {
+              "role_records": 0.1,
+              "equal_observed_signatures": 0.10223860223860223,
+              "source_occurrences_of_observed_signatures": 0.040675066106703996
+            }
+          },
+          {
+            "calibration_quantile": 0.925,
+            "cutoff": 0.015350916422903538,
+            "calibration_survival": 0.075,
+            "survival": {
+              "role_records": 0.075,
+              "equal_observed_signatures": 0.07671307671307671,
+              "source_occurrences_of_observed_signatures": 0.03033131124591694
+            }
+          },
+          {
+            "calibration_quantile": 0.95,
+            "cutoff": 0.02696194499731064,
+            "calibration_survival": 0.05,
+            "survival": {
+              "role_records": 0.05,
+              "equal_observed_signatures": 0.05111930111930112,
+              "source_occurrences_of_observed_signatures": 0.020039404780422047
+            }
+          },
+          {
+            "calibration_quantile": 0.975,
+            "cutoff": 0.05367881432175636,
+            "calibration_survival": 0.025,
+            "survival": {
+              "role_records": 0.025,
+              "equal_observed_signatures": 0.025525525525525526,
+              "source_occurrences_of_observed_signatures": 0.010032664489034065
+            }
+          },
+          {
+            "calibration_quantile": 0.985,
+            "cutoff": 0.08158611506223679,
+            "calibration_survival": 0.015,
+            "survival": {
+              "role_records": 0.015,
+              "equal_observed_signatures": 0.015288015288015287,
+              "source_occurrences_of_observed_signatures": 0.005884792865660808
+            }
+          },
+          {
+            "calibration_quantile": 0.99,
+            "cutoff": 0.11154849082231522,
+            "calibration_survival": 0.01,
+            "survival": {
+              "role_records": 0.01,
+              "equal_observed_signatures": 0.01016926016926017,
+              "source_occurrences_of_observed_signatures": 0.003940478042204594
+            }
+          },
+          {
+            "calibration_quantile": 0.9925,
+            "cutoff": 0.12990127503871918,
+            "calibration_survival": 0.007533333333333334,
+            "survival": {
+              "role_records": 0.007533333333333334,
+              "equal_observed_signatures": 0.007644007644007644,
+              "source_occurrences_of_observed_signatures": 0.0029812827292995283
+            }
+          },
+          {
+            "calibration_quantile": 0.995,
+            "cutoff": 0.15500293672084808,
+            "calibration_survival": 0.005,
+            "survival": {
+              "role_records": 0.005,
+              "equal_observed_signatures": 0.005050505050505051,
+              "source_occurrences_of_observed_signatures": 0.0019961632187483797
+            }
+          },
+          {
+            "calibration_quantile": 0.9975,
+            "cutoff": 0.22627609968185425,
+            "calibration_survival": 0.002533333333333333,
+            "survival": {
+              "role_records": 0.002533333333333333,
+              "equal_observed_signatures": 0.0025252525252525255,
+              "source_occurrences_of_observed_signatures": 0.0010369679058433142
+            }
+          },
+          {
+            "calibration_quantile": 0.999,
+            "cutoff": 0.3797590434551239,
+            "calibration_survival": 0.001,
+            "survival": {
+              "role_records": 0.001,
+              "equal_observed_signatures": 0.0009555009555009555,
+              "source_occurrences_of_observed_signatures": 0.0004407113599834085
+            }
+          }
+        ]
+      },
+      "by_cohort": {
+        "all": {
+          "normal_retained": 15000,
+          "normal_eligible": 15000,
+          "attack_retained": 0,
+          "attack_eligible": 0,
+          "families": {},
+          "fixed": {
+            "1pct": {
+              "fp": 150,
+              "tn": 14850,
+              "tp": 0,
+              "fn": 0,
+              "fpr": 0.01,
+              "recall": null
+            },
+            "5pct": {
+              "fp": 750,
+              "tn": 14250,
+              "tp": 0,
+              "fn": 0,
+              "fpr": 0.05,
+              "recall": null
+            }
+          },
+          "macro_1pct_over_represented_families": null,
+          "families_represented": 0
+        }
+      }
+    },
+    "hard": {
+      "score_origin": "post-review replay of archived fit decisions",
+      "all_checked_historical_summaries_exact": true,
+      "historical_cutoff_recovery": {
+        "fixed_fpr_1pct": true,
+        "fixed_fpr_5pct": true
+      },
+      "thresholds": {
+        "1pct": 0.03827785328030586,
+        "5pct": 0.009451888501644135
+      },
+      "normal_tail": {
+        "normal_records": 15000,
+        "unique_observed_signatures": 14652,
+        "sum_of_weights": {
+          "role_records": 15000.0,
+          "equal_observed_signatures": 14652.0,
+          "source_occurrences_of_observed_signatures": 38574.0
+        },
+        "tail": [
+          {
+            "calibration_quantile": 0.5,
+            "cutoff": 6.560453766724095e-05,
+            "calibration_survival": 0.5,
+            "survival": {
+              "role_records": 0.5,
+              "equal_observed_signatures": 0.5014332514332515,
+              "source_occurrences_of_observed_signatures": 0.4387411209623062
+            }
+          },
+          {
+            "calibration_quantile": 0.75,
+            "cutoff": 0.0006764241843484342,
+            "calibration_survival": 0.25,
+            "survival": {
+              "role_records": 0.25,
+              "equal_observed_signatures": 0.2547092547092547,
+              "source_occurrences_of_observed_signatures": 0.12523979882822628
+            }
+          },
+          {
+            "calibration_quantile": 0.9,
+            "cutoff": 0.006497051566839218,
+            "calibration_survival": 0.1,
+            "survival": {
+              "role_records": 0.1,
+              "equal_observed_signatures": 0.10182910182910183,
+              "source_occurrences_of_observed_signatures": 0.05353346813916109
+            }
+          },
+          {
+            "calibration_quantile": 0.925,
+            "cutoff": 0.007304716855287552,
+            "calibration_survival": 0.075,
+            "survival": {
+              "role_records": 0.075,
+              "equal_observed_signatures": 0.07664482664482665,
+              "source_occurrences_of_observed_signatures": 0.03362368434696946
+            }
+          },
+          {
+            "calibration_quantile": 0.95,
+            "cutoff": 0.009451888501644135,
+            "calibration_survival": 0.05,
+            "survival": {
+              "role_records": 0.05,
+              "equal_observed_signatures": 0.05111930111930112,
+              "source_occurrences_of_observed_signatures": 0.020402343547467207
+            }
+          },
+          {
+            "calibration_quantile": 0.975,
+            "cutoff": 0.015890704467892647,
+            "calibration_survival": 0.025,
+            "survival": {
+              "role_records": 0.025,
+              "equal_observed_signatures": 0.025525525525525526,
+              "source_occurrences_of_observed_signatures": 0.00990304350080365
+            }
+          },
+          {
+            "calibration_quantile": 0.985,
+            "cutoff": 0.026222482323646545,
+            "calibration_survival": 0.015,
+            "survival": {
+              "role_records": 0.015,
+              "equal_observed_signatures": 0.015288015288015287,
+              "source_occurrences_of_observed_signatures": 0.00591071706330689
+            }
+          },
+          {
+            "calibration_quantile": 0.99,
+            "cutoff": 0.03827785328030586,
+            "calibration_survival": 0.01,
+            "survival": {
+              "role_records": 0.01,
+              "equal_observed_signatures": 0.01016926016926017,
+              "source_occurrences_of_observed_signatures": 0.003940478042204594
+            }
+          },
+          {
+            "calibration_quantile": 0.9925,
+            "cutoff": 0.04626649618148804,
+            "calibration_survival": 0.007533333333333334,
+            "survival": {
+              "role_records": 0.007533333333333334,
+              "equal_observed_signatures": 0.007644007644007644,
+              "source_occurrences_of_observed_signatures": 0.0029812827292995283
+            }
+          },
+          {
+            "calibration_quantile": 0.995,
+            "cutoff": 0.06245805695652962,
+            "calibration_survival": 0.005,
+            "survival": {
+              "role_records": 0.005,
+              "equal_observed_signatures": 0.005050505050505051,
+              "source_occurrences_of_observed_signatures": 0.0019961632187483797
+            }
+          },
+          {
+            "calibration_quantile": 0.9975,
+            "cutoff": 0.07843802124261856,
+            "calibration_survival": 0.002533333333333333,
+            "survival": {
+              "role_records": 0.002533333333333333,
+              "equal_observed_signatures": 0.0025252525252525255,
+              "source_occurrences_of_observed_signatures": 0.0010369679058433142
+            }
+          },
+          {
+            "calibration_quantile": 0.999,
+            "cutoff": 0.106607586145401,
+            "calibration_survival": 0.001,
+            "survival": {
+              "role_records": 0.001,
+              "equal_observed_signatures": 0.0009555009555009555,
+              "source_occurrences_of_observed_signatures": 0.0004407113599834085
+            }
+          }
+        ]
+      },
+      "by_cohort": {
+        "all": {
+          "normal_retained": 15000,
+          "normal_eligible": 15000,
+          "attack_retained": 0,
+          "attack_eligible": 0,
+          "families": {},
+          "fixed": {
+            "1pct": {
+              "fp": 150,
+              "tn": 14850,
+              "tp": 0,
+              "fn": 0,
+              "fpr": 0.01,
+              "recall": null
+            },
+            "5pct": {
+              "fp": 750,
+              "tn": 14250,
+              "tp": 0,
+              "fn": 0,
+              "fpr": 0.05,
+              "recall": null
+            }
+          },
+          "macro_1pct_over_represented_families": null,
+          "families_represented": 0
+        }
+      }
+    }
+  },
+  "model_selection_sha256": "a61f750922edcb25f726861a8a9e7102c0ffbd60a94352ff46e18ab7125695fd",
+  "provenance": "historical selected fit reconstruction, per-method and per-role verification recorded"
+}

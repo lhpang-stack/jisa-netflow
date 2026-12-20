@@ -1,0 +1,8 @@
+\section{Conclusion}
+\label{sec:conclusion}
+
+Placing the floor on group importance before distributing it across encoded columns restores the intended importance mass in our implementation. That identity survives a change in encoding width. For a mixed loss, the ordinary mean-squared-error term still depends on width.
+
+The clearest evidence for assigning importance to particular groups came from hard selection in CSE and UNSW. Shuffling continuous weights yielded smaller and less consistent differences, and in ToN an ordinary AE scored with RF weights exceeded the jointly trained GC-FIW detector. These comparisons narrow the claim about RF guidance to the allocation, domain and operating point tested.
+
+The verification also identifies two choices that change the meaning of a detection result. A new source signature can reproduce an earlier detector input, particularly after projection onto a small support. And the same frozen threshold on the same ToN normal scores exceeded its nominal false-positive budget when each pattern counted once, but fell below that budget when patterns counted by source frequency. Reporting the input representation, retained population and realized FPR makes these differences visible.

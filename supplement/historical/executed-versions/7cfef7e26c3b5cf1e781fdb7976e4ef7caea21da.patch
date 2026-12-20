@@ -1,0 +1,312 @@
+diff --git a/README.md b/README.md
+index 0106f79..072201f 100644
+--- a/README.md
++++ b/README.md
+@@ -8,10 +8,8 @@
+ 条件。完整范围见`docs/empirical_mechanism_study_scope.md`，主协议见
+ `docs/experimental_protocol.md`。
+ 
+-实验与两主域独立确认现已闭环并由标签 `archive-confirmation-20260830` 冻结。当前进入有
+-边界的论文前置证据定稿阶段，只整理冻结结果、主张、表图规格和论文骨架，不运行新实验、
+-不重评分或改变统计口径。入口见 `paper_preparation/README.md`。5G-NIDD与跨域迁移只保留
+-为闭环后的扩展接口。项目遵循以下原则：
++当前里程碑是冻结两主域独立确认协议，并把已有四域五种子探索、机制审计和复现工程收束
++为完整科研闭环。5G-NIDD与跨域迁移只保留为闭环后的扩展接口。项目遵循以下原则：
+ 
+ - 原始数据、处理后数据、代码和实验结果分层存放；原始数据不进入 Git。
+ - 官方测试集只用于最终评估，不参与预处理拟合、特征权重估计、阈值选择或超参数选择。
+@@ -28,8 +26,6 @@
+ │   ├── raw/                 # 原始数据或本地软链接，不进入 Git
+ │   └── processed/           # 可再生成的数组、预处理器和元数据
+ ├── docs/                    # 实验协议、决策记录与数据说明
+-├── paper_preparation/       # 冻结证据到论文表图和TeX正文的前置输入
+-├── research_materials/      # 本地论文与官方数据包，整体不进入Git
+ ├── results/                 # 指标、图表和实验日志，不进入 Git
+ ├── src/fiwae/               # 可复用 Python 包
+ └── tests/                   # 数据契约和防泄漏测试
+@@ -233,22 +229,21 @@ pytest
+ 
+ ## 当前状态
+ 
+-- 决策0064已关闭实验调整并归档当前主线；项目暂停，不自动启动报告或新实验；
+ - 决策0056已停止继续搜索RF静态统计身份和新AE候选，主线转为低误报机制实证研究；
+ - 普通AE、GC-FIW、硬筛选AE及描述性软硬策略已冻结为核心研究对象；
+ - 四域五种子与既有测试轨属于探索证据，不能改称独立确认；
+-- CSE-CIC-IDS2018与ToN-IoT的独立确认集、一次性评分和完整性复核均已完成；
++- CSE-CIC-IDS2018与ToN-IoT固定为未来两个主确认域，确认集尚未生成；
+ - 两域模式隔离容量审计已通过：CSE/ToN分别有18,287,568/15,851,063条可用记录，
+   均能支持每攻击类别200个不重复新模式和至少20,000个新正常模式；
+ - 核心三方法两域五种子的冻结工件30/30完整，统一清单、三遍流式生成守卫与只读评分
+   核心已通过合成测试；首次正式`prepare`因CSE Web攻击类别冲突容量不足而在物化/评分前
+   失败关闭；决策0061的语义家族协议又因冻结800个Web并集候选中仅118个对其他攻击类别
+-  封闭而在物化前停止；0062精确容量审计和0063唯一候选覆盖修正随后完成最终确认闭环。
++  封闭而在物化前停止，确认数据和模型分数仍未生成。
+ - 已完成四个 NetFlow v2 数据集的流式审计、模式隔离角色划分和无泄漏预处理。
+ - 已完成普通 AE 与 FIW-AE 的四域、五随机种子配对实验；FIW-AE 在四域的严格低误报率召回均获得正向配对差值。
+ - 已完成 Isolation Forest、PCA 重构和线性 One-Class SVM 的四域、五随机种子比较。
+ - 已完成语义特征筛选 AE 的四域、五随机种子机制消融。
+-- 四域旧测试轨仍只作探索证据；0063两主域未用来源行/模式结果单独构成独立确认层。
++- 当前结果属于固定样本角色上的探索性证据，尚未作为独立确认性结论。
+ - 已完成开发验证轨的 M1/M2 可证伪寻向：M2 与当前 M1 定义均未通过预注册闸门，现已停止扩量。
+ - 已完成语义残差专家两域单种子寻向：八项闸门通过七项，但未优于更简单的 M1 仅评分对照，已停止扩量；尚未形成正式论文方法。
+ 
+@@ -286,13 +281,6 @@ pytest
+ 最终候选覆盖修正与确认生成顺序见
+ [`docs/decisions/0063-final-semantic-family-confirmation-prepare.md`](docs/decisions/0063-final-semantic-family-confirmation-prepare.md)
+ 和[`docs/confirmation_v3_preregistration.md`](docs/confirmation_v3_preregistration.md)。
+-0063确认数据已成功封存并通过独立复核，证据见
+-[`docs/confirmation_v3_prepare_review_findings.md`](docs/confirmation_v3_prepare_review_findings.md)；
+-唯一评分现已完成，主结果见
+-[`docs/confirmation_v3_score_findings.md`](docs/confirmation_v3_score_findings.md)。
+-最终暂停边界与本机工件哈希见
+-[`docs/final_mainline_archive_manifest.md`](docs/final_mainline_archive_manifest.md)和
+-[`docs/decisions/0064-close-experiments-and-archive-mainline.md`](docs/decisions/0064-close-experiments-and-archive-mainline.md)。
+ 当前 M3 CPU/MPS 短时资源基准与默认设备选择见
+ [`docs/compute_resource_findings.md`](docs/compute_resource_findings.md)。
+ 双层语义组门控候选方法、退化风险和最小可证伪原型见
+diff --git a/src/fiwae/confirmation_pipeline.py b/src/fiwae/confirmation_pipeline.py
+index 7d207bb..72adc06 100644
+--- a/src/fiwae/confirmation_pipeline.py
++++ b/src/fiwae/confirmation_pipeline.py
+@@ -185,14 +185,6 @@ def _load_bound_artifact_manifest(config: ConfirmationConfig) -> dict[str, Any]:
+     return manifest
+ 
+ 
+-def _mark_confirmation_data_materialized(record: dict[str, Any]) -> dict[str, Any]:
+-    return {**record, "confirmation_data_materialized": True}
+-
+-
+-def _portable_string_array(series: pd.Series) -> np.ndarray:
+-    return series.astype(str).to_numpy(dtype=np.str_)
+-
+-
+ def prepare_confirmation_data(
+     config: ConfirmationConfig, *, config_path: Path, project_root: Path
+ ) -> dict[str, Any]:
+@@ -234,8 +226,7 @@ def prepare_confirmation_data(
+             source_attacks_by_family=spec.source_attacks_by_family,
+         )
+         dataset_manifests.append(
+-            _mark_confirmation_data_materialized(
+-                {
++            {
+                 **selection_manifest,
+                 **materialized,
+                 "output": str(config.confirmation_data_dir / data_path.name),
+@@ -243,8 +234,7 @@ def prepare_confirmation_data(
+                 "selection_sha256": sha256(selection_path),
+                 "grouped_roles_sha256": sha256(grouped),
+                 "grouping_sha256": sha256(grouping),
+-                }
+-            )
++            }
+         )
+     manifest = {
+         "purpose": "sealed_independent_confirmation_data",
+@@ -255,7 +245,6 @@ def prepare_confirmation_data(
+         "source_audit_sha256": sha256(config.source_audit),
+         "artifact_manifest_sha256": config.artifact_manifest_sha256,
+         "model_scores_loaded": False,
+-        "confirmation_data_materialized": True,
+         "datasets": dataset_manifests,
+     }
+     manifest_path = staging / "confirmation_data_manifest.json"
+@@ -376,11 +365,11 @@ def score_confirmation_data(
+             batch_size=config.score_batch_size,
+         )
+         labels = frame["Label"].to_numpy(dtype=np.int64)
+-        attacks = _portable_string_array(frame["Attack"])
++        attacks = frame["Attack"].astype(str).to_numpy()
+         score_arrays: dict[str, np.ndarray] = {
+             "labels": labels,
+             "attacks": attacks,
+-            "raw_attacks": _portable_string_array(frame["RawAttack"]),
++            "raw_attacks": frame["RawAttack"].astype(str).to_numpy(),
+             "source_row_index": frame["source_row_index"].to_numpy(dtype=np.int64),
+         }
+         model_reports = []
+diff --git a/tests/test_confirmation_pipeline.py b/tests/test_confirmation_pipeline.py
+index 6fcf8f6..b777d73 100644
+--- a/tests/test_confirmation_pipeline.py
++++ b/tests/test_confirmation_pipeline.py
+@@ -1,35 +1,18 @@
+ from pathlib import Path
+ 
+ import numpy as np
+-import pandas as pd
+ import pytest
+ 
+ from fiwae.confirmation_pipeline import (
+     FROZEN_ARTIFACT_MANIFEST_SHA256,
+     FROZEN_CANDIDATE_LIMIT_OVERRIDES,
+     FROZEN_FAMILIES,
+-    _mark_confirmation_data_materialized,
+     _model_metrics,
+     _paired_summary,
+-    _portable_string_array,
+     load_confirmation_config,
+ )
+ 
+ 
+-def test_materialization_marker_overrides_selection_stage_flag() -> None:
+-    marked = _mark_confirmation_data_materialized(
+-        {"dataset_id": "demo", "confirmation_data_materialized": False}
+-    )
+-
+-    assert marked == {"dataset_id": "demo", "confirmation_data_materialized": True}
+-
+-
+-def test_score_string_arrays_do_not_require_pickle() -> None:
+-    values = _portable_string_array(pd.Series(["Web application", "ddos"]))
+-
+-    assert values.dtype.kind == "U"
+-
+-
+ def test_confirmation_config_is_bound_to_decision_and_quotas(tmp_path: Path) -> None:
+     config = tmp_path / "confirmation.toml"
+     cse_families = ",\n".join(
+diff --git a/tests/test_feature_importance.py b/tests/test_feature_importance.py
+index 99d9a0c..33d4166 100644
+--- a/tests/test_feature_importance.py
++++ b/tests/test_feature_importance.py
+@@ -1,5 +1,4 @@
+ import numpy as np
+-import pytest
+ 
+ from fiwae.feature_importance import (
+     _semantic_weights,
+@@ -84,30 +83,3 @@ def test_top_feature_selection_preserves_group_dimensions() -> None:
+     )
+ 
+     assert np.array_equal(selected, np.array([1, 2, 3]))
+-
+-
+-@pytest.mark.parametrize("width", [1, 4, 8])
+-@pytest.mark.parametrize("strength", [0.0, 0.25, 0.5, 1.0])
+-def test_mixed_group_share_keeps_ordinary_mse_width_term(width, strength) -> None:
+-    """核验论文公式，不更改既有权重实现或拟合任何模型。"""
+-    groups = {"single": [0], "expanded": list(range(1, width + 1))}
+-    importance = np.array([0.5] + [0.5 / width] * width)
+-    encoded, semantic = _semantic_weights(importance, groups)
+-    mixed = blend_with_uniform(encoded, strength)
+-    share = mixed[1:].sum() / mixed.sum()
+-    expected = (1 - strength) * width / (width + 1)
+-    expected += strength * semantic["expanded"] / sum(semantic.values())
+-    assert share == pytest.approx(expected, abs=1e-7)
+-
+-
+-def test_fixed_semantic_weights_do_not_imply_mixed_encoding_invariance() -> None:
+-    shares = []
+-    for width in (4, 8):
+-        weights, _ = _semantic_weights(
+-            np.array([0.5] + [0.5 / width] * width),
+-            {"single": [0], "expanded": list(range(1, width + 1))},
+-        )
+-        mixed = blend_with_uniform(weights, 0.5)
+-        shares.append(float(mixed[1:].sum() / mixed.sum()))
+-    assert shares == pytest.approx([0.65, 25 / 36], abs=1e-7)
+-    assert shares[1] > shares[0]
+diff --git a/tests/test_jisa_revision.py b/tests/test_jisa_revision.py
+deleted file mode 100644
+index ad4f7f6..0000000
+--- a/tests/test_jisa_revision.py
++++ /dev/null
+@@ -1,74 +0,0 @@
+-"""稿件一致性检查；不拟合模型、不重算实验评分。"""
+-
+-import json
+-import re
+-import subprocess
+-import sys
+-from pathlib import Path
+-
+-ROOT = Path(__file__).resolve().parents[1]
+-MANUSCRIPT = ROOT / "manuscript_jisa"
+-
+-
+-def test_abstract_and_highlights_match_limits_and_source():
+-    main = (MANUSCRIPT / "main.tex").read_text()
+-    abstract = re.search(r"\\begin\{abstract\}\s*(.*?)\s*\\end\{abstract\}", main, re.S)[1]
+-    plain = (MANUSCRIPT / "abstract.txt").read_text().strip()
+-    assert abstract.replace(r"\%", "%") == plain
+-    assert len(plain.split()) <= 250
+-    highlights = (MANUSCRIPT / "highlights.txt").read_text().splitlines()
+-    assert 3 <= len(highlights) <= 5
+-    assert all(len(line.removeprefix("- ")) <= 85 for line in highlights)
+-
+-
+-def test_ai_statement_and_figures_are_synchronized():
+-    main = (MANUSCRIPT / "main.tex").read_text()
+-    statement = (MANUSCRIPT / "generative_ai_statement.txt").read_text().strip()
+-    assert statement in main
+-    for section in (MANUSCRIPT / "sections").glob("*.tex"):
+-        text = section.read_text()
+-        for figure in re.findall(r"\\begin\{figure\}(.*?)\\end\{figure\}", text, re.S):
+-            assert "OpenAI Codex" in figure
+-            path = re.search(r"\\includegraphics\[.*?\]\{(.*?)\}", figure)[1]
+-            assert (MANUSCRIPT / path).is_file()
+-
+-
+-def test_appendix_selected_strengths_match_archived_summaries():
+-    appendix = (MANUSCRIPT / "sections/appendix_audit.tex").read_text()
+-    grouped = {}
+-    paths = sorted(
+-        (ROOT / "results/netflow_v2_group_conserving_fiw").glob("fiw_pilot_metrics_seed_*.json")
+-    )
+-    assert len(paths) == 5
+-    for path in paths:
+-        for unit in json.loads(path.read_text()):
+-            grouped.setdefault(unit["dataset_id"], []).append(unit["selected_strength"])
+-    domains = {"bot_iot": "BoT", "cse_cic_ids2018": "CSE", "ton_iot": "ToN", "unsw_nb15": "UNSW"}
+-    for name, label in domains.items():
+-        values = grouped[f"nf_{name}_v2"]
+-        assert f"{label} & " + " & ".join(f"{value:.2f}" for value in values) in appendix
+-    assert sum(value < 1 for values in grouped.values() for value in values) == 12
+-
+-
+-def test_internal_revision_cannot_build_a_submission_package():
+-    completed = subprocess.run(
+-        [sys.executable, "paper_preparation/build_jisa_submission.py"],
+-        cwd=ROOT,
+-        capture_output=True,
+-        text=True,
+-    )
+-    assert completed.returncode != 0
+-    assert "禁止混用修订源码与旧冻结PDF" in completed.stderr
+-
+-
+-def test_all_citation_keys_resolve_and_appendix_prefix_is_not_duplicated():
+-    text = (MANUSCRIPT / "main.tex").read_text()
+-    text += "\n".join(path.read_text() for path in (MANUSCRIPT / "sections").glob("*.tex"))
+-    cited = {
+-        key.strip()
+-        for group in re.findall(r"\\cite\w*\{([^}]+)\}", text)
+-        for key in group.split(",")
+-    }
+-    listed = set(re.findall(r"@\w+\{([^,]+),", (MANUSCRIPT / "references.bib").read_text()))
+-    assert cited == listed
+-    assert r"Appendix~\ref{app:" not in text
+diff --git a/tests/test_paper_assets.py b/tests/test_paper_assets.py
+deleted file mode 100644
+index f193e9a..0000000
+--- a/tests/test_paper_assets.py
++++ /dev/null
+@@ -1,18 +0,0 @@
+-from __future__ import annotations
+-
+-import subprocess
+-import sys
+-from pathlib import Path
+-
+-
+-def test_frozen_paper_asset_inputs_are_consistent() -> None:
+-    root = Path(__file__).resolve().parents[1]
+-    completed = subprocess.run(
+-        [sys.executable, "paper_preparation/generate_assets.py", "--check-only"],
+-        cwd=root,
+-        check=False,
+-        capture_output=True,
+-        text=True,
+-    )
+-    assert completed.returncode == 0, completed.stderr
+-    assert "论文资产输入核验通过" in completed.stdout

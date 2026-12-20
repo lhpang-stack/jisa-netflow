@@ -1,0 +1,53 @@
+\section{Discussion}
+\label{sec:discussion}
+
+\subsection{The level at which feature importance is supported}
+
+Separating allocation from assignment changes the interpretation of the ordinary-AE comparison. Uniform group weighting alone accounted for a 6.80-point mean improvement in CSE and a 4.08-point improvement in ToN. The corresponding mean differences between RF and uniform weighting were 7.24 and 1.02 points, with considerable variation across fits. Hard selection yielded larger and more consistent assignment effects in CSE and UNSW, including when the group count was fixed. This supports using the ranking to retain groups in those settings. It gives weaker grounds for using RF values as precise reconstruction coefficients. In ToN, the ordinary AE already learned residuals on which the RF weights were more effective at scoring than at joint training and scoring.
+
+Development-only audits tested stronger interpretations before the paper was closed. Importance-ranked top groups were not reliably better conditional-prediction queries than 1,000 random group sets of the same size; one-sided attribution $p$ values were 0.1558, 0.1958, 0.8462, and 0.1049 in BoT, CSE, ToN, and UNSW. Separate residual-order, global-input-metric, and spectral-capacity formulations also failed their prespecified multi-domain gates. Table~\ref{tab:evidence-boundary} distinguishes the empirical support from these rejected interpretations.
+
+\begin{table}[H]
+\centering
+\caption{Evidence boundary for RF semantic importance. ``Not supported'' refers to the tested operational definition; it is not a proof that every future formulation is impossible.}
+\label{tab:evidence-boundary}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.22\textwidth}>{\raggedright\arraybackslash}p{0.15\textwidth}L@{}}
+\toprule
+Interpretation & Status & Evidence in this study \\
+\midrule
+RF-guided allocation pipelines & Supported with limits & Hard RF selection exceeded matched random supports most clearly in CSE and UNSW. Continuous RF weighting had smaller or less certain gains over shuffled weights. \\
+Continuous and hard allocation & Supported with limits & Both allocations help, but neither has a stable ordering across domains or operating points. \\
+Precise residual or global metric & Not supported & Residual-order, global-metric, and independent-capacity audits fail their prespecified multi-domain gates. \\
+Conditional-query utility & Not supported & RF top-ranked groups do not outperform equal-budget random query sets under the attribution gate. \\
+Unknown-family or cross-domain guarantee & Not established & Confirmation covers new records and patterns from pre-covered families in the same source domains. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+These negative audits constrain interpretation without identifying a unique explanation for the positive results. The tested residual, query, and metric formulations failed their gates. The remaining coarse-prior interpretation is deliberately modest and should not be read as a demonstrated causal mechanism.
+
+\subsection{Why continuous weighting and hard selection exchange order}
+
+GC-FIW retains every encoded column and reallocates both optimization and score mass. It can preserve weak complementary signals while emphasizing discriminative groups. Hard selection removes entire groups. This can reduce dilution by irrelevant or easily reconstructed dimensions, but it can also discard features needed by a particular attack family. A post hoc concentration check weakens a simple explanation for the reversals. Across seeds, the leading quarter of groups carried 59.9\%, 62.1\%, 76.8\% and 73.0\% of the floored importance mass in BoT, CSE, ToN and UNSW. ToN had the highest concentration and nearly identical mean recall for hard and continuous allocation. UNSW, with slightly lower concentration, had the largest advantage for hard selection. These four domains do not support a concentration cutoff for choosing between the methods.
+
+The repartitioning exercise distinguishes a stable ranking from a stable selected detector. Across the two alternative CSE partitions at matched inner seeds, Spearman correlations between floored RF group weights were 0.943--0.964. The Jaccard overlaps of the leading quarters were 0.765--0.875, but the overlaps of the development-selected hard supports were only 0.349--0.674. In ToN the corresponding rank correlations were 0.987--0.994 and the selected supports overlapped by 0.667--1.000. A group can retain a similar rank while a change in selected cutoff changes which columns enter the AE. This limits the use of rank stability alone as a criterion for choosing hard selection.
+
+\subsection{Operational implications}
+
+A false-positive budget needs a counting unit. If the operator investigates one alert per distinct pattern, the ToN confirmation gives equal weight to rare and frequent patterns. If every flow can trigger work, the same detector and the same threshold yield a different workload. In this sample the GC-FIW result crossed the nominal 1\% line when we changed only this counting unit. Neither calculation covers unsampled patterns or later traffic. A prospective threshold check would need normal observations and a counting rule appropriate to the deployment. All historical thresholds remained frozen here.
+
+GC-FIW adds no inference-time model. Group weights are created from the isolated importance role, stored with the semantic-to-encoded mapping, and applied in the same element-wise reconstruction calculation used during training and scoring. This makes the correction straightforward to audit in an existing AE pipeline. Hard selection is useful when reducing the input footprint is itself valuable, but it carries a clearer risk of losing family-specific signals.
+
+The supervised RF reference should be read with similar care. Its large margin over the one-class methods in CSE and ToN shows that the encoded inputs contain discriminative information not fully converted into reconstruction evidence. It does not imply that a normal-only AE should reach the performance of a classifier trained directly on attack labels.
+
+\subsection{Limitations}
+
+Only CSE and ToN support the frozen confirmation protocol; BoT and UNSW remain exploratory. Within a domain, importance estimation, validation, and evaluation include the same attack names. Confirmation therefore tests unused records and previously unused 41-field signatures from attack families represented in development. The source-signature rule does not distinguish every collision introduced by feature removal or encoding. Session, host and temporal dependence are additional limits on generalization.
+
+The original five seeds vary the RF fit and inner normal split as well as AE training. All five share a single outer role partition in each domain. Their intervals should not be interpreted as population uncertainty. Within the normal fitting role, repeated inputs can also make the early-stopping data resemble the optimizer data. In the original UNSW hard-selection fits, 366--7,028 of 7,500 held-out rows had a matching optimizer input, depending on support. The targeted holdout refits quantify this dependence for the six most exposed hard supports. With only 472 eligible holdout rows in one fit, the epoch-selection criterion itself is estimated from a much smaller normal sample. The CSE Web family combines three original sublabels because the 41-field representation does not identify those labels consistently; separate claims for the sublabels are not warranted. The confirmation detects one instance of threshold transfer error but does not model long-term temporal drift.
+
+Group-mass conservation also does not establish that the RF ranking is unbiased. The estimator uses mean decrease in impurity, and aggregating encoded-column importances does not by itself remove cardinality or correlated-feature effects. For mixed weights, the ordinary-MSE component remains width-dependent as shown in Eq.~\ref{eq:group-share}.
+
+The study uses benchmarks, not a production network, and makes no architectural or state-of-the-art claim. Its scope is a correction to the audited implementation, the continuous--hard comparison, and an auditable evidence protocol. The post-review controls measure the value of the realized assignments within this choice of grouping, candidate budget and development rule. Their results cannot establish a property of feature importance independent of those choices.

@@ -1,0 +1,1 @@
+Copyright © 2026 Linhan Pang. Original code is available under the [MIT License](MIT.txt). Original documentation and reports are available under [CC BY 4.0](CC-BY-4.0.txt). Third-party components, cited works, trademarks and external datasets retain their respective terms.

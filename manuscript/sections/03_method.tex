@@ -1,0 +1,88 @@
+\section{Problem formulation and methods}
+\label{sec:method}
+
+Importance is estimated for semantic NetFlow features, preprocessing maps those features to encoded columns, and the AE is optimized in the encoded space. GC-FIW is designed to preserve the intended group mass across this mapping.
+
+\subsection{Label-guided one-class setting}
+
+Let $x_i\in\mathbb{R}^{d}$ be an encoded flow record and $y_i\in\{0,1\}$ its normal/attack label. The exploratory sample has six roles separated by source signature: normal-only AE training, normal-only threshold calibration, labeled importance estimation, labeled development validation, balanced testing, and natural-prevalence testing. Confirmation excludes source rows and 41-field source signatures used in any of the six roles. Attack labels affect the importance vector and development-time candidate selection. They do not enter AE update batches or threshold calibration. The complete procedure is therefore label-guided one-class detection rather than purely unsupervised detection.
+
+For an AE $f_{\theta}:\mathbb{R}^{d}\rightarrow\mathbb{R}^{d}$, define the squared residual in column $k$ as
+\begin{equation}
+  r_{ik}(\theta)=\left(x_{ik}-[f_{\theta}(x_i)]_k\right)^2.
+\end{equation}
+The ordinary AE minimizes uniform reconstruction loss over $n$ normal training records,
+\begin{equation}
+  \mathcal{L}_{\mathrm{AE}}(\theta)
+  =\frac{1}{nd}\sum_{i=1}^{n}\sum_{k=1}^{d}r_{ik}(\theta),
+\end{equation}
+and uses the corresponding mean residual as its anomaly score.
+
+\subsection{Semantic importance and the encoding failure}
+
+The encoded columns are partitioned into $m$ semantic groups $G_1,\ldots,G_m$. Grouping follows feature engineering. Each retained numerical variable forms a singleton, and the retained one-hot columns of one categorical field form a group. The three TCP flag masks are expanded first. Each retained bit subsequently forms its own singleton group and receives its own importance and floor. BoT, CSE, ToN and UNSW have 52, 57, 59 and 51 nonempty groups, including 15, 21, 22 and 14 flag-bit groups, respectively. A random forest is fitted on the isolated importance role. Its non-negative column importances $a_k$ are returned to semantic space by summation,
+\begin{equation}
+  I_j=\sum_{k\in G_j}a_k.
+\end{equation}
+
+The historical code first divided group importances by their across-group mean and floored each relative value to give $q_j$ in Eq.~\ref{eq:q}. It divided $q_j$ by $|G_j|$, floored each column a second time, and finally normalized the column vector to unit mean. The group share before the final normalization is proportional to $\max(q_j,|G_j|\epsilon)$. A feature represented by more columns therefore receives more total mass even when its semantic importance is unchanged. This is the implementation failure studied here; we do not claim that all existing importance-weighted detectors use this rule.
+
+\subsection{Group-mass-conserving feature-importance weighting}
+
+GC-FIW floors importance before it is distributed to encoded columns. The floored semantic weight is
+\begin{equation}
+  q_j=\max\left(
+    \frac{I_j}{m^{-1}\sum_{\ell=1}^{m}I_{\ell}},\epsilon
+  \right),
+  \qquad \epsilon=0.05.\label{eq:q}
+\end{equation}
+Each column in group $G_j$ receives
+\begin{equation}
+  u_k=\frac{q_j}{|G_j|}, \qquad k\in G_j.
+\end{equation}
+Thus $\sum_{k\in G_j}u_k=q_j$ for every group, irrespective of its encoded width. After normalizing $u$ to unit mean, a strength parameter $\lambda\in\{0.25,0.50,1.00\}$ interpolates between uniform and fully weighted allocation,
+\begin{equation}
+  w_k(\lambda)=1+\lambda\left(\frac{u_k}{\bar{u}}-1\right).
+\end{equation}
+
+The group floor was fixed at 0.05 before the corrected exploratory runs to retain a positive coefficient for groups with very small estimated mass. Recomputing the allocation at a floor of 0.10 with the archived weights and selected $\lambda$ changed the distribution of loss coefficients by at most 0.01174 in total variation over 20 fits. This post-review check concerns coefficients; it does not estimate the effect of refitting an AE at the higher floor.
+
+The same weights define training and scoring. The GC-FIW model minimizes
+\begin{equation}
+  \mathcal{L}_{\mathrm{GC}}(\theta;\lambda)
+  =\frac{1}{nd}\sum_{i=1}^{n}\sum_{k=1}^{d}
+    w_k(\lambda)r_{ik}(\theta),
+\end{equation}
+and assigns
+\begin{equation}
+  s_{\mathrm{GC}}(x)
+  =\frac{1}{d}\sum_{k=1}^{d}w_k(\lambda)
+    \left(x_k-[f_{\theta}(x)]_k\right)^2
+\end{equation}
+at inference. The development role selects $\lambda$ by recall at the nominal 1\% FPR point, then AUPRC, and finally the smaller strength as deterministic tie breakers.
+
+The correction changes the serialized weight vector, not the network architecture. Its invariance has a specific scope. Since $\sum_k w_k(\lambda)=d$, the final fraction of weight assigned to group $j$ is
+\begin{equation}
+  \frac{\sum_{k\in G_j}w_k(\lambda)}{d}
+  =(1-\lambda)\frac{|G_j|}{d}
+    +\lambda\frac{q_j}{\sum_{\ell=1}^{m}q_\ell}.
+  \label{eq:group-share}
+\end{equation}
+For fixed semantic weights, the importance component is independent of group width. When $\lambda<1$, the ordinary per-column MSE component remains width-dependent. Changing the encoding and refitting the RF may also change $q_j$. GC-FIW therefore corrects floor-induced mass inflation; it does not make the full detector invariant to representation. \ref{app:allocation} gives a numerical example and the selected strengths.
+
+Figure~\ref{fig:method-flow} follows the complete transformation from labeled RF importance in semantic space to the two one-class allocation endpoints. It also makes the failed implementation explicit: applying the floor after expansion changes total group mass as a function of encoded width, whereas GC-FIW fixes group mass before distributing it.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/r1/fig02_gc_fiw_method_flow.pdf}
+  \caption{Encoding-aware feature-importance allocation. (a) RF column importances are aggregated in an isolated labeled role. (b) GC-FIW removes floor-induced inflation in the importance component; the mixed group share follows Eq.~\ref{eq:group-share}. (c) Continuous weighting retains all columns; hard selection retains top-ranked groups. A separate labeled development role selects allocation strength or retained support; AE fitting and threshold calibration remain normal-only. OpenAI Codex assisted with the programmatically rendered schematic layout.}
+  \label{fig:method-flow}
+\end{figure}
+
+\subsection{Hard semantic-group selection}
+
+Hard selection provides the discrete comparison endpoint. It retains all columns belonging to the top-ranked 25\%, 50\%, or 75\% of semantic groups and fits a separate AE in the retained subspace. For fraction $f$, the code retains $\lceil fm\rceil$ nonempty groups. It ranks the floored relative weights $q_j$ in descending order and resolves ties alphabetically by group name. The development role selects the retention fraction. Removing a group is treated as an allocation decision, not as evidence that the omitted feature is intrinsically irrelevant.
+
+\subsection{Frozen thresholding}
+
+Each trained model has separate thresholds for nominal FPRs of 1\% and 5\%, obtained as empirical score quantiles from its isolated normal calibration role. The selected model and its thresholds are frozen before exploratory evaluation and are not updated for confirmation. Confirmation normal records are used only to measure the realized transfer error of those thresholds.

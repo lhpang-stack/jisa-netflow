@@ -1,0 +1,2823 @@
+{
+  "domain": "nf_bot_iot_v2",
+  "seed": 20260829,
+  "selected": {
+    "hard": 0.75,
+    "ordinary": 0.0,
+    "permuted_1": 1.0,
+    "permuted_2": 1.0,
+    "permuted_3": 0.25,
+    "permuted_4": 0.25,
+    "permuted_5": 0.25,
+    "random_support_1": 0.5,
+    "random_support_2": 0.75,
+    "random_support_3": 0.75,
+    "random_support_4": 0.5,
+    "random_support_5": 0.75,
+    "rf": 1.0,
+    "score_only": 1.0,
+    "uniform": 0.25
+  },
+  "rows": [
+    {
+      "role": "test_balanced",
+      "comparison": "shared_full_input",
+      "population": {
+        "rows": 59706,
+        "all_rows": 60000,
+        "normal": 29706,
+        "attack": 30000,
+        "all_normal": 30000,
+        "all_attack": 30000,
+        "families": {
+          "Benign": {
+            "all": 30000,
+            "retained": 29706
+          },
+          "DDoS": {
+            "all": 14661,
+            "retained": 14661
+          },
+          "DoS": {
+            "all": 13112,
+            "retained": 13112
+          },
+          "Reconnaissance": {
+            "all": 2188,
+            "retained": 2188
+          },
+          "Theft": {
+            "all": 39,
+            "retained": 39
+          }
+        },
+        "mask_sha256": "684a52c40a7600e099e26bb1b79e6526d3bca1fd01187ca49a95acf780c77a1c"
+      },
+      "performances": {
+        "rf": {
+          "1pct": {
+            "n": 59706,
+            "recall": 0.9574,
+            "fpr": 0.011613815390830135,
+            "tp": 28722,
+            "fp": 345,
+            "standardized_pauc_1pct": 0.9561455609473116,
+            "family": {
+              "DDoS": {
+                "count": 14661,
+                "detected": 14413,
+                "recall": 0.9830843735079462
+              },
+              "DoS": {
+                "count": 13112,
+                "detected": 13111,
+                "recall": 0.9999237339841367
+              },
+              "Reconnaissance": {
+                "count": 2188,
+                "detected": 1159,
+                "recall": 0.529707495429616
+              },
+              "Theft": {
+                "count": 39,
+                "detected": 39,
+                "recall": 1.0
+              }
+            }
+          },
+          "5pct": {
+            "n": 59706,
+            "recall": 0.9930666666666667,
+            "fpr": 0.053726519894970716,
+            "tp": 29792,
+            "fp": 1596,
+            "standardized_pauc_1pct": 0.9561455609473116,
+            "family": {
+              "DDoS": {
+                "count": 14661,
+                "detected": 14489,
+                "recall": 0.9882681945297047
+              },
+              "DoS": {
+                "count": 13112,
+                "detected": 13112,
+                "recall": 1.0
+              },
+              "Reconnaissance": {
+                "count": 2188,
+                "detected": 2152,
+                "recall": 0.9835466179159049
+              },
+              "Theft": {
+                "count": 39,
+                "detected": 39,
+                "recall": 1.0
+              }
+            }
+          }
+        },
+        "ordinary": {
+          "1pct": {
+            "n": 59706,
+            "recall": 0.9536,
+            "fpr": 0.010132633138086582,
+            "tp": 28608,
+            "fp": 301,
+            "standardized_pauc_1pct": 0.8733415173896819,
+            "family": {
+              "DDoS": {
+                "count": 14661,
+                "detected": 14399,
+                "recall": 0.9821294591092012
+              },
+              "DoS": {
+                "count": 13112,
+                "detected": 13112,
+                "recall": 1.0
+              },
+              "Reconnaissance": {
+                "count": 2188,
+                "detected": 1077,
+                "recall": 0.4922303473491773
+              },
+              "Theft": {
+                "count": 39,
+                "detected": 20,
+                "recall": 0.5128205128205128
+              }
+            }
+          },
+          "5pct": {
+            "n": 59706,
+            "recall": 0.9609,
+            "fpr": 0.05264929643842995,
+            "tp": 28827,
+            "fp": 1564,
+            "standardized_pauc_1pct": 0.8733415173896819,
+            "family": {
+              "DDoS": {
+                "count": 14661,
+                "detected": 14541,
+                "recall": 0.9918150194393288
+              },
+              "DoS": {
+                "count": 13112,
+                "detected": 13112,
+                "recall": 1.0
+              },
+              "Reconnaissance": {
+                "count": 2188,
+                "detected": 1135,
+                "recall": 0.5187385740402194
+              },
+              "Theft": {
+                "count": 39,
+                "detected": 39,
+                "recall": 1.0
+              }
+            }
+          }
+        },
+        "uniform": {
+          "1pct": {
+            "n": 59706,
+            "recall": 0.9544,
+            "fpr": 0.010570255167306268,
+            "tp": 28632,
+            "fp": 314,
+            "standardized_pauc_1pct": 0.9111504807414167,
+            "family": {
+              "DDoS": {
+                "count": 14661,
+                "detected": 14406,
+                "recall": 0.9826069163085738
+              },
+              "DoS": {
+                "count": 13112,
+                "detected": 13112,
+                "recall": 1.0
+              },
+              "Reconnaissance": {
+                "count": 2188,
+                "detected": 1075,
+                "recall": 0.4913162705667276
+              },
+              "Theft": {
+                "count": 39,
+                "detected": 39,
+                "recall": 1.0
+              }
+            }
+          },
+          "5pct": {
+            "n": 59706,
+            "recall": 0.962,
+            "fpr": 0.05315424493368343,
+            "tp": 28860,
+            "fp": 1579,
+            "standardized_pauc_1pct": 0.9111504807414167,
+            "family": {
+              "DDoS": {
+                "count": 14661,
+                "detected": 14441,
+                "recall": 0.9849942023054362
+              },
+              "DoS": {
+                "count": 13112,
+                "detected": 13112,
+                "recall": 1.0
+              },
+              "Reconnaissance": {
+                "count": 2188,
+                "detected": 1268,
+                "recall": 0.5795246800731262
+              },
+              "Theft": {
+                "count": 39,
+                "detected": 39,
+                "recall": 1.0
+              }
+            }
+          }
+        },
+        "score_only": {
+          "1pct": {
+            "n": 59706,
+            "recall": 0.9546,
+            "fpr": 0.009392042011714804,
+            "tp": 28638,
+            "fp": 279,
+            "standardized_pauc_1pct": 0.9175308734701132,
+            "family": {
+              "DDoS": {
+                "count": 14661,
+                "detected": 14405,
+                "recall": 0.9825387081372349
+              },
+              "DoS": {
+                "count": 13112,
+                "detected": 13111,
+                "recall": 0.9999237339841367
+              },
+              "Reconnaissance": {
+                "count": 2188,
+                "detected": 1083,
+                "recall": 0.49497257769652653
+              },
+              "Theft": {
+                "count": 39,
+                "detected": 39,
+                "recall": 1.0
+              }
+            }
+          },
+          "5pct": {
+            "n": 59706,
+            "recall": 0.9925666666666667,
+            "fpr": 0.05140375681680469,
+            "tp": 29777,
+            "fp": 1527,
+            "standardized_pauc_1pct": 0.9175308734701132,
+            "family": {
+              "DDoS": {
+                "count": 14661,
+                "detected": 14441,
+                "recall": 0.9849942023054362
+              },
+              "DoS": {
+                "count": 13112,
+                "detected": 13112,
+                "recall": 1.0
+              },
+              "Reconnaissance": {
+                "count": 2188,
+                "detected": 2185,
+                "recall": 0.9986288848263254
+              },
+              "Theft": {
+                "count": 39,
+                "detected": 39,
+                "recall": 1.0
+              }
+            }
+          }
+        },
+        "permuted_1": {
+          "1pct": {
+            "n": 59706,
+            "recall": 0.9537666666666667,
+            "fpr": 0.009291052312664107,
+            "tp": 28613,
+            "fp": 276,
+            "standardized_pauc_1pct": 0.9073729303173332,
+            "family": {
+              "DDoS": {
+                "count": 14661,
+                "detected": 14397,
+                "recall": 0.9819930427665234
+              },
+              "DoS": {
+                "count": 13112,
+                "detected": 13112,
+                "recall": 1.0
+              },
+              "Reconnaissance": {
+                "count": 2188,
+                "detected": 1068,
+                "recall": 0.48811700182815354
+              },
+              "Theft": {
+                "count": 39,
+                "detected": 36,
+                "recall": 0.9230769230769231
+              }
+            }
+          },
+          "5pct": {
+            "n": 59706,
+            "recall": 0.9545666666666667,
+            "fpr": 0.05133643035077089,
+            "tp": 28637,
+            "fp": 1525,
+            "standardized_pauc_1pct": 0.9073729303173332,
+            "family": {
+              "DDoS": {
+                "count": 14661,
+                "detected": 14407,
+                "recall": 0.9826751244799127
+              },
+              "DoS": {
+                "count": 13112,
+                "detected": 13112,
+                "recall": 1.0
+              },
+              "Reconnaissance": {
+                "count": 2188,
+                "detected": 1079,
+                "recall": 0.49314442413162707
+              },
+              "Theft": {
+                "count": 39,
+                "detected": 39,
+                "recall": 1.0
+              }
+            }
+          }
+        },
+        "permuted_2": {
+          "1pct": {
+            "n": 59706,
+            "recall": 0.9541,
+            "fpr": 0.010906887497475258,
+            "tp": 28623,
+            "fp": 324,
+            "standardized_pauc_1pct": 0.8730427717031712,
+            "family": {
+              "DDoS": {
+                "count": 14661,
+                "detected": 14407,
+                "recall": 0.9826751244799127
+              },
+              "DoS": {
+                "count": 13112,
+                "detected": 13111,
+                "recall": 0.9999237339841367
+              },
+              "Reconnaissance": {
+                "count": 2188,
+                "detected": 1069,
+                "recall": 0.48857404021937845
+              },
+              "Theft": {
+                "count": 39,
+                "detected": 36,
+                "recall": 0.9230769230769231
+              }
+            }
+          },
+          "5pct": {
+            "n": 59706,
+            "recall": 0.9996666666666667,
+            "fpr": 0.052682959671446844,
+            "tp": 29990,
+            "fp": 1565,
+            "standardized_pauc_1pct": 0.8730427717031712,
+            "family": {
+              "DDoS": {
+                "count": 14661,
+                "detected": 14658,
+                "recall": 0.9997953754859832
+              },
+              "DoS": {
+                "count": 13112,
+                "detected": 13112,
+                "recall": 1.0
+              },
+              "Reconnaissance": {
+                "count": 2188,
+                "detected": 2181,
+                "recall": 0.996800731261426
+              },
+              "Theft": {
+                "count": 39,
+                "detected": 39,
+                "recall": 1.0
+              }
+            }
+          }
+        },
+        "permuted_3": {
+          "1pct": {
+            "n": 59706,
+            "recall": 0.9535333333333333,
+            "fpr": 0.01053659193428937,
+            "tp": 28606,
+            "fp": 313,
+            "standardized_pauc_1pct": 0.942817295706748,
+            "family": {
+              "DDoS": {
+                "count": 14661,
+                "detected": 14404,
+                "recall": 0.9824704999658959
+              },
+              "DoS": {
+                "count": 13112,
+                "detected": 13112,
+                "recall": 1.0
+              },
+              "Reconnaissance": {
+                "count": 2188,
+                "detected": 1070,
+                "recall": 0.4890310786106033
+              },
+              "Theft": {
+                "count": 39,
+                "detected": 20,
+                "recall": 0.5128205128205128
+              }
+            }
+          },
+          "5pct": {
+            "n": 59706,
+            "recall": 0.9569666666666666,
+            "fpr": 0.05352454049686932,
+            "tp": 28709,
+            "fp": 1590,
+            "standardized_pauc_1pct": 0.942817295706748,
+            "family": {
+              "DDoS": {
+                "count": 14661,
+                "detected": 14443,
+                "recall": 0.985130618648114
+              },
+              "DoS": {
+                "count": 13112,
+                "detected": 13112,
+                "recall": 1.0
+              },
+              "Reconnaissance": {
+                "count": 2188,
+                "detected": 1115,
+                "recall": 0.5095978062157221
+              },
+              "Theft": {
+                "count": 39,
+                "detected": 39,
+                "recall": 1.0
+              }
+            }
+          }
+        },
+        "permuted_4": {
+          "1pct": {
+            "n": 59706,
+            "recall": 0.9541333333333334,
+            "fpr": 0.009493031710765503,
+            "tp": 28624,
+            "fp": 282,
+            "standardized_pauc_1pct": 0.914320104754117,
+            "family": {
+              "DDoS": {
+                "count": 14661,
+                "detected": 14403,
+                "recall": 0.982402291794557
+              },
+              "DoS": {
+                "count": 13112,
+                "detected": 13112,
+                "recall": 1.0
+              },
+              "Reconnaissance": {
+                "count": 2188,
+                "detected": 1070,
+                "recall": 0.4890310786106033
+              },
+              "Theft": {
+                "count": 39,
+                "detected": 39,
+                "recall": 1.0
+              }
+            }
+          },
+          "5pct": {
+            "n": 59706,
+            "recall": 0.9732333333333333,
+            "fpr": 0.052985928768598936,
+            "tp": 29197,
+            "fp": 1574,
+            "standardized_pauc_1pct": 0.914320104754117,
+            "family": {
+              "DDoS": {
+                "count": 14661,
+                "detected": 14440,
+                "recall": 0.9849259941340973
+              },
+              "DoS": {
+                "count": 13112,
+                "detected": 13112,
+                "recall": 1.0
+              },
+              "Reconnaissance": {
+                "count": 2188,
+                "detected": 1606,
+                "recall": 0.7340036563071298
+              },
+              "Theft": {
+                "count": 39,
+                "detected": 39,
+                "recall": 1.0
+              }
+            }
+          }
+        },
+        "permuted_5": {
+          "1pct": {
+            "n": 59706,
+            "recall": 0.9534333333333334,
+            "fpr": 0.009863327273951391,
+            "tp": 28603,
+            "fp": 293,
+            "standardized_pauc_1pct": 0.8743948754747954,
+            "family": {
+              "DDoS": {
+                "count": 14661,
+                "detected": 14401,
+                "recall": 0.9822658754518792
+              },
+              "DoS": {
+                "count": 13112,
+                "detected": 13112,
+                "recall": 1.0
+              },
+              "Reconnaissance": {
+                "count": 2188,
+                "detected": 1070,
+                "recall": 0.4890310786106033
+              },
+              "Theft": {
+                "count": 39,
+                "detected": 20,
+                "recall": 0.5128205128205128
+              }
+            }
+          },
+          "5pct": {
+            "n": 59706,
+            "recall": 0.9556666666666667,
+            "fpr": 0.05285127583653134,
+            "tp": 28670,
+            "fp": 1570,
+            "standardized_pauc_1pct": 0.8743948754747954,
+            "family": {
+              "DDoS": {
+                "count": 14661,
+                "detected": 14409,
+                "recall": 0.9828115408225906
+              },
+              "DoS": {
+                "count": 13112,
+                "detected": 13112,
+                "recall": 1.0
+              },
+              "Reconnaissance": {
+                "count": 2188,
+                "detected": 1110,
+                "recall": 0.5073126142595978
+              },
+              "Theft": {
+                "count": 39,
+                "detected": 39,
+                "recall": 1.0
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "role": "test_balanced",
+      "comparison": "hard_pair_1",
+      "population": {
+        "rows": 55029,
+        "all_rows": 60000,
+        "normal": 27839,
+        "attack": 27190,
+        "all_normal": 30000,
+        "all_attack": 30000,
+        "families": {
+          "Benign": {
+            "all": 30000,
+            "retained": 27839
+          },
+          "DDoS": {
+            "all": 14661,
+            "retained": 12928
+          },
+          "DoS": {
+            "all": 13112,
+            "retained": 12079
+          },
+          "Reconnaissance": {
+            "all": 2188,
+            "retained": 2149
+          },
+          "Theft": {
+            "all": 39,
+            "retained": 34
+          }
+        },
+        "mask_sha256": "e7853668b7f5f32a4be659ea4c5cea0125b0fdbec51ab15e73fb77195f061ad6"
+      },
+      "performances": {
+        "hard": {
+          "1pct": {
+            "n": 55029,
+            "recall": 0.9489518205222508,
+            "fpr": 0.008800603469952225,
+            "tp": 25802,
+            "fp": 245,
+            "standardized_pauc_1pct": 0.9508011229243787,
+            "family": {
+              "DDoS": {
+                "count": 12928,
+                "detected": 12673,
+                "recall": 0.9802753712871287
+              },
+              "DoS": {
+                "count": 12079,
+                "detected": 12078,
+                "recall": 0.9999172116897094
+              },
+              "Reconnaissance": {
+                "count": 2149,
+                "detected": 1036,
+                "recall": 0.4820846905537459
+              },
+              "Theft": {
+                "count": 34,
+                "detected": 15,
+                "recall": 0.4411764705882353
+              }
+            }
+          },
+          "5pct": {
+            "n": 55029,
+            "recall": 0.9561971312982714,
+            "fpr": 0.04400301734976113,
+            "tp": 25999,
+            "fp": 1225,
+            "standardized_pauc_1pct": 0.9508011229243787,
+            "family": {
+              "DDoS": {
+                "count": 12928,
+                "detected": 12811,
+                "recall": 0.9909498762376238
+              },
+              "DoS": {
+                "count": 12079,
+                "detected": 12079,
+                "recall": 1.0
+              },
+              "Reconnaissance": {
+                "count": 2149,
+                "detected": 1075,
+                "recall": 0.5002326663564448
+              },
+              "Theft": {
+                "count": 34,
+                "detected": 34,
+                "recall": 1.0
+              }
+            }
+          }
+        },
+        "random_support_1": {
+          "1pct": {
+            "n": 55029,
+            "recall": 0.9443545421110703,
+            "fpr": 0.010812169977369876,
+            "tp": 25677,
+            "fp": 301,
+            "standardized_pauc_1pct": 0.8716429457427948,
+            "family": {
+              "DDoS": {
+                "count": 12928,
+                "detected": 12671,
+                "recall": 0.9801206683168316
+              },
+              "DoS": {
+                "count": 12079,
+                "detected": 12079,
+                "recall": 1.0
+              },
+              "Reconnaissance": {
+                "count": 2149,
+                "detected": 912,
+                "recall": 0.4243834341554211
+              },
+              "Theft": {
+                "count": 34,
+                "detected": 15,
+                "recall": 0.4411764705882353
+              }
+            }
+          },
+          "5pct": {
+            "n": 55029,
+            "recall": 0.9482898124310408,
+            "fpr": 0.05183375839649413,
+            "tp": 25784,
+            "fp": 1443,
+            "standardized_pauc_1pct": 0.8716429457427948,
+            "family": {
+              "DDoS": {
+                "count": 12928,
+                "detected": 12704,
+                "recall": 0.9826732673267327
+              },
+              "DoS": {
+                "count": 12079,
+                "detected": 12079,
+                "recall": 1.0
+              },
+              "Reconnaissance": {
+                "count": 2149,
+                "detected": 967,
+                "recall": 0.4499767333643555
+              },
+              "Theft": {
+                "count": 34,
+                "detected": 34,
+                "recall": 1.0
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "role": "test_balanced",
+      "comparison": "hard_pair_2",
+      "population": {
+        "rows": 35830,
+        "all_rows": 60000,
+        "normal": 6891,
+        "attack": 28939,
+        "all_normal": 30000,
+        "all_attack": 30000,
+        "families": {
+          "Benign": {
+            "all": 30000,
+            "retained": 6891
+          },
+          "DDoS": {
+            "all": 14661,
+            "retained": 14659
+          },
+          "DoS": {
+            "all": 13112,
+            "retained": 13112
+          },
+          "Reconnaissance": {
+            "all": 2188,
+            "retained": 1129
+          },
+          "Theft": {
+            "all": 39,
+            "retained": 39
+          }
+        },
+        "mask_sha256": "b304d4c70cac66438567fce860f4409a1142895c7557a8e019d121c229a28dc5"
+      },
+      "performances": {
+        "hard": {
+          "1pct": {
+            "n": 35830,
+            "recall": 0.9847264936590759,
+            "fpr": 0.03990712523581483,
+            "tp": 28497,
+            "fp": 275,
+            "standardized_pauc_1pct": 0.9062166964209427,
+            "family": {
+              "DDoS": {
+                "count": 14659,
+                "detected": 14406,
+                "recall": 0.9827409782386247
+              },
+              "DoS": {
+                "count": 13112,
+                "detected": 13111,
+                "recall": 0.9999237339841367
+              },
+              "Reconnaissance": {
+                "count": 1129,
+                "detected": 960,
+                "recall": 0.8503100088573959
+              },
+              "Theft": {
+                "count": 39,
+                "detected": 20,
+                "recall": 0.5128205128205128
+              }
+            }
+          },
+          "5pct": {
+            "n": 35830,
+            "recall": 0.9910155845053388,
+            "fpr": 0.19822957480772022,
+            "tp": 28679,
+            "fp": 1366,
+            "standardized_pauc_1pct": 0.9062166964209427,
+            "family": {
+              "DDoS": {
+                "count": 14659,
+                "detected": 14544,
+                "recall": 0.9921549901084658
+              },
+              "DoS": {
+                "count": 13112,
+                "detected": 13112,
+                "recall": 1.0
+              },
+              "Reconnaissance": {
+                "count": 1129,
+                "detected": 984,
+                "recall": 0.8715677590788308
+              },
+              "Theft": {
+                "count": 39,
+                "detected": 39,
+                "recall": 1.0
+              }
+            }
+          }
+        },
+        "random_support_2": {
+          "1pct": {
+            "n": 35830,
+            "recall": 0.9841736065517123,
+            "fpr": 0.03555362066463503,
+            "tp": 28481,
+            "fp": 245,
+            "standardized_pauc_1pct": 0.618348333114046,
+            "family": {
+              "DDoS": {
+                "count": 14659,
+                "detected": 14402,
+                "recall": 0.9824681083293539
+              },
+              "DoS": {
+                "count": 13112,
+                "detected": 13111,
+                "recall": 0.9999237339841367
+              },
+              "Reconnaissance": {
+                "count": 1129,
+                "detected": 948,
+                "recall": 0.8396811337466785
+              },
+              "Theft": {
+                "count": 39,
+                "detected": 20,
+                "recall": 0.5128205128205128
+              }
+            }
+          },
+          "5pct": {
+            "n": 35830,
+            "recall": 0.9857977124295932,
+            "fpr": 0.20417936438833262,
+            "tp": 28528,
+            "fp": 1407,
+            "standardized_pauc_1pct": 0.618348333114046,
+            "family": {
+              "DDoS": {
+                "count": 14659,
+                "detected": 14422,
+                "recall": 0.9838324578757077
+              },
+              "DoS": {
+                "count": 13112,
+                "detected": 13112,
+                "recall": 1.0
+              },
+              "Reconnaissance": {
+                "count": 1129,
+                "detected": 974,
+                "recall": 0.8627103631532329
+              },
+              "Theft": {
+                "count": 39,
+                "detected": 20,
+                "recall": 0.5128205128205128
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "role": "test_balanced",
+      "comparison": "hard_pair_3",
+      "population": {
+        "rows": 59657,
+        "all_rows": 60000,
+        "normal": 29659,
+        "attack": 29998,
+        "all_normal": 30000,
+        "all_attack": 30000,
+        "families": {
+          "Benign": {
+            "all": 30000,
+            "retained": 29659
+          },
+          "DDoS": {
+            "all": 14661,
+            "retained": 14660
+          },
+          "DoS": {
+            "all": 13112,
+            "retained": 13112
+          },
+          "Reconnaissance": {
+            "all": 2188,
+            "retained": 2188
+          },
+          "Theft": {
+            "all": 39,
+            "retained": 38
+          }
+        },
+        "mask_sha256": "cf8e61de4c60f9c08ac008026db8d154b63aae24ed254bc8fc2c6bfaff882e97"
+      },
+      "performances": {
+        "hard": {
+          "1pct": {
+            "n": 59657,
+            "recall": 0.9537302486832455,
+            "fpr": 0.010249839846252402,
+            "tp": 28610,
+            "fp": 304,
+            "standardized_pauc_1pct": 0.953120494868452,
+            "family": {
+              "DDoS": {
+                "count": 14660,
+                "detected": 14405,
+                "recall": 0.982605729877217
+              },
+              "DoS": {
+                "count": 13112,
+                "detected": 13111,
+                "recall": 0.9999237339841367
+              },
+              "Reconnaissance": {
+                "count": 2188,
+                "detected": 1075,
+                "recall": 0.4913162705667276
+              },
+              "Theft": {
+                "count": 38,
+                "detected": 19,
+                "recall": 0.5
+              }
+            }
+          },
+          "5pct": {
+            "n": 59657,
+            "recall": 0.9602973531568771,
+            "fpr": 0.050810883711520954,
+            "tp": 28807,
+            "fp": 1507,
+            "standardized_pauc_1pct": 0.953120494868452,
+            "family": {
+              "DDoS": {
+                "count": 14660,
+                "detected": 14543,
+                "recall": 0.9920190995907231
+              },
+              "DoS": {
+                "count": 13112,
+                "detected": 13112,
+                "recall": 1.0
+              },
+              "Reconnaissance": {
+                "count": 2188,
+                "detected": 1114,
+                "recall": 0.5091407678244972
+              },
+              "Theft": {
+                "count": 38,
+                "detected": 38,
+                "recall": 1.0
+              }
+            }
+          }
+        },
+        "random_support_3": {
+          "1pct": {
+            "n": 59657,
+            "recall": 0.9537635842389492,
+            "fpr": 0.010283556424694022,
+            "tp": 28611,
+            "fp": 305,
+            "standardized_pauc_1pct": 0.8943937468002785,
+            "family": {
+              "DDoS": {
+                "count": 14660,
+                "detected": 14398,
+                "recall": 0.9821282401091406
+              },
+              "DoS": {
+                "count": 13112,
+                "detected": 13112,
+                "recall": 1.0
+              },
+              "Reconnaissance": {
+                "count": 2188,
+                "detected": 1082,
+                "recall": 0.4945155393053016
+              },
+              "Theft": {
+                "count": 38,
+                "detected": 19,
+                "recall": 0.5
+              }
+            }
+          },
+          "5pct": {
+            "n": 59657,
+            "recall": 0.9756650443362891,
+            "fpr": 0.05266529552581004,
+            "tp": 29268,
+            "fp": 1562,
+            "standardized_pauc_1pct": 0.8943937468002785,
+            "family": {
+              "DDoS": {
+                "count": 14660,
+                "detected": 14657,
+                "recall": 0.9997953615279672
+              },
+              "DoS": {
+                "count": 13112,
+                "detected": 13112,
+                "recall": 1.0
+              },
+              "Reconnaissance": {
+                "count": 2188,
+                "detected": 1461,
+                "recall": 0.6677330895795247
+              },
+              "Theft": {
+                "count": 38,
+                "detected": 38,
+                "recall": 1.0
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "role": "test_balanced",
+      "comparison": "hard_pair_4",
+      "population": {
+        "rows": 35830,
+        "all_rows": 60000,
+        "normal": 6913,
+        "attack": 28917,
+        "all_normal": 30000,
+        "all_attack": 30000,
+        "families": {
+          "Benign": {
+            "all": 30000,
+            "retained": 6913
+          },
+          "DDoS": {
+            "all": 14661,
+            "retained": 14659
+          },
+          "DoS": {
+            "all": 13112,
+            "retained": 13112
+          },
+          "Reconnaissance": {
+            "all": 2188,
+            "retained": 1107
+          },
+          "Theft": {
+            "all": 39,
+            "retained": 39
+          }
+        },
+        "mask_sha256": "f370c7c0be0f415c7e22c933b255be0c396d206f1491966449d6177ac41c04ae"
+      },
+      "performances": {
+        "hard": {
+          "1pct": {
+            "n": 35830,
+            "recall": 0.9853027630805409,
+            "fpr": 0.04122667438159988,
+            "tp": 28492,
+            "fp": 285,
+            "standardized_pauc_1pct": 0.9130556139759731,
+            "family": {
+              "DDoS": {
+                "count": 14659,
+                "detected": 14406,
+                "recall": 0.9827409782386247
+              },
+              "DoS": {
+                "count": 13112,
+                "detected": 13111,
+                "recall": 0.9999237339841367
+              },
+              "Reconnaissance": {
+                "count": 1107,
+                "detected": 955,
+                "recall": 0.8626919602529358
+              },
+              "Theft": {
+                "count": 39,
+                "detected": 20,
+                "recall": 0.5128205128205128
+              }
+            }
+          },
+          "5pct": {
+            "n": 35830,
+            "recall": 0.9913891482518934,
+            "fpr": 0.1905106321423405,
+            "tp": 28668,
+            "fp": 1317,
+            "standardized_pauc_1pct": 0.9130556139759731,
+            "family": {
+              "DDoS": {
+                "count": 14659,
+                "detected": 14544,
+                "recall": 0.9921549901084658
+              },
+              "DoS": {
+                "count": 13112,
+                "detected": 13112,
+                "recall": 1.0
+              },
+              "Reconnaissance": {
+                "count": 1107,
+                "detected": 973,
+                "recall": 0.8789521228545619
+              },
+              "Theft": {
+                "count": 39,
+                "detected": 39,
+                "recall": 1.0
+              }
+            }
+          }
+        },
+        "random_support_4": {
+          "1pct": {
+            "n": 35830,
+            "recall": 0.9796659404502541,
+            "fpr": 0.037610299435845505,
+            "tp": 28329,
+            "fp": 260,
+            "standardized_pauc_1pct": 0.7556439608520245,
+            "family": {
+              "DDoS": {
+                "count": 14659,
+                "detected": 14333,
+                "recall": 0.9777611023944335
+              },
+              "DoS": {
+                "count": 13112,
+                "detected": 13110,
+                "recall": 0.9998474679682733
+              },
+              "Reconnaissance": {
+                "count": 1107,
+                "detected": 872,
+                "recall": 0.7877145438121048
+              },
+              "Theft": {
+                "count": 39,
+                "detected": 14,
+                "recall": 0.358974358974359
+              }
+            }
+          },
+          "5pct": {
+            "n": 35830,
+            "recall": 0.9921153646643843,
+            "fpr": 0.18356719224649212,
+            "tp": 28689,
+            "fp": 1269,
+            "standardized_pauc_1pct": 0.7556439608520245,
+            "family": {
+              "DDoS": {
+                "count": 14659,
+                "detected": 14454,
+                "recall": 0.9860154171498738
+              },
+              "DoS": {
+                "count": 13112,
+                "detected": 13112,
+                "recall": 1.0
+              },
+              "Reconnaissance": {
+                "count": 1107,
+                "detected": 1084,
+                "recall": 0.979223125564589
+              },
+              "Theft": {
+                "count": 39,
+                "detected": 39,
+                "recall": 1.0
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "role": "test_balanced",
+      "comparison": "hard_pair_5",
+      "population": {
+        "rows": 6271,
+        "all_rows": 60000,
+        "normal": 2896,
+        "attack": 3375,
+        "all_normal": 30000,
+        "all_attack": 30000,
+        "families": {
+          "Benign": {
+            "all": 30000,
+            "retained": 2896
+          },
+          "DDoS": {
+            "all": 14661,
+            "retained": 1368
+          },
+          "DoS": {
+            "all": 13112,
+            "retained": 1575
+          },
+          "Reconnaissance": {
+            "all": 2188,
+            "retained": 418
+          },
+          "Theft": {
+            "all": 39,
+            "retained": 14
+          }
+        },
+        "mask_sha256": "48e967da7bffeb44b9ecea8d422ca032aa03c78e8c911246ed3423600b09604e"
+      },
+      "performances": {
+        "hard": {
+          "1pct": {
+            "n": 6271,
+            "recall": 0.9949629629629629,
+            "fpr": 0.08149171270718232,
+            "tp": 3358,
+            "fp": 236,
+            "standardized_pauc_1pct": 0.8310241611166124,
+            "family": {
+              "DDoS": {
+                "count": 1368,
+                "detected": 1365,
+                "recall": 0.9978070175438597
+              },
+              "DoS": {
+                "count": 1575,
+                "detected": 1574,
+                "recall": 0.9993650793650793
+              },
+              "Reconnaissance": {
+                "count": 418,
+                "detected": 405,
+                "recall": 0.9688995215311005
+              },
+              "Theft": {
+                "count": 14,
+                "detected": 14,
+                "recall": 1.0
+              }
+            }
+          },
+          "5pct": {
+            "n": 6271,
+            "recall": 0.9976296296296296,
+            "fpr": 0.31353591160220995,
+            "tp": 3367,
+            "fp": 908,
+            "standardized_pauc_1pct": 0.8310241611166124,
+            "family": {
+              "DDoS": {
+                "count": 1368,
+                "detected": 1365,
+                "recall": 0.9978070175438597
+              },
+              "DoS": {
+                "count": 1575,
+                "detected": 1575,
+                "recall": 1.0
+              },
+              "Reconnaissance": {
+                "count": 418,
+                "detected": 413,
+                "recall": 0.9880382775119617
+              },
+              "Theft": {
+                "count": 14,
+                "detected": 14,
+                "recall": 1.0
+              }
+            }
+          }
+        },
+        "random_support_5": {
+          "1pct": {
+            "n": 6271,
+            "recall": 0.9925925925925926,
+            "fpr": 0.07527624309392265,
+            "tp": 3350,
+            "fp": 218,
+            "standardized_pauc_1pct": 0.6755827428527947,
+            "family": {
+              "DDoS": {
+                "count": 1368,
+                "detected": 1364,
+                "recall": 0.9970760233918129
+              },
+              "DoS": {
+                "count": 1575,
+                "detected": 1575,
+                "recall": 1.0
+              },
+              "Reconnaissance": {
+                "count": 418,
+                "detected": 397,
+                "recall": 0.9497607655502392
+              },
+              "Theft": {
+                "count": 14,
+                "detected": 14,
+                "recall": 1.0
+              }
+            }
+          },
+          "5pct": {
+            "n": 6271,
+            "recall": 0.9976296296296296,
+            "fpr": 0.3031767955801105,
+            "tp": 3367,
+            "fp": 878,
+            "standardized_pauc_1pct": 0.6755827428527947,
+            "family": {
+              "DDoS": {
+                "count": 1368,
+                "detected": 1365,
+                "recall": 0.9978070175438597
+              },
+              "DoS": {
+                "count": 1575,
+                "detected": 1575,
+                "recall": 1.0
+              },
+              "Reconnaissance": {
+                "count": 418,
+                "detected": 413,
+                "recall": 0.9880382775119617
+              },
+              "Theft": {
+                "count": 14,
+                "detected": 14,
+                "recall": 1.0
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "role": "test_natural",
+      "comparison": "shared_full_input",
+      "population": {
+        "rows": 99998,
+        "all_rows": 100000,
+        "normal": 356,
+        "attack": 99642,
+        "all_normal": 358,
+        "all_attack": 99642,
+        "families": {
+          "Benign": {
+            "all": 358,
+            "retained": 356
+          },
+          "DDoS": {
+            "all": 48295,
+            "retained": 48295
+          },
+          "DoS": {
+            "all": 44257,
+            "retained": 44257
+          },
+          "Reconnaissance": {
+            "all": 6962,
+            "retained": 6962
+          },
+          "Theft": {
+            "all": 128,
+            "retained": 128
+          }
+        },
+        "mask_sha256": "d58abcafb913015d5483683d3904771857ffc4de6e76a38c22d26a2302172526"
+      },
+      "performances": {
+        "rf": {
+          "1pct": {
+            "n": 99998,
+            "recall": 0.960649123863431,
+            "fpr": 0.016853932584269662,
+            "tp": 95721,
+            "fp": 6,
+            "standardized_pauc_1pct": 0.8974348607289122,
+            "family": {
+              "DDoS": {
+                "count": 48295,
+                "detected": 47473,
+                "recall": 0.9829796045139249
+              },
+              "DoS": {
+                "count": 44257,
+                "detected": 44251,
+                "recall": 0.9998644282260434
+              },
+              "Reconnaissance": {
+                "count": 6962,
+                "detected": 3869,
+                "recall": 0.5557311117494973
+              },
+              "Theft": {
+                "count": 128,
+                "detected": 128,
+                "recall": 1.0
+              }
+            }
+          },
+          "5pct": {
+            "n": 99998,
+            "recall": 0.9935468978944622,
+            "fpr": 0.056179775280898875,
+            "tp": 98999,
+            "fp": 20,
+            "standardized_pauc_1pct": 0.8974348607289122,
+            "family": {
+              "DDoS": {
+                "count": 48295,
+                "detected": 47759,
+                "recall": 0.9889015426027539
+              },
+              "DoS": {
+                "count": 44257,
+                "detected": 44251,
+                "recall": 0.9998644282260434
+              },
+              "Reconnaissance": {
+                "count": 6962,
+                "detected": 6861,
+                "recall": 0.9854926745188164
+              },
+              "Theft": {
+                "count": 128,
+                "detected": 128,
+                "recall": 1.0
+              }
+            }
+          }
+        },
+        "ordinary": {
+          "1pct": {
+            "n": 99998,
+            "recall": 0.9564340338411513,
+            "fpr": 0.014044943820224719,
+            "tp": 95301,
+            "fp": 5,
+            "standardized_pauc_1pct": 0.8397853044065446,
+            "family": {
+              "DDoS": {
+                "count": 48295,
+                "detected": 47437,
+                "recall": 0.9822341857335127
+              },
+              "DoS": {
+                "count": 44257,
+                "detected": 44251,
+                "recall": 0.9998644282260434
+              },
+              "Reconnaissance": {
+                "count": 6962,
+                "detected": 3552,
+                "recall": 0.5101982189026142
+              },
+              "Theft": {
+                "count": 128,
+                "detected": 61,
+                "recall": 0.4765625
+              }
+            }
+          },
+          "5pct": {
+            "n": 99998,
+            "recall": 0.9639409084522591,
+            "fpr": 0.0449438202247191,
+            "tp": 96049,
+            "fp": 16,
+            "standardized_pauc_1pct": 0.8397853044065446,
+            "family": {
+              "DDoS": {
+                "count": 48295,
+                "detected": 47901,
+                "recall": 0.9918418055699347
+              },
+              "DoS": {
+                "count": 44257,
+                "detected": 44251,
+                "recall": 0.9998644282260434
+              },
+              "Reconnaissance": {
+                "count": 6962,
+                "detected": 3769,
+                "recall": 0.541367423154266
+              },
+              "Theft": {
+                "count": 128,
+                "detected": 128,
+                "recall": 1.0
+              }
+            }
+          }
+        },
+        "uniform": {
+          "1pct": {
+            "n": 99998,
+            "recall": 0.9572369081311094,
+            "fpr": 0.016853932584269662,
+            "tp": 95381,
+            "fp": 6,
+            "standardized_pauc_1pct": 0.9224320917679829,
+            "family": {
+              "DDoS": {
+                "count": 48295,
+                "detected": 47452,
+                "recall": 0.9825447768920178
+              },
+              "DoS": {
+                "count": 44257,
+                "detected": 44251,
+                "recall": 0.9998644282260434
+              },
+              "Reconnaissance": {
+                "count": 6962,
+                "detected": 3550,
+                "recall": 0.5099109451307096
+              },
+              "Theft": {
+                "count": 128,
+                "detected": 128,
+                "recall": 1.0
+              }
+            }
+          },
+          "5pct": {
+            "n": 99998,
+            "recall": 0.9647437827422172,
+            "fpr": 0.05337078651685393,
+            "tp": 96129,
+            "fp": 19,
+            "standardized_pauc_1pct": 0.9224320917679829,
+            "family": {
+              "DDoS": {
+                "count": 48295,
+                "detected": 47571,
+                "recall": 0.9850088000828243
+              },
+              "DoS": {
+                "count": 44257,
+                "detected": 44252,
+                "recall": 0.9998870235217028
+              },
+              "Reconnaissance": {
+                "count": 6962,
+                "detected": 4178,
+                "recall": 0.6001149095087619
+              },
+              "Theft": {
+                "count": 128,
+                "detected": 128,
+                "recall": 1.0
+              }
+            }
+          }
+        },
+        "score_only": {
+          "1pct": {
+            "n": 99998,
+            "recall": 0.9576584171333373,
+            "fpr": 0.014044943820224719,
+            "tp": 95423,
+            "fp": 5,
+            "standardized_pauc_1pct": 0.9012006997245952,
+            "family": {
+              "DDoS": {
+                "count": 48295,
+                "detected": 47449,
+                "recall": 0.9824826586603168
+              },
+              "DoS": {
+                "count": 44257,
+                "detected": 44251,
+                "recall": 0.9998644282260434
+              },
+              "Reconnaissance": {
+                "count": 6962,
+                "detected": 3595,
+                "recall": 0.5163746049985636
+              },
+              "Theft": {
+                "count": 128,
+                "detected": 128,
+                "recall": 1.0
+              }
+            }
+          },
+          "5pct": {
+            "n": 99998,
+            "recall": 0.992573412817888,
+            "fpr": 0.06741573033707865,
+            "tp": 98902,
+            "fp": 24,
+            "standardized_pauc_1pct": 0.9012006997245952,
+            "family": {
+              "DDoS": {
+                "count": 48295,
+                "detected": 47571,
+                "recall": 0.9850088000828243
+              },
+              "DoS": {
+                "count": 44257,
+                "detected": 44251,
+                "recall": 0.9998644282260434
+              },
+              "Reconnaissance": {
+                "count": 6962,
+                "detected": 6952,
+                "recall": 0.9985636311404769
+              },
+              "Theft": {
+                "count": 128,
+                "detected": 128,
+                "recall": 1.0
+              }
+            }
+          }
+        },
+        "permuted_1": {
+          "1pct": {
+            "n": 99998,
+            "recall": 0.9567050039140121,
+            "fpr": 0.008426966292134831,
+            "tp": 95328,
+            "fp": 3,
+            "standardized_pauc_1pct": 0.976274953668445,
+            "family": {
+              "DDoS": {
+                "count": 48295,
+                "detected": 47427,
+                "recall": 0.9820271249611761
+              },
+              "DoS": {
+                "count": 44257,
+                "detected": 44251,
+                "recall": 0.9998644282260434
+              },
+              "Reconnaissance": {
+                "count": 6962,
+                "detected": 3525,
+                "recall": 0.5063200229819017
+              },
+              "Theft": {
+                "count": 128,
+                "detected": 125,
+                "recall": 0.9765625
+              }
+            }
+          },
+          "5pct": {
+            "n": 99998,
+            "recall": 0.9573372674173541,
+            "fpr": 0.07865168539325842,
+            "tp": 95391,
+            "fp": 28,
+            "standardized_pauc_1pct": 0.976274953668445,
+            "family": {
+              "DDoS": {
+                "count": 48295,
+                "detected": 47459,
+                "recall": 0.9826897194326535
+              },
+              "DoS": {
+                "count": 44257,
+                "detected": 44253,
+                "recall": 0.9999096188173622
+              },
+              "Reconnaissance": {
+                "count": 6962,
+                "detected": 3551,
+                "recall": 0.5100545820166619
+              },
+              "Theft": {
+                "count": 128,
+                "detected": 128,
+                "recall": 1.0
+              }
+            }
+          }
+        },
+        "permuted_2": {
+          "1pct": {
+            "n": 99998,
+            "recall": 0.9570361895586199,
+            "fpr": 0.011235955056179775,
+            "tp": 95361,
+            "fp": 4,
+            "standardized_pauc_1pct": 0.8503031117336488,
+            "family": {
+              "DDoS": {
+                "count": 48295,
+                "detected": 47458,
+                "recall": 0.9826690133554198
+              },
+              "DoS": {
+                "count": 44257,
+                "detected": 44251,
+                "recall": 0.9998644282260434
+              },
+              "Reconnaissance": {
+                "count": 6962,
+                "detected": 3527,
+                "recall": 0.5066072967538063
+              },
+              "Theft": {
+                "count": 128,
+                "detected": 125,
+                "recall": 0.9765625
+              }
+            }
+          },
+          "5pct": {
+            "n": 99998,
+            "recall": 0.9996085987836455,
+            "fpr": 0.06741573033707865,
+            "tp": 99603,
+            "fp": 24,
+            "standardized_pauc_1pct": 0.8503031117336488,
+            "family": {
+              "DDoS": {
+                "count": 48295,
+                "detected": 48280,
+                "recall": 0.9996894088414949
+              },
+              "DoS": {
+                "count": 44257,
+                "detected": 44252,
+                "recall": 0.9998870235217028
+              },
+              "Reconnaissance": {
+                "count": 6962,
+                "detected": 6943,
+                "recall": 0.997270899166906
+              },
+              "Theft": {
+                "count": 128,
+                "detected": 128,
+                "recall": 1.0
+              }
+            }
+          }
+        },
+        "permuted_3": {
+          "1pct": {
+            "n": 99998,
+            "recall": 0.9563738182694045,
+            "fpr": 0.011235955056179775,
+            "tp": 95295,
+            "fp": 4,
+            "standardized_pauc_1pct": 0.9732952274716292,
+            "family": {
+              "DDoS": {
+                "count": 48295,
+                "detected": 47451,
+                "recall": 0.9825240708147841
+              },
+              "DoS": {
+                "count": 44257,
+                "detected": 44251,
+                "recall": 0.9998644282260434
+              },
+              "Reconnaissance": {
+                "count": 6962,
+                "detected": 3532,
+                "recall": 0.5073254811835679
+              },
+              "Theft": {
+                "count": 128,
+                "detected": 61,
+                "recall": 0.4765625
+              }
+            }
+          },
+          "5pct": {
+            "n": 99998,
+            "recall": 0.9598462495734731,
+            "fpr": 0.05056179775280899,
+            "tp": 95641,
+            "fp": 18,
+            "standardized_pauc_1pct": 0.9732952274716292,
+            "family": {
+              "DDoS": {
+                "count": 48295,
+                "detected": 47588,
+                "recall": 0.9853608033957967
+              },
+              "DoS": {
+                "count": 44257,
+                "detected": 44251,
+                "recall": 0.9998644282260434
+              },
+              "Reconnaissance": {
+                "count": 6962,
+                "detected": 3674,
+                "recall": 0.5277219189887963
+              },
+              "Theft": {
+                "count": 128,
+                "detected": 128,
+                "recall": 1.0
+              }
+            }
+          }
+        },
+        "permuted_4": {
+          "1pct": {
+            "n": 99998,
+            "recall": 0.9570261536299954,
+            "fpr": 0.011235955056179775,
+            "tp": 95360,
+            "fp": 4,
+            "standardized_pauc_1pct": 0.9193485553896976,
+            "family": {
+              "DDoS": {
+                "count": 48295,
+                "detected": 47448,
+                "recall": 0.9824619525830831
+              },
+              "DoS": {
+                "count": 44257,
+                "detected": 44251,
+                "recall": 0.9998644282260434
+              },
+              "Reconnaissance": {
+                "count": 6962,
+                "detected": 3533,
+                "recall": 0.5074691180695202
+              },
+              "Theft": {
+                "count": 128,
+                "detected": 128,
+                "recall": 1.0
+              }
+            }
+          },
+          "5pct": {
+            "n": 99998,
+            "recall": 0.974849962867064,
+            "fpr": 0.05056179775280899,
+            "tp": 97136,
+            "fp": 18,
+            "standardized_pauc_1pct": 0.9193485553896976,
+            "family": {
+              "DDoS": {
+                "count": 48295,
+                "detected": 47567,
+                "recall": 0.9849259757738896
+              },
+              "DoS": {
+                "count": 44257,
+                "detected": 44252,
+                "recall": 0.9998870235217028
+              },
+              "Reconnaissance": {
+                "count": 6962,
+                "detected": 5189,
+                "recall": 0.7453318012065498
+              },
+              "Theft": {
+                "count": 128,
+                "detected": 128,
+                "recall": 1.0
+              }
+            }
+          }
+        },
+        "permuted_5": {
+          "1pct": {
+            "n": 99998,
+            "recall": 0.9562333152686618,
+            "fpr": 0.011235955056179775,
+            "tp": 95281,
+            "fp": 4,
+            "standardized_pauc_1pct": 0.8701379395125748,
+            "family": {
+              "DDoS": {
+                "count": 48295,
+                "detected": 47437,
+                "recall": 0.9822341857335127
+              },
+              "DoS": {
+                "count": 44257,
+                "detected": 44251,
+                "recall": 0.9998644282260434
+              },
+              "Reconnaissance": {
+                "count": 6962,
+                "detected": 3532,
+                "recall": 0.5073254811835679
+              },
+              "Theft": {
+                "count": 128,
+                "detected": 61,
+                "recall": 0.4765625
+              }
+            }
+          },
+          "5pct": {
+            "n": 99998,
+            "recall": 0.9585014351377933,
+            "fpr": 0.056179775280898875,
+            "tp": 95507,
+            "fp": 20,
+            "standardized_pauc_1pct": 0.8701379395125748,
+            "family": {
+              "DDoS": {
+                "count": 48295,
+                "detected": 47462,
+                "recall": 0.9827518376643545
+              },
+              "DoS": {
+                "count": 44257,
+                "detected": 44252,
+                "recall": 0.9998870235217028
+              },
+              "Reconnaissance": {
+                "count": 6962,
+                "detected": 3665,
+                "recall": 0.5264291870152256
+              },
+              "Theft": {
+                "count": 128,
+                "detected": 128,
+                "recall": 1.0
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "role": "test_natural",
+      "comparison": "hard_pair_1",
+      "population": {
+        "rows": 90445,
+        "all_rows": 100000,
+        "normal": 342,
+        "attack": 90103,
+        "all_normal": 358,
+        "all_attack": 99642,
+        "families": {
+          "Benign": {
+            "all": 358,
+            "retained": 342
+          },
+          "DDoS": {
+            "all": 48295,
+            "retained": 42372
+          },
+          "DoS": {
+            "all": 44257,
+            "retained": 40786
+          },
+          "Reconnaissance": {
+            "all": 6962,
+            "retained": 6840
+          },
+          "Theft": {
+            "all": 128,
+            "retained": 105
+          }
+        },
+        "mask_sha256": "66c1c2f466949161547710344191cdba2755aa42f037fb608829c0e6c1a84d07"
+      },
+      "performances": {
+        "hard": {
+          "1pct": {
+            "n": 90445,
+            "recall": 0.9520326737178563,
+            "fpr": 0.011695906432748537,
+            "tp": 85781,
+            "fp": 4,
+            "standardized_pauc_1pct": 0.896432259929461,
+            "family": {
+              "DDoS": {
+                "count": 42372,
+                "detected": 41531,
+                "recall": 0.980151987161333
+              },
+              "DoS": {
+                "count": 40786,
+                "detected": 40780,
+                "recall": 0.9998528906977885
+              },
+              "Reconnaissance": {
+                "count": 6840,
+                "detected": 3433,
+                "recall": 0.5019005847953216
+              },
+              "Theft": {
+                "count": 105,
+                "detected": 37,
+                "recall": 0.3523809523809524
+              }
+            }
+          },
+          "5pct": {
+            "n": 90445,
+            "recall": 0.9597904620267915,
+            "fpr": 0.05263157894736842,
+            "tp": 86480,
+            "fp": 18,
+            "standardized_pauc_1pct": 0.896432259929461,
+            "family": {
+              "DDoS": {
+                "count": 42372,
+                "detected": 42021,
+                "recall": 0.9917162276975361
+              },
+              "DoS": {
+                "count": 40786,
+                "detected": 40780,
+                "recall": 0.9998528906977885
+              },
+              "Reconnaissance": {
+                "count": 6840,
+                "detected": 3574,
+                "recall": 0.5225146198830409
+              },
+              "Theft": {
+                "count": 105,
+                "detected": 105,
+                "recall": 1.0
+              }
+            }
+          }
+        },
+        "random_support_1": {
+          "1pct": {
+            "n": 90445,
+            "recall": 0.9474712273731174,
+            "fpr": 0.014619883040935672,
+            "tp": 85370,
+            "fp": 5,
+            "standardized_pauc_1pct": 0.8253595503527018,
+            "family": {
+              "DDoS": {
+                "count": 42372,
+                "detected": 41527,
+                "recall": 0.9800575851977721
+              },
+              "DoS": {
+                "count": 40786,
+                "detected": 40781,
+                "recall": 0.9998774089148237
+              },
+              "Reconnaissance": {
+                "count": 6840,
+                "detected": 3024,
+                "recall": 0.4421052631578947
+              },
+              "Theft": {
+                "count": 105,
+                "detected": 38,
+                "recall": 0.3619047619047619
+              }
+            }
+          },
+          "5pct": {
+            "n": 90445,
+            "recall": 0.951832902345094,
+            "fpr": 0.06725146198830409,
+            "tp": 85763,
+            "fp": 23,
+            "standardized_pauc_1pct": 0.8253595503527018,
+            "family": {
+              "DDoS": {
+                "count": 42372,
+                "detected": 41623,
+                "recall": 0.9823232323232324
+              },
+              "DoS": {
+                "count": 40786,
+                "detected": 40782,
+                "recall": 0.999901927131859
+              },
+              "Reconnaissance": {
+                "count": 6840,
+                "detected": 3253,
+                "recall": 0.47558479532163744
+              },
+              "Theft": {
+                "count": 105,
+                "detected": 105,
+                "recall": 1.0
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "role": "test_natural",
+      "comparison": "hard_pair_2",
+      "population": {
+        "rows": 96488,
+        "all_rows": 100000,
+        "normal": 79,
+        "attack": 96409,
+        "all_normal": 358,
+        "all_attack": 99642,
+        "families": {
+          "Benign": {
+            "all": 358,
+            "retained": 79
+          },
+          "DDoS": {
+            "all": 48295,
+            "retained": 48282
+          },
+          "DoS": {
+            "all": 44257,
+            "retained": 44244
+          },
+          "Reconnaissance": {
+            "all": 6962,
+            "retained": 3755
+          },
+          "Theft": {
+            "all": 128,
+            "retained": 128
+          }
+        },
+        "mask_sha256": "6b8f5bbefe880a072453d903d268b09807036536fb2f1274c6e2cbf49e465e94"
+      },
+      "performances": {
+        "hard": {
+          "1pct": {
+            "n": 96488,
+            "recall": 0.9847628333454346,
+            "fpr": 0.0379746835443038,
+            "tp": 94940,
+            "fp": 3,
+            "standardized_pauc_1pct": 0.7156951349075972,
+            "family": {
+              "DDoS": {
+                "count": 48282,
+                "detected": 47454,
+                "recall": 0.9828507518329812
+              },
+              "DoS": {
+                "count": 44244,
+                "detected": 44241,
+                "recall": 0.9999321941958231
+              },
+              "Reconnaissance": {
+                "count": 3755,
+                "detected": 3185,
+                "recall": 0.848202396804261
+              },
+              "Theft": {
+                "count": 128,
+                "detected": 60,
+                "recall": 0.46875
+              }
+            }
+          },
+          "5pct": {
+            "n": 96488,
+            "recall": 0.9914634525822278,
+            "fpr": 0.20253164556962025,
+            "tp": 95586,
+            "fp": 16,
+            "standardized_pauc_1pct": 0.7156951349075972,
+            "family": {
+              "DDoS": {
+                "count": 48282,
+                "detected": 47944,
+                "recall": 0.9929994614970382
+              },
+              "DoS": {
+                "count": 44244,
+                "detected": 44241,
+                "recall": 0.9999321941958231
+              },
+              "Reconnaissance": {
+                "count": 3755,
+                "detected": 3273,
+                "recall": 0.8716378162450067
+              },
+              "Theft": {
+                "count": 128,
+                "detected": 128,
+                "recall": 1.0
+              }
+            }
+          }
+        },
+        "random_support_2": {
+          "1pct": {
+            "n": 96488,
+            "recall": 0.9842338370898982,
+            "fpr": 0.012658227848101266,
+            "tp": 94889,
+            "fp": 1,
+            "standardized_pauc_1pct": 0.7276313002951048,
+            "family": {
+              "DDoS": {
+                "count": 48282,
+                "detected": 47442,
+                "recall": 0.9826022120044737
+              },
+              "DoS": {
+                "count": 44244,
+                "detected": 44240,
+                "recall": 0.9999095922610975
+              },
+              "Reconnaissance": {
+                "count": 3755,
+                "detected": 3146,
+                "recall": 0.8378162450066577
+              },
+              "Theft": {
+                "count": 128,
+                "detected": 61,
+                "recall": 0.4765625
+              }
+            }
+          },
+          "5pct": {
+            "n": 96488,
+            "recall": 0.9857689634785134,
+            "fpr": 0.189873417721519,
+            "tp": 95037,
+            "fp": 15,
+            "standardized_pauc_1pct": 0.7276313002951048,
+            "family": {
+              "DDoS": {
+                "count": 48282,
+                "detected": 47511,
+                "recall": 0.984031316018392
+              },
+              "DoS": {
+                "count": 44244,
+                "detected": 44242,
+                "recall": 0.9999547961305488
+              },
+              "Reconnaissance": {
+                "count": 3755,
+                "detected": 3223,
+                "recall": 0.8583222370173103
+              },
+              "Theft": {
+                "count": 128,
+                "detected": 61,
+                "recall": 0.4765625
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "role": "test_natural",
+      "comparison": "hard_pair_3",
+      "population": {
+        "rows": 99998,
+        "all_rows": 100000,
+        "normal": 356,
+        "attack": 99642,
+        "all_normal": 358,
+        "all_attack": 99642,
+        "families": {
+          "Benign": {
+            "all": 358,
+            "retained": 356
+          },
+          "DDoS": {
+            "all": 48295,
+            "retained": 48295
+          },
+          "DoS": {
+            "all": 44257,
+            "retained": 44257
+          },
+          "Reconnaissance": {
+            "all": 6962,
+            "retained": 6962
+          },
+          "Theft": {
+            "all": 128,
+            "retained": 128
+          }
+        },
+        "mask_sha256": "d58abcafb913015d5483683d3904771857ffc4de6e76a38c22d26a2302172526"
+      },
+      "performances": {
+        "hard": {
+          "1pct": {
+            "n": 99998,
+            "recall": 0.9566247164850163,
+            "fpr": 0.011235955056179775,
+            "tp": 95320,
+            "fp": 4,
+            "standardized_pauc_1pct": 0.9005534160439594,
+            "family": {
+              "DDoS": {
+                "count": 48295,
+                "detected": 47454,
+                "recall": 0.9825861890464851
+              },
+              "DoS": {
+                "count": 44257,
+                "detected": 44251,
+                "recall": 0.9998644282260434
+              },
+              "Reconnaissance": {
+                "count": 6962,
+                "detected": 3555,
+                "recall": 0.5106291295604711
+              },
+              "Theft": {
+                "count": 128,
+                "detected": 60,
+                "recall": 0.46875
+              }
+            }
+          },
+          "5pct": {
+            "n": 99998,
+            "recall": 0.9636398305935249,
+            "fpr": 0.05337078651685393,
+            "tp": 96019,
+            "fp": 19,
+            "standardized_pauc_1pct": 0.9005534160439594,
+            "family": {
+              "DDoS": {
+                "count": 48295,
+                "detected": 47944,
+                "recall": 0.9927321668909825
+              },
+              "DoS": {
+                "count": 44257,
+                "detected": 44251,
+                "recall": 0.9998644282260434
+              },
+              "Reconnaissance": {
+                "count": 6962,
+                "detected": 3696,
+                "recall": 0.5308819304797472
+              },
+              "Theft": {
+                "count": 128,
+                "detected": 128,
+                "recall": 1.0
+              }
+            }
+          }
+        },
+        "random_support_3": {
+          "1pct": {
+            "n": 99998,
+            "recall": 0.9566548242708898,
+            "fpr": 0.014044943820224719,
+            "tp": 95323,
+            "fp": 5,
+            "standardized_pauc_1pct": 0.8489633257452964,
+            "family": {
+              "DDoS": {
+                "count": 48295,
+                "detected": 47434,
+                "recall": 0.9821720675018117
+              },
+              "DoS": {
+                "count": 44257,
+                "detected": 44251,
+                "recall": 0.9998644282260434
+              },
+              "Reconnaissance": {
+                "count": 6962,
+                "detected": 3577,
+                "recall": 0.513789141051422
+              },
+              "Theft": {
+                "count": 128,
+                "detected": 61,
+                "recall": 0.4765625
+              }
+            }
+          },
+          "5pct": {
+            "n": 99998,
+            "recall": 0.97780052588266,
+            "fpr": 0.05056179775280899,
+            "tp": 97430,
+            "fp": 18,
+            "standardized_pauc_1pct": 0.8489633257452964,
+            "family": {
+              "DDoS": {
+                "count": 48295,
+                "detected": 48280,
+                "recall": 0.9996894088414949
+              },
+              "DoS": {
+                "count": 44257,
+                "detected": 44252,
+                "recall": 0.9998870235217028
+              },
+              "Reconnaissance": {
+                "count": 6962,
+                "detected": 4770,
+                "recall": 0.6851479459925309
+              },
+              "Theft": {
+                "count": 128,
+                "detected": 128,
+                "recall": 1.0
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "role": "test_natural",
+      "comparison": "hard_pair_4",
+      "population": {
+        "rows": 96479,
+        "all_rows": 100000,
+        "normal": 80,
+        "attack": 96399,
+        "all_normal": 358,
+        "all_attack": 99642,
+        "families": {
+          "Benign": {
+            "all": 358,
+            "retained": 80
+          },
+          "DDoS": {
+            "all": 48295,
+            "retained": 48291
+          },
+          "DoS": {
+            "all": 44257,
+            "retained": 44257
+          },
+          "Reconnaissance": {
+            "all": 6962,
+            "retained": 3723
+          },
+          "Theft": {
+            "all": 128,
+            "retained": 128
+          }
+        },
+        "mask_sha256": "419698851758a76a938db4ec14fa9a0de73a16c1e6ae21d758b6e53736b3beab"
+      },
+      "performances": {
+        "hard": {
+          "1pct": {
+            "n": 96479,
+            "recall": 0.984854614674426,
+            "fpr": 0.0375,
+            "tp": 94939,
+            "fp": 3,
+            "standardized_pauc_1pct": 0.7157177707956999,
+            "family": {
+              "DDoS": {
+                "count": 48291,
+                "detected": 47454,
+                "recall": 0.9826675778095297
+              },
+              "DoS": {
+                "count": 44257,
+                "detected": 44251,
+                "recall": 0.9998644282260434
+              },
+              "Reconnaissance": {
+                "count": 3723,
+                "detected": 3174,
+                "recall": 0.8525382755842063
+              },
+              "Theft": {
+                "count": 128,
+                "detected": 60,
+                "recall": 0.46875
+              }
+            }
+          },
+          "5pct": {
+            "n": 96479,
+            "recall": 0.9914314463842986,
+            "fpr": 0.2,
+            "tp": 95573,
+            "fp": 16,
+            "standardized_pauc_1pct": 0.7157177707956999,
+            "family": {
+              "DDoS": {
+                "count": 48291,
+                "detected": 47941,
+                "recall": 0.9927522726802096
+              },
+              "DoS": {
+                "count": 44257,
+                "detected": 44251,
+                "recall": 0.9998644282260434
+              },
+              "Reconnaissance": {
+                "count": 3723,
+                "detected": 3253,
+                "recall": 0.873757722266989
+              },
+              "Theft": {
+                "count": 128,
+                "detected": 128,
+                "recall": 1.0
+              }
+            }
+          }
+        },
+        "random_support_4": {
+          "1pct": {
+            "n": 96479,
+            "recall": 0.9791802819531323,
+            "fpr": 0.0125,
+            "tp": 94392,
+            "fp": 1,
+            "standardized_pauc_1pct": 0.7748939304349631,
+            "family": {
+              "DDoS": {
+                "count": 48291,
+                "detected": 47163,
+                "recall": 0.9766416102379325
+              },
+              "DoS": {
+                "count": 44257,
+                "detected": 44248,
+                "recall": 0.999796642339065
+              },
+              "Reconnaissance": {
+                "count": 3723,
+                "detected": 2931,
+                "recall": 0.7872683319903304
+              },
+              "Theft": {
+                "count": 128,
+                "detected": 50,
+                "recall": 0.390625
+              }
+            }
+          },
+          "5pct": {
+            "n": 96479,
+            "recall": 0.992209462753763,
+            "fpr": 0.2125,
+            "tp": 95648,
+            "fp": 17,
+            "standardized_pauc_1pct": 0.7748939304349631,
+            "family": {
+              "DDoS": {
+                "count": 48291,
+                "detected": 47631,
+                "recall": 0.9863328570541094
+              },
+              "DoS": {
+                "count": 44257,
+                "detected": 44252,
+                "recall": 0.9998870235217028
+              },
+              "Reconnaissance": {
+                "count": 3723,
+                "detected": 3637,
+                "recall": 0.9769003491807682
+              },
+              "Theft": {
+                "count": 128,
+                "detected": 128,
+                "recall": 1.0
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "role": "test_natural",
+      "comparison": "hard_pair_5",
+      "population": {
+        "rows": 11364,
+        "all_rows": 100000,
+        "normal": 36,
+        "attack": 11328,
+        "all_normal": 358,
+        "all_attack": 99642,
+        "families": {
+          "Benign": {
+            "all": 358,
+            "retained": 36
+          },
+          "DDoS": {
+            "all": 48295,
+            "retained": 4664
+          },
+          "DoS": {
+            "all": 44257,
+            "retained": 5198
+          },
+          "Reconnaissance": {
+            "all": 6962,
+            "retained": 1413
+          },
+          "Theft": {
+            "all": 128,
+            "retained": 53
+          }
+        },
+        "mask_sha256": "61ba8275ac57ae71a4cdf6ffe86ee001386d721722f391beaa22b53a5b82c0f5"
+      },
+      "performances": {
+        "hard": {
+          "1pct": {
+            "n": 11364,
+            "recall": 0.994968220338983,
+            "fpr": 0.08333333333333333,
+            "tp": 11271,
+            "fp": 3,
+            "standardized_pauc_1pct": 0.7456828634698919,
+            "family": {
+              "DDoS": {
+                "count": 4664,
+                "detected": 4648,
+                "recall": 0.9965694682675815
+              },
+              "DoS": {
+                "count": 5198,
+                "detected": 5192,
+                "recall": 0.9988457098884186
+              },
+              "Reconnaissance": {
+                "count": 1413,
+                "detected": 1379,
+                "recall": 0.9759377211606511
+              },
+              "Theft": {
+                "count": 53,
+                "detected": 52,
+                "recall": 0.9811320754716981
+              }
+            }
+          },
+          "5pct": {
+            "n": 11364,
+            "recall": 0.9971751412429378,
+            "fpr": 0.3333333333333333,
+            "tp": 11296,
+            "fp": 12,
+            "standardized_pauc_1pct": 0.7456828634698919,
+            "family": {
+              "DDoS": {
+                "count": 4664,
+                "detected": 4649,
+                "recall": 0.9967838765008576
+              },
+              "DoS": {
+                "count": 5198,
+                "detected": 5192,
+                "recall": 0.9988457098884186
+              },
+              "Reconnaissance": {
+                "count": 1413,
+                "detected": 1402,
+                "recall": 0.9922151450813871
+              },
+              "Theft": {
+                "count": 53,
+                "detected": 53,
+                "recall": 1.0
+              }
+            }
+          }
+        },
+        "random_support_5": {
+          "1pct": {
+            "n": 11364,
+            "recall": 0.9925847457627118,
+            "fpr": 0.08333333333333333,
+            "tp": 11244,
+            "fp": 3,
+            "standardized_pauc_1pct": 0.9935677682196292,
+            "family": {
+              "DDoS": {
+                "count": 4664,
+                "detected": 4647,
+                "recall": 0.9963550600343053
+              },
+              "DoS": {
+                "count": 5198,
+                "detected": 5192,
+                "recall": 0.9988457098884186
+              },
+              "Reconnaissance": {
+                "count": 1413,
+                "detected": 1352,
+                "recall": 0.9568294409058741
+              },
+              "Theft": {
+                "count": 53,
+                "detected": 53,
+                "recall": 1.0
+              }
+            }
+          },
+          "5pct": {
+            "n": 11364,
+            "recall": 0.997263418079096,
+            "fpr": 0.3333333333333333,
+            "tp": 11297,
+            "fp": 12,
+            "standardized_pauc_1pct": 0.9935677682196292,
+            "family": {
+              "DDoS": {
+                "count": 4664,
+                "detected": 4649,
+                "recall": 0.9967838765008576
+              },
+              "DoS": {
+                "count": 5198,
+                "detected": 5193,
+                "recall": 0.9990380915736822
+              },
+              "Reconnaissance": {
+                "count": 1413,
+                "detected": 1402,
+                "recall": 0.9922151450813871
+              },
+              "Theft": {
+                "count": 53,
+                "detected": 53,
+                "recall": 1.0
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

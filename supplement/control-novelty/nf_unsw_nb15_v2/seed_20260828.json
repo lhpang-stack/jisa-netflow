@@ -1,0 +1,4963 @@
+{
+  "domain": "nf_unsw_nb15_v2",
+  "seed": 20260828,
+  "selected": {
+    "hard": 0.5,
+    "ordinary": 0.0,
+    "permuted_1": 1.0,
+    "permuted_2": 0.25,
+    "permuted_3": 1.0,
+    "permuted_4": 1.0,
+    "permuted_5": 0.5,
+    "random_support_1": 0.25,
+    "random_support_2": 0.25,
+    "random_support_3": 0.25,
+    "random_support_4": 0.75,
+    "random_support_5": 0.25,
+    "rf": 1.0,
+    "score_only": 0.25,
+    "uniform": 0.5
+  },
+  "rows": [
+    {
+      "role": "test_balanced",
+      "comparison": "shared_full_input",
+      "population": {
+        "rows": 52604,
+        "all_rows": 60000,
+        "normal": 29817,
+        "attack": 22787,
+        "all_normal": 30000,
+        "all_attack": 30000,
+        "families": {
+          "Analysis": {
+            "all": 756,
+            "retained": 200
+          },
+          "Backdoor": {
+            "all": 751,
+            "retained": 229
+          },
+          "Benign": {
+            "all": 30000,
+            "retained": 29817
+          },
+          "DoS": {
+            "all": 1842,
+            "retained": 1289
+          },
+          "Exploits": {
+            "all": 9751,
+            "retained": 9137
+          },
+          "Fuzzers": {
+            "all": 7010,
+            "retained": 6466
+          },
+          "Generic": {
+            "all": 5282,
+            "retained": 1352
+          },
+          "Reconnaissance": {
+            "all": 4029,
+            "retained": 3535
+          },
+          "Shellcode": {
+            "all": 502,
+            "retained": 502
+          },
+          "Worms": {
+            "all": 77,
+            "retained": 77
+          }
+        },
+        "mask_sha256": "588d00ae564529ac3a7bd8ecc93b14b67063533e5737e2dbd95bfc92f33ccd42"
+      },
+      "performances": {
+        "rf": {
+          "1pct": {
+            "n": 52604,
+            "recall": 0.8565848948962127,
+            "fpr": 0.011000435992889962,
+            "tp": 19519,
+            "fp": 328,
+            "standardized_pauc_1pct": 0.7509382901435465,
+            "family": {
+              "Analysis": {
+                "count": 200,
+                "detected": 87,
+                "recall": 0.435
+              },
+              "Backdoor": {
+                "count": 229,
+                "detected": 210,
+                "recall": 0.9170305676855895
+              },
+              "DoS": {
+                "count": 1289,
+                "detected": 981,
+                "recall": 0.761055081458495
+              },
+              "Exploits": {
+                "count": 9137,
+                "detected": 7487,
+                "recall": 0.8194155630951078
+              },
+              "Fuzzers": {
+                "count": 6466,
+                "detected": 5483,
+                "recall": 0.8479740179399938
+              },
+              "Generic": {
+                "count": 1352,
+                "detected": 1176,
+                "recall": 0.8698224852071006
+              },
+              "Reconnaissance": {
+                "count": 3535,
+                "detected": 3532,
+                "recall": 0.9991513437057992
+              },
+              "Shellcode": {
+                "count": 502,
+                "detected": 486,
+                "recall": 0.9681274900398407
+              },
+              "Worms": {
+                "count": 77,
+                "detected": 77,
+                "recall": 1.0
+              }
+            }
+          },
+          "5pct": {
+            "n": 52604,
+            "recall": 0.9979374204590337,
+            "fpr": 0.04638293590904517,
+            "tp": 22740,
+            "fp": 1383,
+            "standardized_pauc_1pct": 0.7509382901435465,
+            "family": {
+              "Analysis": {
+                "count": 200,
+                "detected": 196,
+                "recall": 0.98
+              },
+              "Backdoor": {
+                "count": 229,
+                "detected": 229,
+                "recall": 1.0
+              },
+              "DoS": {
+                "count": 1289,
+                "detected": 1266,
+                "recall": 0.9821567106283942
+              },
+              "Exploits": {
+                "count": 9137,
+                "detected": 9117,
+                "recall": 0.9978110977344862
+              },
+              "Fuzzers": {
+                "count": 6466,
+                "detected": 6466,
+                "recall": 1.0
+              },
+              "Generic": {
+                "count": 1352,
+                "detected": 1352,
+                "recall": 1.0
+              },
+              "Reconnaissance": {
+                "count": 3535,
+                "detected": 3535,
+                "recall": 1.0
+              },
+              "Shellcode": {
+                "count": 502,
+                "detected": 502,
+                "recall": 1.0
+              },
+              "Worms": {
+                "count": 77,
+                "detected": 77,
+                "recall": 1.0
+              }
+            }
+          }
+        },
+        "ordinary": {
+          "1pct": {
+            "n": 52604,
+            "recall": 0.5073945670777198,
+            "fpr": 0.01059798101754033,
+            "tp": 11562,
+            "fp": 316,
+            "standardized_pauc_1pct": 0.6197893026232917,
+            "family": {
+              "Analysis": {
+                "count": 200,
+                "detected": 74,
+                "recall": 0.37
+              },
+              "Backdoor": {
+                "count": 229,
+                "detected": 112,
+                "recall": 0.4890829694323144
+              },
+              "DoS": {
+                "count": 1289,
+                "detected": 731,
+                "recall": 0.5671062839410396
+              },
+              "Exploits": {
+                "count": 9137,
+                "detected": 6134,
+                "recall": 0.6713363248330962
+              },
+              "Fuzzers": {
+                "count": 6466,
+                "detected": 2073,
+                "recall": 0.32060006186204765
+              },
+              "Generic": {
+                "count": 1352,
+                "detected": 829,
+                "recall": 0.6131656804733728
+              },
+              "Reconnaissance": {
+                "count": 3535,
+                "detected": 1478,
+                "recall": 0.4181046676096181
+              },
+              "Shellcode": {
+                "count": 502,
+                "detected": 110,
+                "recall": 0.21912350597609562
+              },
+              "Worms": {
+                "count": 77,
+                "detected": 21,
+                "recall": 0.2727272727272727
+              }
+            }
+          },
+          "5pct": {
+            "n": 52604,
+            "recall": 0.9984640365120463,
+            "fpr": 0.05258745011235201,
+            "tp": 22752,
+            "fp": 1568,
+            "standardized_pauc_1pct": 0.6197893026232917,
+            "family": {
+              "Analysis": {
+                "count": 200,
+                "detected": 200,
+                "recall": 1.0
+              },
+              "Backdoor": {
+                "count": 229,
+                "detected": 229,
+                "recall": 1.0
+              },
+              "DoS": {
+                "count": 1289,
+                "detected": 1288,
+                "recall": 0.9992242048099301
+              },
+              "Exploits": {
+                "count": 9137,
+                "detected": 9130,
+                "recall": 0.9992338842070702
+              },
+              "Fuzzers": {
+                "count": 6466,
+                "detected": 6447,
+                "recall": 0.9970615527373956
+              },
+              "Generic": {
+                "count": 1352,
+                "detected": 1347,
+                "recall": 0.996301775147929
+              },
+              "Reconnaissance": {
+                "count": 3535,
+                "detected": 3535,
+                "recall": 1.0
+              },
+              "Shellcode": {
+                "count": 502,
+                "detected": 499,
+                "recall": 0.9940239043824701
+              },
+              "Worms": {
+                "count": 77,
+                "detected": 77,
+                "recall": 1.0
+              }
+            }
+          }
+        },
+        "uniform": {
+          "1pct": {
+            "n": 52604,
+            "recall": 0.7305481195418441,
+            "fpr": 0.011537042626689472,
+            "tp": 16647,
+            "fp": 344,
+            "standardized_pauc_1pct": 0.7129410822834056,
+            "family": {
+              "Analysis": {
+                "count": 200,
+                "detected": 101,
+                "recall": 0.505
+              },
+              "Backdoor": {
+                "count": 229,
+                "detected": 141,
+                "recall": 0.6157205240174672
+              },
+              "DoS": {
+                "count": 1289,
+                "detected": 995,
+                "recall": 0.7719162141194724
+              },
+              "Exploits": {
+                "count": 9137,
+                "detected": 8277,
+                "recall": 0.9058772025829047
+              },
+              "Fuzzers": {
+                "count": 6466,
+                "detected": 3840,
+                "recall": 0.5938756572842561
+              },
+              "Generic": {
+                "count": 1352,
+                "detected": 1101,
+                "recall": 0.8143491124260355
+              },
+              "Reconnaissance": {
+                "count": 3535,
+                "detected": 1726,
+                "recall": 0.48826025459688827
+              },
+              "Shellcode": {
+                "count": 502,
+                "detected": 391,
+                "recall": 0.7788844621513944
+              },
+              "Worms": {
+                "count": 77,
+                "detected": 75,
+                "recall": 0.974025974025974
+              }
+            }
+          },
+          "5pct": {
+            "n": 52604,
+            "recall": 1.0,
+            "fpr": 0.0524868363685146,
+            "tp": 22787,
+            "fp": 1565,
+            "standardized_pauc_1pct": 0.7129410822834056,
+            "family": {
+              "Analysis": {
+                "count": 200,
+                "detected": 200,
+                "recall": 1.0
+              },
+              "Backdoor": {
+                "count": 229,
+                "detected": 229,
+                "recall": 1.0
+              },
+              "DoS": {
+                "count": 1289,
+                "detected": 1289,
+                "recall": 1.0
+              },
+              "Exploits": {
+                "count": 9137,
+                "detected": 9137,
+                "recall": 1.0
+              },
+              "Fuzzers": {
+                "count": 6466,
+                "detected": 6466,
+                "recall": 1.0
+              },
+              "Generic": {
+                "count": 1352,
+                "detected": 1352,
+                "recall": 1.0
+              },
+              "Reconnaissance": {
+                "count": 3535,
+                "detected": 3535,
+                "recall": 1.0
+              },
+              "Shellcode": {
+                "count": 502,
+                "detected": 502,
+                "recall": 1.0
+              },
+              "Worms": {
+                "count": 77,
+                "detected": 77,
+                "recall": 1.0
+              }
+            }
+          }
+        },
+        "score_only": {
+          "1pct": {
+            "n": 52604,
+            "recall": 0.5913020581910738,
+            "fpr": 0.010899822249052555,
+            "tp": 13474,
+            "fp": 325,
+            "standardized_pauc_1pct": 0.678116950249679,
+            "family": {
+              "Analysis": {
+                "count": 200,
+                "detected": 177,
+                "recall": 0.885
+              },
+              "Backdoor": {
+                "count": 229,
+                "detected": 119,
+                "recall": 0.519650655021834
+              },
+              "DoS": {
+                "count": 1289,
+                "detected": 943,
+                "recall": 0.7315748642358417
+              },
+              "Exploits": {
+                "count": 9137,
+                "detected": 7091,
+                "recall": 0.7760752982379336
+              },
+              "Fuzzers": {
+                "count": 6466,
+                "detected": 2426,
+                "recall": 0.37519331889885554
+              },
+              "Generic": {
+                "count": 1352,
+                "detected": 964,
+                "recall": 0.7130177514792899
+              },
+              "Reconnaissance": {
+                "count": 3535,
+                "detected": 1485,
+                "recall": 0.4200848656294201
+              },
+              "Shellcode": {
+                "count": 502,
+                "detected": 247,
+                "recall": 0.49203187250996017
+              },
+              "Worms": {
+                "count": 77,
+                "detected": 22,
+                "recall": 0.2857142857142857
+              }
+            }
+          },
+          "5pct": {
+            "n": 52604,
+            "recall": 1.0,
+            "fpr": 0.05121239561324077,
+            "tp": 22787,
+            "fp": 1527,
+            "standardized_pauc_1pct": 0.678116950249679,
+            "family": {
+              "Analysis": {
+                "count": 200,
+                "detected": 200,
+                "recall": 1.0
+              },
+              "Backdoor": {
+                "count": 229,
+                "detected": 229,
+                "recall": 1.0
+              },
+              "DoS": {
+                "count": 1289,
+                "detected": 1289,
+                "recall": 1.0
+              },
+              "Exploits": {
+                "count": 9137,
+                "detected": 9137,
+                "recall": 1.0
+              },
+              "Fuzzers": {
+                "count": 6466,
+                "detected": 6466,
+                "recall": 1.0
+              },
+              "Generic": {
+                "count": 1352,
+                "detected": 1352,
+                "recall": 1.0
+              },
+              "Reconnaissance": {
+                "count": 3535,
+                "detected": 3535,
+                "recall": 1.0
+              },
+              "Shellcode": {
+                "count": 502,
+                "detected": 502,
+                "recall": 1.0
+              },
+              "Worms": {
+                "count": 77,
+                "detected": 77,
+                "recall": 1.0
+              }
+            }
+          }
+        },
+        "permuted_1": {
+          "1pct": {
+            "n": 52604,
+            "recall": 0.7170316408478519,
+            "fpr": 0.011402890968239595,
+            "tp": 16339,
+            "fp": 340,
+            "standardized_pauc_1pct": 0.7499205357628091,
+            "family": {
+              "Analysis": {
+                "count": 200,
+                "detected": 63,
+                "recall": 0.315
+              },
+              "Backdoor": {
+                "count": 229,
+                "detected": 150,
+                "recall": 0.6550218340611353
+              },
+              "DoS": {
+                "count": 1289,
+                "detected": 946,
+                "recall": 0.7339022498060512
+              },
+              "Exploits": {
+                "count": 9137,
+                "detected": 8002,
+                "recall": 0.8757797964320893
+              },
+              "Fuzzers": {
+                "count": 6466,
+                "detected": 3862,
+                "recall": 0.5972780699041138
+              },
+              "Generic": {
+                "count": 1352,
+                "detected": 1220,
+                "recall": 0.9023668639053254
+              },
+              "Reconnaissance": {
+                "count": 3535,
+                "detected": 1713,
+                "recall": 0.48458274398868456
+              },
+              "Shellcode": {
+                "count": 502,
+                "detected": 309,
+                "recall": 0.6155378486055777
+              },
+              "Worms": {
+                "count": 77,
+                "detected": 74,
+                "recall": 0.961038961038961
+              }
+            }
+          },
+          "5pct": {
+            "n": 52604,
+            "recall": 1.0,
+            "fpr": 0.047925679981218765,
+            "tp": 22787,
+            "fp": 1429,
+            "standardized_pauc_1pct": 0.7499205357628091,
+            "family": {
+              "Analysis": {
+                "count": 200,
+                "detected": 200,
+                "recall": 1.0
+              },
+              "Backdoor": {
+                "count": 229,
+                "detected": 229,
+                "recall": 1.0
+              },
+              "DoS": {
+                "count": 1289,
+                "detected": 1289,
+                "recall": 1.0
+              },
+              "Exploits": {
+                "count": 9137,
+                "detected": 9137,
+                "recall": 1.0
+              },
+              "Fuzzers": {
+                "count": 6466,
+                "detected": 6466,
+                "recall": 1.0
+              },
+              "Generic": {
+                "count": 1352,
+                "detected": 1352,
+                "recall": 1.0
+              },
+              "Reconnaissance": {
+                "count": 3535,
+                "detected": 3535,
+                "recall": 1.0
+              },
+              "Shellcode": {
+                "count": 502,
+                "detected": 502,
+                "recall": 1.0
+              },
+              "Worms": {
+                "count": 77,
+                "detected": 77,
+                "recall": 1.0
+              }
+            }
+          }
+        },
+        "permuted_2": {
+          "1pct": {
+            "n": 52604,
+            "recall": 0.841093606003423,
+            "fpr": 0.011503504712077003,
+            "tp": 19166,
+            "fp": 343,
+            "standardized_pauc_1pct": 0.7040611479278497,
+            "family": {
+              "Analysis": {
+                "count": 200,
+                "detected": 92,
+                "recall": 0.46
+              },
+              "Backdoor": {
+                "count": 229,
+                "detected": 170,
+                "recall": 0.74235807860262
+              },
+              "DoS": {
+                "count": 1289,
+                "detected": 1040,
+                "recall": 0.8068269976726145
+              },
+              "Exploits": {
+                "count": 9137,
+                "detected": 8556,
+                "recall": 0.9364123891868228
+              },
+              "Fuzzers": {
+                "count": 6466,
+                "detected": 4489,
+                "recall": 0.6942468295700588
+              },
+              "Generic": {
+                "count": 1352,
+                "detected": 1064,
+                "recall": 0.7869822485207101
+              },
+              "Reconnaissance": {
+                "count": 3535,
+                "detected": 3336,
+                "recall": 0.9437057991513437
+              },
+              "Shellcode": {
+                "count": 502,
+                "detected": 342,
+                "recall": 0.6812749003984063
+              },
+              "Worms": {
+                "count": 77,
+                "detected": 77,
+                "recall": 1.0
+              }
+            }
+          },
+          "5pct": {
+            "n": 52604,
+            "recall": 1.0,
+            "fpr": 0.05208438139316497,
+            "tp": 22787,
+            "fp": 1553,
+            "standardized_pauc_1pct": 0.7040611479278497,
+            "family": {
+              "Analysis": {
+                "count": 200,
+                "detected": 200,
+                "recall": 1.0
+              },
+              "Backdoor": {
+                "count": 229,
+                "detected": 229,
+                "recall": 1.0
+              },
+              "DoS": {
+                "count": 1289,
+                "detected": 1289,
+                "recall": 1.0
+              },
+              "Exploits": {
+                "count": 9137,
+                "detected": 9137,
+                "recall": 1.0
+              },
+              "Fuzzers": {
+                "count": 6466,
+                "detected": 6466,
+                "recall": 1.0
+              },
+              "Generic": {
+                "count": 1352,
+                "detected": 1352,
+                "recall": 1.0
+              },
+              "Reconnaissance": {
+                "count": 3535,
+                "detected": 3535,
+                "recall": 1.0
+              },
+              "Shellcode": {
+                "count": 502,
+                "detected": 502,
+                "recall": 1.0
+              },
+              "Worms": {
+                "count": 77,
+                "detected": 77,
+                "recall": 1.0
+              }
+            }
+          }
+        },
+        "permuted_3": {
+          "1pct": {
+            "n": 52604,
+            "recall": 0.7538069952165708,
+            "fpr": 0.01173827011436429,
+            "tp": 17177,
+            "fp": 350,
+            "standardized_pauc_1pct": 0.6768645724029385,
+            "family": {
+              "Analysis": {
+                "count": 200,
+                "detected": 93,
+                "recall": 0.465
+              },
+              "Backdoor": {
+                "count": 229,
+                "detected": 164,
+                "recall": 0.7161572052401747
+              },
+              "DoS": {
+                "count": 1289,
+                "detected": 1017,
+                "recall": 0.7889837083010085
+              },
+              "Exploits": {
+                "count": 9137,
+                "detected": 8330,
+                "recall": 0.9116777935865163
+              },
+              "Fuzzers": {
+                "count": 6466,
+                "detected": 3781,
+                "recall": 0.5847510052582741
+              },
+              "Generic": {
+                "count": 1352,
+                "detected": 1168,
+                "recall": 0.863905325443787
+              },
+              "Reconnaissance": {
+                "count": 3535,
+                "detected": 2225,
+                "recall": 0.6294200848656294
+              },
+              "Shellcode": {
+                "count": 502,
+                "detected": 325,
+                "recall": 0.647410358565737
+              },
+              "Worms": {
+                "count": 77,
+                "detected": 74,
+                "recall": 0.961038961038961
+              }
+            }
+          },
+          "5pct": {
+            "n": 52604,
+            "recall": 1.0,
+            "fpr": 0.05298990508770165,
+            "tp": 22787,
+            "fp": 1580,
+            "standardized_pauc_1pct": 0.6768645724029385,
+            "family": {
+              "Analysis": {
+                "count": 200,
+                "detected": 200,
+                "recall": 1.0
+              },
+              "Backdoor": {
+                "count": 229,
+                "detected": 229,
+                "recall": 1.0
+              },
+              "DoS": {
+                "count": 1289,
+                "detected": 1289,
+                "recall": 1.0
+              },
+              "Exploits": {
+                "count": 9137,
+                "detected": 9137,
+                "recall": 1.0
+              },
+              "Fuzzers": {
+                "count": 6466,
+                "detected": 6466,
+                "recall": 1.0
+              },
+              "Generic": {
+                "count": 1352,
+                "detected": 1352,
+                "recall": 1.0
+              },
+              "Reconnaissance": {
+                "count": 3535,
+                "detected": 3535,
+                "recall": 1.0
+              },
+              "Shellcode": {
+                "count": 502,
+                "detected": 502,
+                "recall": 1.0
+              },
+              "Worms": {
+                "count": 77,
+                "detected": 77,
+                "recall": 1.0
+              }
+            }
+          }
+        },
+        "permuted_4": {
+          "1pct": {
+            "n": 52604,
+            "recall": 0.6989072716899987,
+            "fpr": 0.01160411845591441,
+            "tp": 15926,
+            "fp": 346,
+            "standardized_pauc_1pct": 0.7252980946769993,
+            "family": {
+              "Analysis": {
+                "count": 200,
+                "detected": 113,
+                "recall": 0.565
+              },
+              "Backdoor": {
+                "count": 229,
+                "detected": 161,
+                "recall": 0.7030567685589519
+              },
+              "DoS": {
+                "count": 1289,
+                "detected": 1001,
+                "recall": 0.7765709852598914
+              },
+              "Exploits": {
+                "count": 9137,
+                "detected": 7769,
+                "recall": 0.850279085038853
+              },
+              "Fuzzers": {
+                "count": 6466,
+                "detected": 3677,
+                "recall": 0.5686668728734922
+              },
+              "Generic": {
+                "count": 1352,
+                "detected": 1229,
+                "recall": 0.9090236686390533
+              },
+              "Reconnaissance": {
+                "count": 3535,
+                "detected": 1623,
+                "recall": 0.4591230551626591
+              },
+              "Shellcode": {
+                "count": 502,
+                "detected": 281,
+                "recall": 0.5597609561752988
+              },
+              "Worms": {
+                "count": 77,
+                "detected": 72,
+                "recall": 0.935064935064935
+              }
+            }
+          },
+          "5pct": {
+            "n": 52604,
+            "recall": 0.9898626409795058,
+            "fpr": 0.05054163732099138,
+            "tp": 22556,
+            "fp": 1507,
+            "standardized_pauc_1pct": 0.7252980946769993,
+            "family": {
+              "Analysis": {
+                "count": 200,
+                "detected": 160,
+                "recall": 0.8
+              },
+              "Backdoor": {
+                "count": 229,
+                "detected": 229,
+                "recall": 1.0
+              },
+              "DoS": {
+                "count": 1289,
+                "detected": 1224,
+                "recall": 0.9495733126454616
+              },
+              "Exploits": {
+                "count": 9137,
+                "detected": 9038,
+                "recall": 0.9891649337857065
+              },
+              "Fuzzers": {
+                "count": 6466,
+                "detected": 6442,
+                "recall": 0.9962882771419734
+              },
+              "Generic": {
+                "count": 1352,
+                "detected": 1350,
+                "recall": 0.9985207100591716
+              },
+              "Reconnaissance": {
+                "count": 3535,
+                "detected": 3534,
+                "recall": 0.9997171145685997
+              },
+              "Shellcode": {
+                "count": 502,
+                "detected": 502,
+                "recall": 1.0
+              },
+              "Worms": {
+                "count": 77,
+                "detected": 77,
+                "recall": 1.0
+              }
+            }
+          }
+        },
+        "permuted_5": {
+          "1pct": {
+            "n": 52604,
+            "recall": 0.6557686400140431,
+            "fpr": 0.01167119428513935,
+            "tp": 14943,
+            "fp": 348,
+            "standardized_pauc_1pct": 0.681462948565044,
+            "family": {
+              "Analysis": {
+                "count": 200,
+                "detected": 116,
+                "recall": 0.58
+              },
+              "Backdoor": {
+                "count": 229,
+                "detected": 170,
+                "recall": 0.74235807860262
+              },
+              "DoS": {
+                "count": 1289,
+                "detected": 956,
+                "recall": 0.7416602017067494
+              },
+              "Exploits": {
+                "count": 9137,
+                "detected": 7455,
+                "recall": 0.8159133194702857
+              },
+              "Fuzzers": {
+                "count": 6466,
+                "detected": 3248,
+                "recall": 0.5023198267862666
+              },
+              "Generic": {
+                "count": 1352,
+                "detected": 1104,
+                "recall": 0.8165680473372781
+              },
+              "Reconnaissance": {
+                "count": 3535,
+                "detected": 1531,
+                "recall": 0.4330975954738331
+              },
+              "Shellcode": {
+                "count": 502,
+                "detected": 329,
+                "recall": 0.6553784860557769
+              },
+              "Worms": {
+                "count": 77,
+                "detected": 34,
+                "recall": 0.44155844155844154
+              }
+            }
+          },
+          "5pct": {
+            "n": 52604,
+            "recall": 1.0,
+            "fpr": 0.0516148505885904,
+            "tp": 22787,
+            "fp": 1539,
+            "standardized_pauc_1pct": 0.681462948565044,
+            "family": {
+              "Analysis": {
+                "count": 200,
+                "detected": 200,
+                "recall": 1.0
+              },
+              "Backdoor": {
+                "count": 229,
+                "detected": 229,
+                "recall": 1.0
+              },
+              "DoS": {
+                "count": 1289,
+                "detected": 1289,
+                "recall": 1.0
+              },
+              "Exploits": {
+                "count": 9137,
+                "detected": 9137,
+                "recall": 1.0
+              },
+              "Fuzzers": {
+                "count": 6466,
+                "detected": 6466,
+                "recall": 1.0
+              },
+              "Generic": {
+                "count": 1352,
+                "detected": 1352,
+                "recall": 1.0
+              },
+              "Reconnaissance": {
+                "count": 3535,
+                "detected": 3535,
+                "recall": 1.0
+              },
+              "Shellcode": {
+                "count": 502,
+                "detected": 502,
+                "recall": 1.0
+              },
+              "Worms": {
+                "count": 77,
+                "detected": 77,
+                "recall": 1.0
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "role": "test_balanced",
+      "comparison": "hard_pair_1",
+      "population": {
+        "rows": 21586,
+        "all_rows": 60000,
+        "normal": 9623,
+        "attack": 11963,
+        "all_normal": 30000,
+        "all_attack": 30000,
+        "families": {
+          "Analysis": {
+            "all": 756,
+            "retained": 141
+          },
+          "Backdoor": {
+            "all": 751,
+            "retained": 107
+          },
+          "Benign": {
+            "all": 30000,
+            "retained": 9623
+          },
+          "DoS": {
+            "all": 1842,
+            "retained": 1051
+          },
+          "Exploits": {
+            "all": 9751,
+            "retained": 7075
+          },
+          "Fuzzers": {
+            "all": 7010,
+            "retained": 2212
+          },
+          "Generic": {
+            "all": 5282,
+            "retained": 708
+          },
+          "Reconnaissance": {
+            "all": 4029,
+            "retained": 146
+          },
+          "Shellcode": {
+            "all": 502,
+            "retained": 502
+          },
+          "Worms": {
+            "all": 77,
+            "retained": 21
+          }
+        },
+        "mask_sha256": "b0c488c422b4471f6d016412bf69b27cc08662851479a74d49e7050ee5cb1400"
+      },
+      "performances": {
+        "hard": {
+          "1pct": {
+            "n": 21586,
+            "recall": 0.9280280866003511,
+            "fpr": 0.028889119817104854,
+            "tp": 11102,
+            "fp": 278,
+            "standardized_pauc_1pct": 0.698846684935929,
+            "family": {
+              "Analysis": {
+                "count": 141,
+                "detected": 36,
+                "recall": 0.2553191489361702
+              },
+              "Backdoor": {
+                "count": 107,
+                "detected": 104,
+                "recall": 0.9719626168224299
+              },
+              "DoS": {
+                "count": 1051,
+                "detected": 887,
+                "recall": 0.8439581351094196
+              },
+              "Exploits": {
+                "count": 7075,
+                "detected": 6627,
+                "recall": 0.936678445229682
+              },
+              "Fuzzers": {
+                "count": 2212,
+                "detected": 2110,
+                "recall": 0.953887884267631
+              },
+              "Generic": {
+                "count": 708,
+                "detected": 688,
+                "recall": 0.9717514124293786
+              },
+              "Reconnaissance": {
+                "count": 146,
+                "detected": 141,
+                "recall": 0.9657534246575342
+              },
+              "Shellcode": {
+                "count": 502,
+                "detected": 488,
+                "recall": 0.9721115537848606
+              },
+              "Worms": {
+                "count": 21,
+                "detected": 21,
+                "recall": 1.0
+              }
+            }
+          },
+          "5pct": {
+            "n": 21586,
+            "recall": 0.9881300677087687,
+            "fpr": 0.11389379611347812,
+            "tp": 11821,
+            "fp": 1096,
+            "standardized_pauc_1pct": 0.698846684935929,
+            "family": {
+              "Analysis": {
+                "count": 141,
+                "detected": 140,
+                "recall": 0.9929078014184397
+              },
+              "Backdoor": {
+                "count": 107,
+                "detected": 105,
+                "recall": 0.9813084112149533
+              },
+              "DoS": {
+                "count": 1051,
+                "detected": 1037,
+                "recall": 0.9866793529971456
+              },
+              "Exploits": {
+                "count": 7075,
+                "detected": 7033,
+                "recall": 0.9940636042402827
+              },
+              "Fuzzers": {
+                "count": 2212,
+                "detected": 2140,
+                "recall": 0.9674502712477396
+              },
+              "Generic": {
+                "count": 708,
+                "detected": 705,
+                "recall": 0.9957627118644068
+              },
+              "Reconnaissance": {
+                "count": 146,
+                "detected": 145,
+                "recall": 0.9931506849315068
+              },
+              "Shellcode": {
+                "count": 502,
+                "detected": 495,
+                "recall": 0.9860557768924303
+              },
+              "Worms": {
+                "count": 21,
+                "detected": 21,
+                "recall": 1.0
+              }
+            }
+          }
+        },
+        "random_support_1": {
+          "1pct": {
+            "n": 21586,
+            "recall": 0.7814093454819026,
+            "fpr": 0.03263015691572275,
+            "tp": 9348,
+            "fp": 314,
+            "standardized_pauc_1pct": 0.5765038754377269,
+            "family": {
+              "Analysis": {
+                "count": 141,
+                "detected": 32,
+                "recall": 0.22695035460992907
+              },
+              "Backdoor": {
+                "count": 107,
+                "detected": 87,
+                "recall": 0.8130841121495327
+              },
+              "DoS": {
+                "count": 1051,
+                "detected": 760,
+                "recall": 0.7231208372978116
+              },
+              "Exploits": {
+                "count": 7075,
+                "detected": 5973,
+                "recall": 0.8442402826855123
+              },
+              "Fuzzers": {
+                "count": 2212,
+                "detected": 1409,
+                "recall": 0.6369801084990958
+              },
+              "Generic": {
+                "count": 708,
+                "detected": 665,
+                "recall": 0.9392655367231638
+              },
+              "Reconnaissance": {
+                "count": 146,
+                "detected": 86,
+                "recall": 0.589041095890411
+              },
+              "Shellcode": {
+                "count": 502,
+                "detected": 321,
+                "recall": 0.6394422310756972
+              },
+              "Worms": {
+                "count": 21,
+                "detected": 15,
+                "recall": 0.7142857142857143
+              }
+            }
+          },
+          "5pct": {
+            "n": 21586,
+            "recall": 0.9932291231296497,
+            "fpr": 0.08947313727527798,
+            "tp": 11882,
+            "fp": 861,
+            "standardized_pauc_1pct": 0.5765038754377269,
+            "family": {
+              "Analysis": {
+                "count": 141,
+                "detected": 126,
+                "recall": 0.8936170212765957
+              },
+              "Backdoor": {
+                "count": 107,
+                "detected": 107,
+                "recall": 1.0
+              },
+              "DoS": {
+                "count": 1051,
+                "detected": 1026,
+                "recall": 0.9762131303520457
+              },
+              "Exploits": {
+                "count": 7075,
+                "detected": 7036,
+                "recall": 0.9944876325088339
+              },
+              "Fuzzers": {
+                "count": 2212,
+                "detected": 2210,
+                "recall": 0.9990958408679927
+              },
+              "Generic": {
+                "count": 708,
+                "detected": 708,
+                "recall": 1.0
+              },
+              "Reconnaissance": {
+                "count": 146,
+                "detected": 146,
+                "recall": 1.0
+              },
+              "Shellcode": {
+                "count": 502,
+                "detected": 502,
+                "recall": 1.0
+              },
+              "Worms": {
+                "count": 21,
+                "detected": 21,
+                "recall": 1.0
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "role": "test_balanced",
+      "comparison": "hard_pair_2",
+      "population": {
+        "rows": 10682,
+        "all_rows": 60000,
+        "normal": 962,
+        "attack": 9720,
+        "all_normal": 30000,
+        "all_attack": 30000,
+        "families": {
+          "Analysis": {
+            "all": 756,
+            "retained": 127
+          },
+          "Backdoor": {
+            "all": 751,
+            "retained": 58
+          },
+          "Benign": {
+            "all": 30000,
+            "retained": 962
+          },
+          "DoS": {
+            "all": 1842,
+            "retained": 870
+          },
+          "Exploits": {
+            "all": 9751,
+            "retained": 6353
+          },
+          "Fuzzers": {
+            "all": 7010,
+            "retained": 1640
+          },
+          "Generic": {
+            "all": 5282,
+            "retained": 529
+          },
+          "Reconnaissance": {
+            "all": 4029,
+            "retained": 90
+          },
+          "Shellcode": {
+            "all": 502,
+            "retained": 32
+          },
+          "Worms": {
+            "all": 77,
+            "retained": 21
+          }
+        },
+        "mask_sha256": "15e554990962c9a5ad75bea4e03f8268f2e33c4ea9199400cf5558c24f912af1"
+      },
+      "performances": {
+        "hard": {
+          "1pct": {
+            "n": 10682,
+            "recall": 0.9167695473251029,
+            "fpr": 0.2203742203742204,
+            "tp": 8911,
+            "fp": 212,
+            "standardized_pauc_1pct": 0.5669801141604603,
+            "family": {
+              "Analysis": {
+                "count": 127,
+                "detected": 23,
+                "recall": 0.18110236220472442
+              },
+              "Backdoor": {
+                "count": 58,
+                "detected": 57,
+                "recall": 0.9827586206896551
+              },
+              "DoS": {
+                "count": 870,
+                "detected": 712,
+                "recall": 0.8183908045977012
+              },
+              "Exploits": {
+                "count": 6353,
+                "detected": 5924,
+                "recall": 0.9324728474736345
+              },
+              "Fuzzers": {
+                "count": 1640,
+                "detected": 1547,
+                "recall": 0.9432926829268292
+              },
+              "Generic": {
+                "count": 529,
+                "detected": 510,
+                "recall": 0.9640831758034026
+              },
+              "Reconnaissance": {
+                "count": 90,
+                "detected": 86,
+                "recall": 0.9555555555555556
+              },
+              "Shellcode": {
+                "count": 32,
+                "detected": 31,
+                "recall": 0.96875
+              },
+              "Worms": {
+                "count": 21,
+                "detected": 21,
+                "recall": 1.0
+              }
+            }
+          },
+          "5pct": {
+            "n": 10682,
+            "recall": 0.988477366255144,
+            "fpr": 0.6029106029106029,
+            "tp": 9608,
+            "fp": 580,
+            "standardized_pauc_1pct": 0.5669801141604603,
+            "family": {
+              "Analysis": {
+                "count": 127,
+                "detected": 126,
+                "recall": 0.9921259842519685
+              },
+              "Backdoor": {
+                "count": 58,
+                "detected": 58,
+                "recall": 1.0
+              },
+              "DoS": {
+                "count": 870,
+                "detected": 858,
+                "recall": 0.9862068965517241
+              },
+              "Exploits": {
+                "count": 6353,
+                "detected": 6324,
+                "recall": 0.9954352274515976
+              },
+              "Fuzzers": {
+                "count": 1640,
+                "detected": 1574,
+                "recall": 0.9597560975609756
+              },
+              "Generic": {
+                "count": 529,
+                "detected": 527,
+                "recall": 0.996219281663516
+              },
+              "Reconnaissance": {
+                "count": 90,
+                "detected": 89,
+                "recall": 0.9888888888888889
+              },
+              "Shellcode": {
+                "count": 32,
+                "detected": 31,
+                "recall": 0.96875
+              },
+              "Worms": {
+                "count": 21,
+                "detected": 21,
+                "recall": 1.0
+              }
+            }
+          }
+        },
+        "random_support_2": {
+          "1pct": {
+            "n": 10682,
+            "recall": 0.8360082304526749,
+            "fpr": 0.16943866943866945,
+            "tp": 8126,
+            "fp": 163,
+            "standardized_pauc_1pct": 0.508163620391426,
+            "family": {
+              "Analysis": {
+                "count": 127,
+                "detected": 54,
+                "recall": 0.4251968503937008
+              },
+              "Backdoor": {
+                "count": 58,
+                "detected": 48,
+                "recall": 0.8275862068965517
+              },
+              "DoS": {
+                "count": 870,
+                "detected": 646,
+                "recall": 0.7425287356321839
+              },
+              "Exploits": {
+                "count": 6353,
+                "detected": 5377,
+                "recall": 0.8463717928537698
+              },
+              "Fuzzers": {
+                "count": 1640,
+                "detected": 1406,
+                "recall": 0.8573170731707317
+              },
+              "Generic": {
+                "count": 529,
+                "detected": 463,
+                "recall": 0.8752362948960303
+              },
+              "Reconnaissance": {
+                "count": 90,
+                "detected": 82,
+                "recall": 0.9111111111111111
+              },
+              "Shellcode": {
+                "count": 32,
+                "detected": 31,
+                "recall": 0.96875
+              },
+              "Worms": {
+                "count": 21,
+                "detected": 19,
+                "recall": 0.9047619047619048
+              }
+            }
+          },
+          "5pct": {
+            "n": 10682,
+            "recall": 0.9079218106995884,
+            "fpr": 0.6278586278586279,
+            "tp": 8825,
+            "fp": 604,
+            "standardized_pauc_1pct": 0.508163620391426,
+            "family": {
+              "Analysis": {
+                "count": 127,
+                "detected": 126,
+                "recall": 0.9921259842519685
+              },
+              "Backdoor": {
+                "count": 58,
+                "detected": 51,
+                "recall": 0.8793103448275862
+              },
+              "DoS": {
+                "count": 870,
+                "detected": 783,
+                "recall": 0.9
+              },
+              "Exploits": {
+                "count": 6353,
+                "detected": 5738,
+                "recall": 0.9031953407838816
+              },
+              "Fuzzers": {
+                "count": 1640,
+                "detected": 1514,
+                "recall": 0.9231707317073171
+              },
+              "Generic": {
+                "count": 529,
+                "detected": 477,
+                "recall": 0.9017013232514177
+              },
+              "Reconnaissance": {
+                "count": 90,
+                "detected": 84,
+                "recall": 0.9333333333333333
+              },
+              "Shellcode": {
+                "count": 32,
+                "detected": 31,
+                "recall": 0.96875
+              },
+              "Worms": {
+                "count": 21,
+                "detected": 21,
+                "recall": 1.0
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "role": "test_balanced",
+      "comparison": "hard_pair_3",
+      "population": {
+        "rows": 11947,
+        "all_rows": 60000,
+        "normal": 1311,
+        "attack": 10636,
+        "all_normal": 30000,
+        "all_attack": 30000,
+        "families": {
+          "Analysis": {
+            "all": 756,
+            "retained": 148
+          },
+          "Backdoor": {
+            "all": 751,
+            "retained": 102
+          },
+          "Benign": {
+            "all": 30000,
+            "retained": 1311
+          },
+          "DoS": {
+            "all": 1842,
+            "retained": 981
+          },
+          "Exploits": {
+            "all": 9751,
+            "retained": 6574
+          },
+          "Fuzzers": {
+            "all": 7010,
+            "retained": 1968
+          },
+          "Generic": {
+            "all": 5282,
+            "retained": 675
+          },
+          "Reconnaissance": {
+            "all": 4029,
+            "retained": 133
+          },
+          "Shellcode": {
+            "all": 502,
+            "retained": 34
+          },
+          "Worms": {
+            "all": 77,
+            "retained": 21
+          }
+        },
+        "mask_sha256": "c2a912743a49857e2727c2a01a8f5ab18e13066dfde48f9e0ba470a445a2314b"
+      },
+      "performances": {
+        "hard": {
+          "1pct": {
+            "n": 11947,
+            "recall": 0.9233734486649117,
+            "fpr": 0.18077803203661327,
+            "tp": 9821,
+            "fp": 237,
+            "standardized_pauc_1pct": 0.5832039499518362,
+            "family": {
+              "Analysis": {
+                "count": 148,
+                "detected": 43,
+                "recall": 0.2905405405405405
+              },
+              "Backdoor": {
+                "count": 102,
+                "detected": 99,
+                "recall": 0.9705882352941176
+              },
+              "DoS": {
+                "count": 981,
+                "detected": 822,
+                "recall": 0.8379204892966361
+              },
+              "Exploits": {
+                "count": 6574,
+                "detected": 6146,
+                "recall": 0.9348950410708853
+              },
+              "Fuzzers": {
+                "count": 1968,
+                "detected": 1873,
+                "recall": 0.9517276422764228
+              },
+              "Generic": {
+                "count": 675,
+                "detected": 655,
+                "recall": 0.9703703703703703
+              },
+              "Reconnaissance": {
+                "count": 133,
+                "detected": 129,
+                "recall": 0.9699248120300752
+              },
+              "Shellcode": {
+                "count": 34,
+                "detected": 33,
+                "recall": 0.9705882352941176
+              },
+              "Worms": {
+                "count": 21,
+                "detected": 21,
+                "recall": 1.0
+              }
+            }
+          },
+          "5pct": {
+            "n": 11947,
+            "recall": 0.9891876645355396,
+            "fpr": 0.540045766590389,
+            "tp": 10521,
+            "fp": 708,
+            "standardized_pauc_1pct": 0.5832039499518362,
+            "family": {
+              "Analysis": {
+                "count": 148,
+                "detected": 147,
+                "recall": 0.9932432432432432
+              },
+              "Backdoor": {
+                "count": 102,
+                "detected": 100,
+                "recall": 0.9803921568627451
+              },
+              "DoS": {
+                "count": 981,
+                "detected": 969,
+                "recall": 0.9877675840978594
+              },
+              "Exploits": {
+                "count": 6574,
+                "detected": 6545,
+                "recall": 0.9955886826893824
+              },
+              "Fuzzers": {
+                "count": 1968,
+                "detected": 1902,
+                "recall": 0.9664634146341463
+              },
+              "Generic": {
+                "count": 675,
+                "detected": 672,
+                "recall": 0.9955555555555555
+              },
+              "Reconnaissance": {
+                "count": 133,
+                "detected": 132,
+                "recall": 0.9924812030075187
+              },
+              "Shellcode": {
+                "count": 34,
+                "detected": 33,
+                "recall": 0.9705882352941176
+              },
+              "Worms": {
+                "count": 21,
+                "detected": 21,
+                "recall": 1.0
+              }
+            }
+          }
+        },
+        "random_support_3": {
+          "1pct": {
+            "n": 11947,
+            "recall": 0.8889620157954118,
+            "fpr": 0.19069412662090007,
+            "tp": 9455,
+            "fp": 250,
+            "standardized_pauc_1pct": 0.5261389286997054,
+            "family": {
+              "Analysis": {
+                "count": 148,
+                "detected": 74,
+                "recall": 0.5
+              },
+              "Backdoor": {
+                "count": 102,
+                "detected": 96,
+                "recall": 0.9411764705882353
+              },
+              "DoS": {
+                "count": 981,
+                "detected": 813,
+                "recall": 0.8287461773700305
+              },
+              "Exploits": {
+                "count": 6574,
+                "detected": 6195,
+                "recall": 0.9423486461819288
+              },
+              "Fuzzers": {
+                "count": 1968,
+                "detected": 1470,
+                "recall": 0.7469512195121951
+              },
+              "Generic": {
+                "count": 675,
+                "detected": 638,
+                "recall": 0.9451851851851852
+              },
+              "Reconnaissance": {
+                "count": 133,
+                "detected": 129,
+                "recall": 0.9699248120300752
+              },
+              "Shellcode": {
+                "count": 34,
+                "detected": 20,
+                "recall": 0.5882352941176471
+              },
+              "Worms": {
+                "count": 21,
+                "detected": 20,
+                "recall": 0.9523809523809523
+              }
+            }
+          },
+          "5pct": {
+            "n": 11947,
+            "recall": 0.9821361414065438,
+            "fpr": 0.3882532418001526,
+            "tp": 10446,
+            "fp": 509,
+            "standardized_pauc_1pct": 0.5261389286997054,
+            "family": {
+              "Analysis": {
+                "count": 148,
+                "detected": 108,
+                "recall": 0.7297297297297297
+              },
+              "Backdoor": {
+                "count": 102,
+                "detected": 102,
+                "recall": 1.0
+              },
+              "DoS": {
+                "count": 981,
+                "detected": 933,
+                "recall": 0.9510703363914373
+              },
+              "Exploits": {
+                "count": 6574,
+                "detected": 6477,
+                "recall": 0.9852449041679343
+              },
+              "Fuzzers": {
+                "count": 1968,
+                "detected": 1964,
+                "recall": 0.9979674796747967
+              },
+              "Generic": {
+                "count": 675,
+                "detected": 674,
+                "recall": 0.9985185185185185
+              },
+              "Reconnaissance": {
+                "count": 133,
+                "detected": 133,
+                "recall": 1.0
+              },
+              "Shellcode": {
+                "count": 34,
+                "detected": 34,
+                "recall": 1.0
+              },
+              "Worms": {
+                "count": 21,
+                "detected": 21,
+                "recall": 1.0
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "role": "test_balanced",
+      "comparison": "hard_pair_4",
+      "population": {
+        "rows": 22132,
+        "all_rows": 60000,
+        "normal": 9651,
+        "attack": 12481,
+        "all_normal": 30000,
+        "all_attack": 30000,
+        "families": {
+          "Analysis": {
+            "all": 756,
+            "retained": 192
+          },
+          "Backdoor": {
+            "all": 751,
+            "retained": 181
+          },
+          "Benign": {
+            "all": 30000,
+            "retained": 9651
+          },
+          "DoS": {
+            "all": 1842,
+            "retained": 1136
+          },
+          "Exploits": {
+            "all": 9751,
+            "retained": 7152
+          },
+          "Fuzzers": {
+            "all": 7010,
+            "retained": 2289
+          },
+          "Generic": {
+            "all": 5282,
+            "retained": 794
+          },
+          "Reconnaissance": {
+            "all": 4029,
+            "retained": 212
+          },
+          "Shellcode": {
+            "all": 502,
+            "retained": 502
+          },
+          "Worms": {
+            "all": 77,
+            "retained": 23
+          }
+        },
+        "mask_sha256": "ec565ad2149d225d95d5a552c5302b030584efbb71049168813aa481ed1a4485"
+      },
+      "performances": {
+        "hard": {
+          "1pct": {
+            "n": 22132,
+            "recall": 0.9310151430173864,
+            "fpr": 0.030255932027769144,
+            "tp": 11620,
+            "fp": 292,
+            "standardized_pauc_1pct": 0.6955322103890702,
+            "family": {
+              "Analysis": {
+                "count": 192,
+                "detected": 87,
+                "recall": 0.453125
+              },
+              "Backdoor": {
+                "count": 181,
+                "detected": 178,
+                "recall": 0.9834254143646409
+              },
+              "DoS": {
+                "count": 1136,
+                "detected": 972,
+                "recall": 0.8556338028169014
+              },
+              "Exploits": {
+                "count": 7152,
+                "detected": 6704,
+                "recall": 0.9373601789709173
+              },
+              "Fuzzers": {
+                "count": 2289,
+                "detected": 2187,
+                "recall": 0.9554390563564875
+              },
+              "Generic": {
+                "count": 794,
+                "detected": 774,
+                "recall": 0.9748110831234257
+              },
+              "Reconnaissance": {
+                "count": 212,
+                "detected": 207,
+                "recall": 0.9764150943396226
+              },
+              "Shellcode": {
+                "count": 502,
+                "detected": 488,
+                "recall": 0.9721115537848606
+              },
+              "Worms": {
+                "count": 23,
+                "detected": 23,
+                "recall": 1.0
+              }
+            }
+          },
+          "5pct": {
+            "n": 22132,
+            "recall": 0.9886227065139012,
+            "fpr": 0.11501398818775256,
+            "tp": 12339,
+            "fp": 1110,
+            "standardized_pauc_1pct": 0.6955322103890702,
+            "family": {
+              "Analysis": {
+                "count": 192,
+                "detected": 191,
+                "recall": 0.9947916666666666
+              },
+              "Backdoor": {
+                "count": 181,
+                "detected": 179,
+                "recall": 0.988950276243094
+              },
+              "DoS": {
+                "count": 1136,
+                "detected": 1122,
+                "recall": 0.9876760563380281
+              },
+              "Exploits": {
+                "count": 7152,
+                "detected": 7110,
+                "recall": 0.9941275167785235
+              },
+              "Fuzzers": {
+                "count": 2289,
+                "detected": 2217,
+                "recall": 0.9685452162516383
+              },
+              "Generic": {
+                "count": 794,
+                "detected": 791,
+                "recall": 0.9962216624685138
+              },
+              "Reconnaissance": {
+                "count": 212,
+                "detected": 211,
+                "recall": 0.9952830188679245
+              },
+              "Shellcode": {
+                "count": 502,
+                "detected": 495,
+                "recall": 0.9860557768924303
+              },
+              "Worms": {
+                "count": 23,
+                "detected": 23,
+                "recall": 1.0
+              }
+            }
+          }
+        },
+        "random_support_4": {
+          "1pct": {
+            "n": 22132,
+            "recall": 0.6407339155516385,
+            "fpr": 0.03129209408351466,
+            "tp": 7997,
+            "fp": 302,
+            "standardized_pauc_1pct": 0.5451614698088064,
+            "family": {
+              "Analysis": {
+                "count": 192,
+                "detected": 97,
+                "recall": 0.5052083333333334
+              },
+              "Backdoor": {
+                "count": 181,
+                "detected": 108,
+                "recall": 0.5966850828729282
+              },
+              "DoS": {
+                "count": 1136,
+                "detected": 679,
+                "recall": 0.5977112676056338
+              },
+              "Exploits": {
+                "count": 7152,
+                "detected": 5699,
+                "recall": 0.7968400447427293
+              },
+              "Fuzzers": {
+                "count": 2289,
+                "detected": 518,
+                "recall": 0.22629969418960244
+              },
+              "Generic": {
+                "count": 794,
+                "detected": 514,
+                "recall": 0.6473551637279596
+              },
+              "Reconnaissance": {
+                "count": 212,
+                "detected": 102,
+                "recall": 0.4811320754716981
+              },
+              "Shellcode": {
+                "count": 502,
+                "detected": 264,
+                "recall": 0.5258964143426295
+              },
+              "Worms": {
+                "count": 23,
+                "detected": 16,
+                "recall": 0.6956521739130435
+              }
+            }
+          },
+          "5pct": {
+            "n": 22132,
+            "recall": 0.9957535453889913,
+            "fpr": 0.10361620557455185,
+            "tp": 12428,
+            "fp": 1000,
+            "standardized_pauc_1pct": 0.5451614698088064,
+            "family": {
+              "Analysis": {
+                "count": 192,
+                "detected": 192,
+                "recall": 1.0
+              },
+              "Backdoor": {
+                "count": 181,
+                "detected": 181,
+                "recall": 1.0
+              },
+              "DoS": {
+                "count": 1136,
+                "detected": 1133,
+                "recall": 0.9973591549295775
+              },
+              "Exploits": {
+                "count": 7152,
+                "detected": 7134,
+                "recall": 0.99748322147651
+              },
+              "Fuzzers": {
+                "count": 2289,
+                "detected": 2264,
+                "recall": 0.9890782000873743
+              },
+              "Generic": {
+                "count": 794,
+                "detected": 791,
+                "recall": 0.9962216624685138
+              },
+              "Reconnaissance": {
+                "count": 212,
+                "detected": 211,
+                "recall": 0.9952830188679245
+              },
+              "Shellcode": {
+                "count": 502,
+                "detected": 499,
+                "recall": 0.9940239043824701
+              },
+              "Worms": {
+                "count": 23,
+                "detected": 23,
+                "recall": 1.0
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "role": "test_balanced",
+      "comparison": "hard_pair_5",
+      "population": {
+        "rows": 8843,
+        "all_rows": 60000,
+        "normal": 1007,
+        "attack": 7836,
+        "all_normal": 30000,
+        "all_attack": 30000,
+        "families": {
+          "Analysis": {
+            "all": 756,
+            "retained": 49
+          },
+          "Backdoor": {
+            "all": 751,
+            "retained": 55
+          },
+          "Benign": {
+            "all": 30000,
+            "retained": 1007
+          },
+          "DoS": {
+            "all": 1842,
+            "retained": 710
+          },
+          "Exploits": {
+            "all": 9751,
+            "retained": 5264
+          },
+          "Fuzzers": {
+            "all": 7010,
+            "retained": 1094
+          },
+          "Generic": {
+            "all": 5282,
+            "retained": 528
+          },
+          "Reconnaissance": {
+            "all": 4029,
+            "retained": 82
+          },
+          "Shellcode": {
+            "all": 502,
+            "retained": 34
+          },
+          "Worms": {
+            "all": 77,
+            "retained": 20
+          }
+        },
+        "mask_sha256": "67115680d836d0f3a1cfd4ca68c7e90ab92789993f4028edb03b3503c9748c04"
+      },
+      "performances": {
+        "hard": {
+          "1pct": {
+            "n": 8843,
+            "recall": 0.9583971413986728,
+            "fpr": 0.20456802383316783,
+            "tp": 7510,
+            "fp": 206,
+            "standardized_pauc_1pct": 0.5707968043916726,
+            "family": {
+              "Analysis": {
+                "count": 49,
+                "detected": 14,
+                "recall": 0.2857142857142857
+              },
+              "Backdoor": {
+                "count": 55,
+                "detected": 54,
+                "recall": 0.9818181818181818
+              },
+              "DoS": {
+                "count": 710,
+                "detected": 654,
+                "recall": 0.9211267605633803
+              },
+              "Exploits": {
+                "count": 5264,
+                "detected": 5085,
+                "recall": 0.9659954407294833
+              },
+              "Fuzzers": {
+                "count": 1094,
+                "detected": 1055,
+                "recall": 0.9643510054844607
+              },
+              "Generic": {
+                "count": 528,
+                "detected": 516,
+                "recall": 0.9772727272727273
+              },
+              "Reconnaissance": {
+                "count": 82,
+                "detected": 79,
+                "recall": 0.9634146341463414
+              },
+              "Shellcode": {
+                "count": 34,
+                "detected": 33,
+                "recall": 0.9705882352941176
+              },
+              "Worms": {
+                "count": 20,
+                "detected": 20,
+                "recall": 1.0
+              }
+            }
+          },
+          "5pct": {
+            "n": 8843,
+            "recall": 0.9942572741194488,
+            "fpr": 0.5322740814299901,
+            "tp": 7791,
+            "fp": 536,
+            "standardized_pauc_1pct": 0.5707968043916726,
+            "family": {
+              "Analysis": {
+                "count": 49,
+                "detected": 48,
+                "recall": 0.9795918367346939
+              },
+              "Backdoor": {
+                "count": 55,
+                "detected": 55,
+                "recall": 1.0
+              },
+              "DoS": {
+                "count": 710,
+                "detected": 705,
+                "recall": 0.9929577464788732
+              },
+              "Exploits": {
+                "count": 5264,
+                "detected": 5252,
+                "recall": 0.9977203647416414
+              },
+              "Fuzzers": {
+                "count": 1094,
+                "detected": 1069,
+                "recall": 0.9771480804387569
+              },
+              "Generic": {
+                "count": 528,
+                "detected": 528,
+                "recall": 1.0
+              },
+              "Reconnaissance": {
+                "count": 82,
+                "detected": 81,
+                "recall": 0.9878048780487805
+              },
+              "Shellcode": {
+                "count": 34,
+                "detected": 33,
+                "recall": 0.9705882352941176
+              },
+              "Worms": {
+                "count": 20,
+                "detected": 20,
+                "recall": 1.0
+              }
+            }
+          }
+        },
+        "random_support_5": {
+          "1pct": {
+            "n": 8843,
+            "recall": 0.8510719754977029,
+            "fpr": 0.20854021847070506,
+            "tp": 6669,
+            "fp": 210,
+            "standardized_pauc_1pct": 0.4980546610290565,
+            "family": {
+              "Analysis": {
+                "count": 49,
+                "detected": 8,
+                "recall": 0.16326530612244897
+              },
+              "Backdoor": {
+                "count": 55,
+                "detected": 42,
+                "recall": 0.7636363636363637
+              },
+              "DoS": {
+                "count": 710,
+                "detected": 535,
+                "recall": 0.7535211267605634
+              },
+              "Exploits": {
+                "count": 5264,
+                "detected": 4531,
+                "recall": 0.8607522796352584
+              },
+              "Fuzzers": {
+                "count": 1094,
+                "detected": 949,
+                "recall": 0.8674588665447898
+              },
+              "Generic": {
+                "count": 528,
+                "detected": 475,
+                "recall": 0.8996212121212122
+              },
+              "Reconnaissance": {
+                "count": 82,
+                "detected": 77,
+                "recall": 0.9390243902439024
+              },
+              "Shellcode": {
+                "count": 34,
+                "detected": 32,
+                "recall": 0.9411764705882353
+              },
+              "Worms": {
+                "count": 20,
+                "detected": 20,
+                "recall": 1.0
+              }
+            }
+          },
+          "5pct": {
+            "n": 8843,
+            "recall": 1.0,
+            "fpr": 0.47765640516385305,
+            "tp": 7836,
+            "fp": 481,
+            "standardized_pauc_1pct": 0.4980546610290565,
+            "family": {
+              "Analysis": {
+                "count": 49,
+                "detected": 49,
+                "recall": 1.0
+              },
+              "Backdoor": {
+                "count": 55,
+                "detected": 55,
+                "recall": 1.0
+              },
+              "DoS": {
+                "count": 710,
+                "detected": 710,
+                "recall": 1.0
+              },
+              "Exploits": {
+                "count": 5264,
+                "detected": 5264,
+                "recall": 1.0
+              },
+              "Fuzzers": {
+                "count": 1094,
+                "detected": 1094,
+                "recall": 1.0
+              },
+              "Generic": {
+                "count": 528,
+                "detected": 528,
+                "recall": 1.0
+              },
+              "Reconnaissance": {
+                "count": 82,
+                "detected": 82,
+                "recall": 1.0
+              },
+              "Shellcode": {
+                "count": 34,
+                "detected": 34,
+                "recall": 1.0
+              },
+              "Worms": {
+                "count": 20,
+                "detected": 20,
+                "recall": 1.0
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "role": "test_natural",
+      "comparison": "shared_full_input",
+      "population": {
+        "rows": 98534,
+        "all_rows": 100000,
+        "normal": 95539,
+        "attack": 2995,
+        "all_normal": 96023,
+        "all_attack": 3977,
+        "families": {
+          "Analysis": {
+            "all": 112,
+            "retained": 20
+          },
+          "Backdoor": {
+            "all": 96,
+            "retained": 26
+          },
+          "Benign": {
+            "all": 96023,
+            "retained": 95539
+          },
+          "DoS": {
+            "all": 265,
+            "retained": 179
+          },
+          "Exploits": {
+            "all": 1343,
+            "retained": 1261
+          },
+          "Fuzzers": {
+            "all": 932,
+            "retained": 843
+          },
+          "Generic": {
+            "all": 636,
+            "retained": 143
+          },
+          "Reconnaissance": {
+            "all": 520,
+            "retained": 450
+          },
+          "Shellcode": {
+            "all": 61,
+            "retained": 61
+          },
+          "Worms": {
+            "all": 12,
+            "retained": 12
+          }
+        },
+        "mask_sha256": "110c5517dd765b2db8ce37d56bc7923d68396d39246b86ed45b546ae0c576bb8"
+      },
+      "performances": {
+        "rf": {
+          "1pct": {
+            "n": 98534,
+            "recall": 0.852754590984975,
+            "fpr": 0.010885606924920714,
+            "tp": 2554,
+            "fp": 1040,
+            "standardized_pauc_1pct": 0.7464919171689264,
+            "family": {
+              "Analysis": {
+                "count": 20,
+                "detected": 7,
+                "recall": 0.35
+              },
+              "Backdoor": {
+                "count": 26,
+                "detected": 20,
+                "recall": 0.7692307692307693
+              },
+              "DoS": {
+                "count": 179,
+                "detected": 126,
+                "recall": 0.7039106145251397
+              },
+              "Exploits": {
+                "count": 1261,
+                "detected": 1038,
+                "recall": 0.8231562252180809
+              },
+              "Fuzzers": {
+                "count": 843,
+                "detected": 723,
+                "recall": 0.8576512455516014
+              },
+              "Generic": {
+                "count": 143,
+                "detected": 119,
+                "recall": 0.8321678321678322
+              },
+              "Reconnaissance": {
+                "count": 450,
+                "detected": 449,
+                "recall": 0.9977777777777778
+              },
+              "Shellcode": {
+                "count": 61,
+                "detected": 61,
+                "recall": 1.0
+              },
+              "Worms": {
+                "count": 12,
+                "detected": 11,
+                "recall": 0.9166666666666666
+              }
+            }
+          },
+          "5pct": {
+            "n": 98534,
+            "recall": 0.9976627712854758,
+            "fpr": 0.04691277907451407,
+            "tp": 2988,
+            "fp": 4482,
+            "standardized_pauc_1pct": 0.7464919171689264,
+            "family": {
+              "Analysis": {
+                "count": 20,
+                "detected": 18,
+                "recall": 0.9
+              },
+              "Backdoor": {
+                "count": 26,
+                "detected": 26,
+                "recall": 1.0
+              },
+              "DoS": {
+                "count": 179,
+                "detected": 178,
+                "recall": 0.994413407821229
+              },
+              "Exploits": {
+                "count": 1261,
+                "detected": 1257,
+                "recall": 0.9968279143536876
+              },
+              "Fuzzers": {
+                "count": 843,
+                "detected": 843,
+                "recall": 1.0
+              },
+              "Generic": {
+                "count": 143,
+                "detected": 143,
+                "recall": 1.0
+              },
+              "Reconnaissance": {
+                "count": 450,
+                "detected": 450,
+                "recall": 1.0
+              },
+              "Shellcode": {
+                "count": 61,
+                "detected": 61,
+                "recall": 1.0
+              },
+              "Worms": {
+                "count": 12,
+                "detected": 12,
+                "recall": 1.0
+              }
+            }
+          }
+        },
+        "ordinary": {
+          "1pct": {
+            "n": 98534,
+            "recall": 0.5118530884808014,
+            "fpr": 0.010111054124493661,
+            "tp": 1533,
+            "fp": 966,
+            "standardized_pauc_1pct": 0.6271355682969396,
+            "family": {
+              "Analysis": {
+                "count": 20,
+                "detected": 6,
+                "recall": 0.3
+              },
+              "Backdoor": {
+                "count": 26,
+                "detected": 9,
+                "recall": 0.34615384615384615
+              },
+              "DoS": {
+                "count": 179,
+                "detected": 102,
+                "recall": 0.5698324022346368
+              },
+              "Exploits": {
+                "count": 1261,
+                "detected": 869,
+                "recall": 0.6891356066613799
+              },
+              "Fuzzers": {
+                "count": 843,
+                "detected": 249,
+                "recall": 0.29537366548042704
+              },
+              "Generic": {
+                "count": 143,
+                "detected": 85,
+                "recall": 0.5944055944055944
+              },
+              "Reconnaissance": {
+                "count": 450,
+                "detected": 192,
+                "recall": 0.4266666666666667
+              },
+              "Shellcode": {
+                "count": 61,
+                "detected": 20,
+                "recall": 0.32786885245901637
+              },
+              "Worms": {
+                "count": 12,
+                "detected": 1,
+                "recall": 0.08333333333333333
+              }
+            }
+          },
+          "5pct": {
+            "n": 98534,
+            "recall": 0.998330550918197,
+            "fpr": 0.05359068024576351,
+            "tp": 2990,
+            "fp": 5120,
+            "standardized_pauc_1pct": 0.6271355682969396,
+            "family": {
+              "Analysis": {
+                "count": 20,
+                "detected": 20,
+                "recall": 1.0
+              },
+              "Backdoor": {
+                "count": 26,
+                "detected": 26,
+                "recall": 1.0
+              },
+              "DoS": {
+                "count": 179,
+                "detected": 179,
+                "recall": 1.0
+              },
+              "Exploits": {
+                "count": 1261,
+                "detected": 1258,
+                "recall": 0.9976209357652657
+              },
+              "Fuzzers": {
+                "count": 843,
+                "detected": 841,
+                "recall": 0.9976275207591934
+              },
+              "Generic": {
+                "count": 143,
+                "detected": 143,
+                "recall": 1.0
+              },
+              "Reconnaissance": {
+                "count": 450,
+                "detected": 450,
+                "recall": 1.0
+              },
+              "Shellcode": {
+                "count": 61,
+                "detected": 61,
+                "recall": 1.0
+              },
+              "Worms": {
+                "count": 12,
+                "detected": 12,
+                "recall": 1.0
+              }
+            }
+          }
+        },
+        "uniform": {
+          "1pct": {
+            "n": 98534,
+            "recall": 0.7365609348914858,
+            "fpr": 0.011251949465663238,
+            "tp": 2206,
+            "fp": 1075,
+            "standardized_pauc_1pct": 0.7081269110719677,
+            "family": {
+              "Analysis": {
+                "count": 20,
+                "detected": 10,
+                "recall": 0.5
+              },
+              "Backdoor": {
+                "count": 26,
+                "detected": 14,
+                "recall": 0.5384615384615384
+              },
+              "DoS": {
+                "count": 179,
+                "detected": 134,
+                "recall": 0.7486033519553073
+              },
+              "Exploits": {
+                "count": 1261,
+                "detected": 1143,
+                "recall": 0.9064234734337827
+              },
+              "Fuzzers": {
+                "count": 843,
+                "detected": 497,
+                "recall": 0.5895610913404508
+              },
+              "Generic": {
+                "count": 143,
+                "detected": 118,
+                "recall": 0.8251748251748252
+              },
+              "Reconnaissance": {
+                "count": 450,
+                "detected": 231,
+                "recall": 0.5133333333333333
+              },
+              "Shellcode": {
+                "count": 61,
+                "detected": 49,
+                "recall": 0.8032786885245902
+              },
+              "Worms": {
+                "count": 12,
+                "detected": 10,
+                "recall": 0.8333333333333334
+              }
+            }
+          },
+          "5pct": {
+            "n": 98534,
+            "recall": 1.0,
+            "fpr": 0.05252305341274244,
+            "tp": 2995,
+            "fp": 5018,
+            "standardized_pauc_1pct": 0.7081269110719677,
+            "family": {
+              "Analysis": {
+                "count": 20,
+                "detected": 20,
+                "recall": 1.0
+              },
+              "Backdoor": {
+                "count": 26,
+                "detected": 26,
+                "recall": 1.0
+              },
+              "DoS": {
+                "count": 179,
+                "detected": 179,
+                "recall": 1.0
+              },
+              "Exploits": {
+                "count": 1261,
+                "detected": 1261,
+                "recall": 1.0
+              },
+              "Fuzzers": {
+                "count": 843,
+                "detected": 843,
+                "recall": 1.0
+              },
+              "Generic": {
+                "count": 143,
+                "detected": 143,
+                "recall": 1.0
+              },
+              "Reconnaissance": {
+                "count": 450,
+                "detected": 450,
+                "recall": 1.0
+              },
+              "Shellcode": {
+                "count": 61,
+                "detected": 61,
+                "recall": 1.0
+              },
+              "Worms": {
+                "count": 12,
+                "detected": 12,
+                "recall": 1.0
+              }
+            }
+          }
+        },
+        "score_only": {
+          "1pct": {
+            "n": 98534,
+            "recall": 0.5973288814691152,
+            "fpr": 0.010016851756874156,
+            "tp": 1789,
+            "fp": 957,
+            "standardized_pauc_1pct": 0.6908721640999197,
+            "family": {
+              "Analysis": {
+                "count": 20,
+                "detected": 19,
+                "recall": 0.95
+              },
+              "Backdoor": {
+                "count": 26,
+                "detected": 10,
+                "recall": 0.38461538461538464
+              },
+              "DoS": {
+                "count": 179,
+                "detected": 134,
+                "recall": 0.7486033519553073
+              },
+              "Exploits": {
+                "count": 1261,
+                "detected": 995,
+                "recall": 0.789056304520222
+              },
+              "Fuzzers": {
+                "count": 843,
+                "detected": 298,
+                "recall": 0.3534994068801898
+              },
+              "Generic": {
+                "count": 143,
+                "detected": 100,
+                "recall": 0.6993006993006993
+              },
+              "Reconnaissance": {
+                "count": 450,
+                "detected": 193,
+                "recall": 0.4288888888888889
+              },
+              "Shellcode": {
+                "count": 61,
+                "detected": 38,
+                "recall": 0.6229508196721312
+              },
+              "Worms": {
+                "count": 12,
+                "detected": 2,
+                "recall": 0.16666666666666666
+              }
+            }
+          },
+          "5pct": {
+            "n": 98534,
+            "recall": 1.0,
+            "fpr": 0.05240791718565193,
+            "tp": 2995,
+            "fp": 5007,
+            "standardized_pauc_1pct": 0.6908721640999197,
+            "family": {
+              "Analysis": {
+                "count": 20,
+                "detected": 20,
+                "recall": 1.0
+              },
+              "Backdoor": {
+                "count": 26,
+                "detected": 26,
+                "recall": 1.0
+              },
+              "DoS": {
+                "count": 179,
+                "detected": 179,
+                "recall": 1.0
+              },
+              "Exploits": {
+                "count": 1261,
+                "detected": 1261,
+                "recall": 1.0
+              },
+              "Fuzzers": {
+                "count": 843,
+                "detected": 843,
+                "recall": 1.0
+              },
+              "Generic": {
+                "count": 143,
+                "detected": 143,
+                "recall": 1.0
+              },
+              "Reconnaissance": {
+                "count": 450,
+                "detected": 450,
+                "recall": 1.0
+              },
+              "Shellcode": {
+                "count": 61,
+                "detected": 61,
+                "recall": 1.0
+              },
+              "Worms": {
+                "count": 12,
+                "detected": 12,
+                "recall": 1.0
+              }
+            }
+          }
+        },
+        "permuted_1": {
+          "1pct": {
+            "n": 98534,
+            "recall": 0.7128547579298832,
+            "fpr": 0.011388019552224746,
+            "tp": 2135,
+            "fp": 1088,
+            "standardized_pauc_1pct": 0.7449683032454715,
+            "family": {
+              "Analysis": {
+                "count": 20,
+                "detected": 6,
+                "recall": 0.3
+              },
+              "Backdoor": {
+                "count": 26,
+                "detected": 16,
+                "recall": 0.6153846153846154
+              },
+              "DoS": {
+                "count": 179,
+                "detected": 123,
+                "recall": 0.6871508379888268
+              },
+              "Exploits": {
+                "count": 1261,
+                "detected": 1100,
+                "recall": 0.8723235527359239
+              },
+              "Fuzzers": {
+                "count": 843,
+                "detected": 486,
+                "recall": 0.5765124555160143
+              },
+              "Generic": {
+                "count": 143,
+                "detected": 123,
+                "recall": 0.8601398601398601
+              },
+              "Reconnaissance": {
+                "count": 450,
+                "detected": 228,
+                "recall": 0.5066666666666667
+              },
+              "Shellcode": {
+                "count": 61,
+                "detected": 42,
+                "recall": 0.6885245901639344
+              },
+              "Worms": {
+                "count": 12,
+                "detected": 11,
+                "recall": 0.9166666666666666
+              }
+            }
+          },
+          "5pct": {
+            "n": 98534,
+            "recall": 1.0,
+            "fpr": 0.05019939501146129,
+            "tp": 2995,
+            "fp": 4796,
+            "standardized_pauc_1pct": 0.7449683032454715,
+            "family": {
+              "Analysis": {
+                "count": 20,
+                "detected": 20,
+                "recall": 1.0
+              },
+              "Backdoor": {
+                "count": 26,
+                "detected": 26,
+                "recall": 1.0
+              },
+              "DoS": {
+                "count": 179,
+                "detected": 179,
+                "recall": 1.0
+              },
+              "Exploits": {
+                "count": 1261,
+                "detected": 1261,
+                "recall": 1.0
+              },
+              "Fuzzers": {
+                "count": 843,
+                "detected": 843,
+                "recall": 1.0
+              },
+              "Generic": {
+                "count": 143,
+                "detected": 143,
+                "recall": 1.0
+              },
+              "Reconnaissance": {
+                "count": 450,
+                "detected": 450,
+                "recall": 1.0
+              },
+              "Shellcode": {
+                "count": 61,
+                "detected": 61,
+                "recall": 1.0
+              },
+              "Worms": {
+                "count": 12,
+                "detected": 12,
+                "recall": 1.0
+              }
+            }
+          }
+        },
+        "permuted_2": {
+          "1pct": {
+            "n": 98534,
+            "recall": 0.8480801335559266,
+            "fpr": 0.011743895163231769,
+            "tp": 2540,
+            "fp": 1122,
+            "standardized_pauc_1pct": 0.7002113214729342,
+            "family": {
+              "Analysis": {
+                "count": 20,
+                "detected": 7,
+                "recall": 0.35
+              },
+              "Backdoor": {
+                "count": 26,
+                "detected": 17,
+                "recall": 0.6538461538461539
+              },
+              "DoS": {
+                "count": 179,
+                "detected": 146,
+                "recall": 0.8156424581005587
+              },
+              "Exploits": {
+                "count": 1261,
+                "detected": 1189,
+                "recall": 0.9429024583663759
+              },
+              "Fuzzers": {
+                "count": 843,
+                "detected": 580,
+                "recall": 0.6880189798339265
+              },
+              "Generic": {
+                "count": 143,
+                "detected": 117,
+                "recall": 0.8181818181818182
+              },
+              "Reconnaissance": {
+                "count": 450,
+                "detected": 429,
+                "recall": 0.9533333333333334
+              },
+              "Shellcode": {
+                "count": 61,
+                "detected": 44,
+                "recall": 0.7213114754098361
+              },
+              "Worms": {
+                "count": 12,
+                "detected": 11,
+                "recall": 0.9166666666666666
+              }
+            }
+          },
+          "5pct": {
+            "n": 98534,
+            "recall": 1.0,
+            "fpr": 0.05262772271009745,
+            "tp": 2995,
+            "fp": 5028,
+            "standardized_pauc_1pct": 0.7002113214729342,
+            "family": {
+              "Analysis": {
+                "count": 20,
+                "detected": 20,
+                "recall": 1.0
+              },
+              "Backdoor": {
+                "count": 26,
+                "detected": 26,
+                "recall": 1.0
+              },
+              "DoS": {
+                "count": 179,
+                "detected": 179,
+                "recall": 1.0
+              },
+              "Exploits": {
+                "count": 1261,
+                "detected": 1261,
+                "recall": 1.0
+              },
+              "Fuzzers": {
+                "count": 843,
+                "detected": 843,
+                "recall": 1.0
+              },
+              "Generic": {
+                "count": 143,
+                "detected": 143,
+                "recall": 1.0
+              },
+              "Reconnaissance": {
+                "count": 450,
+                "detected": 450,
+                "recall": 1.0
+              },
+              "Shellcode": {
+                "count": 61,
+                "detected": 61,
+                "recall": 1.0
+              },
+              "Worms": {
+                "count": 12,
+                "detected": 12,
+                "recall": 1.0
+              }
+            }
+          }
+        },
+        "permuted_3": {
+          "1pct": {
+            "n": 98534,
+            "recall": 0.7549248747913189,
+            "fpr": 0.011921832968735281,
+            "tp": 2261,
+            "fp": 1139,
+            "standardized_pauc_1pct": 0.6735196118660317,
+            "family": {
+              "Analysis": {
+                "count": 20,
+                "detected": 10,
+                "recall": 0.5
+              },
+              "Backdoor": {
+                "count": 26,
+                "detected": 18,
+                "recall": 0.6923076923076923
+              },
+              "DoS": {
+                "count": 179,
+                "detected": 146,
+                "recall": 0.8156424581005587
+              },
+              "Exploits": {
+                "count": 1261,
+                "detected": 1146,
+                "recall": 0.908802537668517
+              },
+              "Fuzzers": {
+                "count": 843,
+                "detected": 480,
+                "recall": 0.5693950177935944
+              },
+              "Generic": {
+                "count": 143,
+                "detected": 121,
+                "recall": 0.8461538461538461
+              },
+              "Reconnaissance": {
+                "count": 450,
+                "detected": 287,
+                "recall": 0.6377777777777778
+              },
+              "Shellcode": {
+                "count": 61,
+                "detected": 42,
+                "recall": 0.6885245901639344
+              },
+              "Worms": {
+                "count": 12,
+                "detected": 11,
+                "recall": 0.9166666666666666
+              }
+            }
+          },
+          "5pct": {
+            "n": 98534,
+            "recall": 1.0,
+            "fpr": 0.054176828310951546,
+            "tp": 2995,
+            "fp": 5176,
+            "standardized_pauc_1pct": 0.6735196118660317,
+            "family": {
+              "Analysis": {
+                "count": 20,
+                "detected": 20,
+                "recall": 1.0
+              },
+              "Backdoor": {
+                "count": 26,
+                "detected": 26,
+                "recall": 1.0
+              },
+              "DoS": {
+                "count": 179,
+                "detected": 179,
+                "recall": 1.0
+              },
+              "Exploits": {
+                "count": 1261,
+                "detected": 1261,
+                "recall": 1.0
+              },
+              "Fuzzers": {
+                "count": 843,
+                "detected": 843,
+                "recall": 1.0
+              },
+              "Generic": {
+                "count": 143,
+                "detected": 143,
+                "recall": 1.0
+              },
+              "Reconnaissance": {
+                "count": 450,
+                "detected": 450,
+                "recall": 1.0
+              },
+              "Shellcode": {
+                "count": 61,
+                "detected": 61,
+                "recall": 1.0
+              },
+              "Worms": {
+                "count": 12,
+                "detected": 12,
+                "recall": 1.0
+              }
+            }
+          }
+        },
+        "permuted_4": {
+          "1pct": {
+            "n": 98534,
+            "recall": 0.6931552587646077,
+            "fpr": 0.01115774709804373,
+            "tp": 2076,
+            "fp": 1066,
+            "standardized_pauc_1pct": 0.7293420897501016,
+            "family": {
+              "Analysis": {
+                "count": 20,
+                "detected": 10,
+                "recall": 0.5
+              },
+              "Backdoor": {
+                "count": 26,
+                "detected": 13,
+                "recall": 0.5
+              },
+              "DoS": {
+                "count": 179,
+                "detected": 128,
+                "recall": 0.7150837988826816
+              },
+              "Exploits": {
+                "count": 1261,
+                "detected": 1067,
+                "recall": 0.8461538461538461
+              },
+              "Fuzzers": {
+                "count": 843,
+                "detected": 466,
+                "recall": 0.5527876631079478
+              },
+              "Generic": {
+                "count": 143,
+                "detected": 127,
+                "recall": 0.8881118881118881
+              },
+              "Reconnaissance": {
+                "count": 450,
+                "detected": 216,
+                "recall": 0.48
+              },
+              "Shellcode": {
+                "count": 61,
+                "detected": 39,
+                "recall": 0.639344262295082
+              },
+              "Worms": {
+                "count": 12,
+                "detected": 10,
+                "recall": 0.8333333333333334
+              }
+            }
+          },
+          "5pct": {
+            "n": 98534,
+            "recall": 0.9879799666110184,
+            "fpr": 0.04967604852468625,
+            "tp": 2959,
+            "fp": 4746,
+            "standardized_pauc_1pct": 0.7293420897501016,
+            "family": {
+              "Analysis": {
+                "count": 20,
+                "detected": 16,
+                "recall": 0.8
+              },
+              "Backdoor": {
+                "count": 26,
+                "detected": 26,
+                "recall": 1.0
+              },
+              "DoS": {
+                "count": 179,
+                "detected": 166,
+                "recall": 0.9273743016759777
+              },
+              "Exploits": {
+                "count": 1261,
+                "detected": 1243,
+                "recall": 0.985725614591594
+              },
+              "Fuzzers": {
+                "count": 843,
+                "detected": 843,
+                "recall": 1.0
+              },
+              "Generic": {
+                "count": 143,
+                "detected": 143,
+                "recall": 1.0
+              },
+              "Reconnaissance": {
+                "count": 450,
+                "detected": 450,
+                "recall": 1.0
+              },
+              "Shellcode": {
+                "count": 61,
+                "detected": 61,
+                "recall": 1.0
+              },
+              "Worms": {
+                "count": 12,
+                "detected": 11,
+                "recall": 0.9166666666666666
+              }
+            }
+          }
+        },
+        "permuted_5": {
+          "1pct": {
+            "n": 98534,
+            "recall": 0.6480801335559265,
+            "fpr": 0.011262416395398737,
+            "tp": 1941,
+            "fp": 1076,
+            "standardized_pauc_1pct": 0.6863783976245996,
+            "family": {
+              "Analysis": {
+                "count": 20,
+                "detected": 11,
+                "recall": 0.55
+              },
+              "Backdoor": {
+                "count": 26,
+                "detected": 16,
+                "recall": 0.6153846153846154
+              },
+              "DoS": {
+                "count": 179,
+                "detected": 125,
+                "recall": 0.6983240223463687
+              },
+              "Exploits": {
+                "count": 1261,
+                "detected": 1038,
+                "recall": 0.8231562252180809
+              },
+              "Fuzzers": {
+                "count": 843,
+                "detected": 397,
+                "recall": 0.4709371293001186
+              },
+              "Generic": {
+                "count": 143,
+                "detected": 111,
+                "recall": 0.7762237762237763
+              },
+              "Reconnaissance": {
+                "count": 450,
+                "detected": 196,
+                "recall": 0.43555555555555553
+              },
+              "Shellcode": {
+                "count": 61,
+                "detected": 44,
+                "recall": 0.7213114754098361
+              },
+              "Worms": {
+                "count": 12,
+                "detected": 3,
+                "recall": 0.25
+              }
+            }
+          },
+          "5pct": {
+            "n": 98534,
+            "recall": 1.0,
+            "fpr": 0.05278472665612996,
+            "tp": 2995,
+            "fp": 5043,
+            "standardized_pauc_1pct": 0.6863783976245996,
+            "family": {
+              "Analysis": {
+                "count": 20,
+                "detected": 20,
+                "recall": 1.0
+              },
+              "Backdoor": {
+                "count": 26,
+                "detected": 26,
+                "recall": 1.0
+              },
+              "DoS": {
+                "count": 179,
+                "detected": 179,
+                "recall": 1.0
+              },
+              "Exploits": {
+                "count": 1261,
+                "detected": 1261,
+                "recall": 1.0
+              },
+              "Fuzzers": {
+                "count": 843,
+                "detected": 843,
+                "recall": 1.0
+              },
+              "Generic": {
+                "count": 143,
+                "detected": 143,
+                "recall": 1.0
+              },
+              "Reconnaissance": {
+                "count": 450,
+                "detected": 450,
+                "recall": 1.0
+              },
+              "Shellcode": {
+                "count": 61,
+                "detected": 61,
+                "recall": 1.0
+              },
+              "Worms": {
+                "count": 12,
+                "detected": 12,
+                "recall": 1.0
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "role": "test_natural",
+      "comparison": "hard_pair_1",
+      "population": {
+        "rows": 32524,
+        "all_rows": 100000,
+        "normal": 30836,
+        "attack": 1688,
+        "all_normal": 96023,
+        "all_attack": 3977,
+        "families": {
+          "Analysis": {
+            "all": 112,
+            "retained": 18
+          },
+          "Backdoor": {
+            "all": 96,
+            "retained": 12
+          },
+          "Benign": {
+            "all": 96023,
+            "retained": 30836
+          },
+          "DoS": {
+            "all": 265,
+            "retained": 153
+          },
+          "Exploits": {
+            "all": 1343,
+            "retained": 1014
+          },
+          "Fuzzers": {
+            "all": 932,
+            "retained": 322
+          },
+          "Generic": {
+            "all": 636,
+            "retained": 84
+          },
+          "Reconnaissance": {
+            "all": 520,
+            "retained": 22
+          },
+          "Shellcode": {
+            "all": 61,
+            "retained": 61
+          },
+          "Worms": {
+            "all": 12,
+            "retained": 2
+          }
+        },
+        "mask_sha256": "774addf2851ea8c738cb00a0f96335c97900b23dd0181044f9adbc49cd6f59a6"
+      },
+      "performances": {
+        "hard": {
+          "1pct": {
+            "n": 32524,
+            "recall": 0.917654028436019,
+            "fpr": 0.02947853158645739,
+            "tp": 1549,
+            "fp": 909,
+            "standardized_pauc_1pct": 0.6681883117464676,
+            "family": {
+              "Analysis": {
+                "count": 18,
+                "detected": 5,
+                "recall": 0.2777777777777778
+              },
+              "Backdoor": {
+                "count": 12,
+                "detected": 10,
+                "recall": 0.8333333333333334
+              },
+              "DoS": {
+                "count": 153,
+                "detected": 122,
+                "recall": 0.7973856209150327
+              },
+              "Exploits": {
+                "count": 1014,
+                "detected": 945,
+                "recall": 0.9319526627218935
+              },
+              "Fuzzers": {
+                "count": 322,
+                "detected": 305,
+                "recall": 0.9472049689440993
+              },
+              "Generic": {
+                "count": 84,
+                "detected": 81,
+                "recall": 0.9642857142857143
+              },
+              "Reconnaissance": {
+                "count": 22,
+                "detected": 21,
+                "recall": 0.9545454545454546
+              },
+              "Shellcode": {
+                "count": 61,
+                "detected": 59,
+                "recall": 0.9672131147540983
+              },
+              "Worms": {
+                "count": 2,
+                "detected": 1,
+                "recall": 0.5
+              }
+            }
+          },
+          "5pct": {
+            "n": 32524,
+            "recall": 0.9863744075829384,
+            "fpr": 0.11256323777403035,
+            "tp": 1665,
+            "fp": 3471,
+            "standardized_pauc_1pct": 0.6681883117464676,
+            "family": {
+              "Analysis": {
+                "count": 18,
+                "detected": 18,
+                "recall": 1.0
+              },
+              "Backdoor": {
+                "count": 12,
+                "detected": 12,
+                "recall": 1.0
+              },
+              "DoS": {
+                "count": 153,
+                "detected": 152,
+                "recall": 0.9934640522875817
+              },
+              "Exploits": {
+                "count": 1014,
+                "detected": 1006,
+                "recall": 0.9921104536489151
+              },
+              "Fuzzers": {
+                "count": 322,
+                "detected": 308,
+                "recall": 0.9565217391304348
+              },
+              "Generic": {
+                "count": 84,
+                "detected": 84,
+                "recall": 1.0
+              },
+              "Reconnaissance": {
+                "count": 22,
+                "detected": 22,
+                "recall": 1.0
+              },
+              "Shellcode": {
+                "count": 61,
+                "detected": 61,
+                "recall": 1.0
+              },
+              "Worms": {
+                "count": 2,
+                "detected": 2,
+                "recall": 1.0
+              }
+            }
+          }
+        },
+        "random_support_1": {
+          "1pct": {
+            "n": 32524,
+            "recall": 0.7754739336492891,
+            "fpr": 0.0320729018030873,
+            "tp": 1309,
+            "fp": 989,
+            "standardized_pauc_1pct": 0.5762378555489029,
+            "family": {
+              "Analysis": {
+                "count": 18,
+                "detected": 6,
+                "recall": 0.3333333333333333
+              },
+              "Backdoor": {
+                "count": 12,
+                "detected": 10,
+                "recall": 0.8333333333333334
+              },
+              "DoS": {
+                "count": 153,
+                "detected": 101,
+                "recall": 0.6601307189542484
+              },
+              "Exploits": {
+                "count": 1014,
+                "detected": 856,
+                "recall": 0.8441814595660749
+              },
+              "Fuzzers": {
+                "count": 322,
+                "detected": 205,
+                "recall": 0.6366459627329193
+              },
+              "Generic": {
+                "count": 84,
+                "detected": 76,
+                "recall": 0.9047619047619048
+              },
+              "Reconnaissance": {
+                "count": 22,
+                "detected": 12,
+                "recall": 0.5454545454545454
+              },
+              "Shellcode": {
+                "count": 61,
+                "detected": 42,
+                "recall": 0.6885245901639344
+              },
+              "Worms": {
+                "count": 2,
+                "detected": 1,
+                "recall": 0.5
+              }
+            }
+          },
+          "5pct": {
+            "n": 32524,
+            "recall": 0.990521327014218,
+            "fpr": 0.08697626151251783,
+            "tp": 1672,
+            "fp": 2682,
+            "standardized_pauc_1pct": 0.5762378555489029,
+            "family": {
+              "Analysis": {
+                "count": 18,
+                "detected": 17,
+                "recall": 0.9444444444444444
+              },
+              "Backdoor": {
+                "count": 12,
+                "detected": 12,
+                "recall": 1.0
+              },
+              "DoS": {
+                "count": 153,
+                "detected": 144,
+                "recall": 0.9411764705882353
+              },
+              "Exploits": {
+                "count": 1014,
+                "detected": 1008,
+                "recall": 0.9940828402366864
+              },
+              "Fuzzers": {
+                "count": 322,
+                "detected": 322,
+                "recall": 1.0
+              },
+              "Generic": {
+                "count": 84,
+                "detected": 84,
+                "recall": 1.0
+              },
+              "Reconnaissance": {
+                "count": 22,
+                "detected": 22,
+                "recall": 1.0
+              },
+              "Shellcode": {
+                "count": 61,
+                "detected": 61,
+                "recall": 1.0
+              },
+              "Worms": {
+                "count": 2,
+                "detected": 2,
+                "recall": 1.0
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "role": "test_natural",
+      "comparison": "hard_pair_2",
+      "population": {
+        "rows": 4474,
+        "all_rows": 100000,
+        "normal": 3065,
+        "attack": 1409,
+        "all_normal": 96023,
+        "all_attack": 3977,
+        "families": {
+          "Analysis": {
+            "all": 112,
+            "retained": 16
+          },
+          "Backdoor": {
+            "all": 96,
+            "retained": 11
+          },
+          "Benign": {
+            "all": 96023,
+            "retained": 3065
+          },
+          "DoS": {
+            "all": 265,
+            "retained": 135
+          },
+          "Exploits": {
+            "all": 1343,
+            "retained": 910
+          },
+          "Fuzzers": {
+            "all": 932,
+            "retained": 251
+          },
+          "Generic": {
+            "all": 636,
+            "retained": 69
+          },
+          "Reconnaissance": {
+            "all": 520,
+            "retained": 14
+          },
+          "Shellcode": {
+            "all": 61,
+            "retained": 1
+          },
+          "Worms": {
+            "all": 12,
+            "retained": 2
+          }
+        },
+        "mask_sha256": "5b1e8608e17a2cafa9657621bbde2da4ec4a0e0baf191e8146d76e83d050d692"
+      },
+      "performances": {
+        "hard": {
+          "1pct": {
+            "n": 4474,
+            "recall": 0.9048970901348474,
+            "fpr": 0.2267536704730832,
+            "tp": 1275,
+            "fp": 695,
+            "standardized_pauc_1pct": 0.5200631129858437,
+            "family": {
+              "Analysis": {
+                "count": 16,
+                "detected": 3,
+                "recall": 0.1875
+              },
+              "Backdoor": {
+                "count": 11,
+                "detected": 9,
+                "recall": 0.8181818181818182
+              },
+              "DoS": {
+                "count": 135,
+                "detected": 105,
+                "recall": 0.7777777777777778
+              },
+              "Exploits": {
+                "count": 910,
+                "detected": 843,
+                "recall": 0.9263736263736264
+              },
+              "Fuzzers": {
+                "count": 251,
+                "detected": 234,
+                "recall": 0.9322709163346613
+              },
+              "Generic": {
+                "count": 69,
+                "detected": 66,
+                "recall": 0.9565217391304348
+              },
+              "Reconnaissance": {
+                "count": 14,
+                "detected": 13,
+                "recall": 0.9285714285714286
+              },
+              "Shellcode": {
+                "count": 1,
+                "detected": 1,
+                "recall": 1.0
+              },
+              "Worms": {
+                "count": 2,
+                "detected": 1,
+                "recall": 0.5
+              }
+            }
+          },
+          "5pct": {
+            "n": 4474,
+            "recall": 0.9850958126330731,
+            "fpr": 0.566068515497553,
+            "tp": 1388,
+            "fp": 1735,
+            "standardized_pauc_1pct": 0.5200631129858437,
+            "family": {
+              "Analysis": {
+                "count": 16,
+                "detected": 16,
+                "recall": 1.0
+              },
+              "Backdoor": {
+                "count": 11,
+                "detected": 11,
+                "recall": 1.0
+              },
+              "DoS": {
+                "count": 135,
+                "detected": 134,
+                "recall": 0.9925925925925926
+              },
+              "Exploits": {
+                "count": 910,
+                "detected": 904,
+                "recall": 0.9934065934065934
+              },
+              "Fuzzers": {
+                "count": 251,
+                "detected": 237,
+                "recall": 0.9442231075697212
+              },
+              "Generic": {
+                "count": 69,
+                "detected": 69,
+                "recall": 1.0
+              },
+              "Reconnaissance": {
+                "count": 14,
+                "detected": 14,
+                "recall": 1.0
+              },
+              "Shellcode": {
+                "count": 1,
+                "detected": 1,
+                "recall": 1.0
+              },
+              "Worms": {
+                "count": 2,
+                "detected": 2,
+                "recall": 1.0
+              }
+            }
+          }
+        },
+        "random_support_2": {
+          "1pct": {
+            "n": 4474,
+            "recall": 0.8232789212207239,
+            "fpr": 0.199347471451876,
+            "tp": 1160,
+            "fp": 611,
+            "standardized_pauc_1pct": 0.5094300936079804,
+            "family": {
+              "Analysis": {
+                "count": 16,
+                "detected": 6,
+                "recall": 0.375
+              },
+              "Backdoor": {
+                "count": 11,
+                "detected": 8,
+                "recall": 0.7272727272727273
+              },
+              "DoS": {
+                "count": 135,
+                "detected": 100,
+                "recall": 0.7407407407407407
+              },
+              "Exploits": {
+                "count": 910,
+                "detected": 756,
+                "recall": 0.8307692307692308
+              },
+              "Fuzzers": {
+                "count": 251,
+                "detected": 216,
+                "recall": 0.8605577689243028
+              },
+              "Generic": {
+                "count": 69,
+                "detected": 61,
+                "recall": 0.8840579710144928
+              },
+              "Reconnaissance": {
+                "count": 14,
+                "detected": 11,
+                "recall": 0.7857142857142857
+              },
+              "Shellcode": {
+                "count": 1,
+                "detected": 1,
+                "recall": 1.0
+              },
+              "Worms": {
+                "count": 2,
+                "detected": 1,
+                "recall": 0.5
+              }
+            }
+          },
+          "5pct": {
+            "n": 4474,
+            "recall": 0.9027679205110007,
+            "fpr": 0.6179445350734094,
+            "tp": 1272,
+            "fp": 1894,
+            "standardized_pauc_1pct": 0.5094300936079804,
+            "family": {
+              "Analysis": {
+                "count": 16,
+                "detected": 16,
+                "recall": 1.0
+              },
+              "Backdoor": {
+                "count": 11,
+                "detected": 8,
+                "recall": 0.7272727272727273
+              },
+              "DoS": {
+                "count": 135,
+                "detected": 128,
+                "recall": 0.9481481481481482
+              },
+              "Exploits": {
+                "count": 910,
+                "detected": 811,
+                "recall": 0.8912087912087913
+              },
+              "Fuzzers": {
+                "count": 251,
+                "detected": 229,
+                "recall": 0.9123505976095617
+              },
+              "Generic": {
+                "count": 69,
+                "detected": 63,
+                "recall": 0.9130434782608695
+              },
+              "Reconnaissance": {
+                "count": 14,
+                "detected": 14,
+                "recall": 1.0
+              },
+              "Shellcode": {
+                "count": 1,
+                "detected": 1,
+                "recall": 1.0
+              },
+              "Worms": {
+                "count": 2,
+                "detected": 2,
+                "recall": 1.0
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "role": "test_natural",
+      "comparison": "hard_pair_3",
+      "population": {
+        "rows": 5725,
+        "all_rows": 100000,
+        "normal": 4203,
+        "attack": 1522,
+        "all_normal": 96023,
+        "all_attack": 3977,
+        "families": {
+          "Analysis": {
+            "all": 112,
+            "retained": 19
+          },
+          "Backdoor": {
+            "all": 96,
+            "retained": 15
+          },
+          "Benign": {
+            "all": 96023,
+            "retained": 4203
+          },
+          "DoS": {
+            "all": 265,
+            "retained": 146
+          },
+          "Exploits": {
+            "all": 1343,
+            "retained": 948
+          },
+          "Fuzzers": {
+            "all": 932,
+            "retained": 294
+          },
+          "Generic": {
+            "all": 636,
+            "retained": 78
+          },
+          "Reconnaissance": {
+            "all": 520,
+            "retained": 19
+          },
+          "Shellcode": {
+            "all": 61,
+            "retained": 1
+          },
+          "Worms": {
+            "all": 12,
+            "retained": 2
+          }
+        },
+        "mask_sha256": "060c5530395d79c67fdbdb790ac4ae861fe0586a196f27c19dd354fb5f00df2a"
+      },
+      "performances": {
+        "hard": {
+          "1pct": {
+            "n": 5725,
+            "recall": 0.911957950065703,
+            "fpr": 0.18344039971448964,
+            "tp": 1388,
+            "fp": 771,
+            "standardized_pauc_1pct": 0.5348031013892222,
+            "family": {
+              "Analysis": {
+                "count": 19,
+                "detected": 6,
+                "recall": 0.3157894736842105
+              },
+              "Backdoor": {
+                "count": 15,
+                "detected": 13,
+                "recall": 0.8666666666666667
+              },
+              "DoS": {
+                "count": 146,
+                "detected": 116,
+                "recall": 0.7945205479452054
+              },
+              "Exploits": {
+                "count": 948,
+                "detected": 881,
+                "recall": 0.929324894514768
+              },
+              "Fuzzers": {
+                "count": 294,
+                "detected": 277,
+                "recall": 0.9421768707482994
+              },
+              "Generic": {
+                "count": 78,
+                "detected": 75,
+                "recall": 0.9615384615384616
+              },
+              "Reconnaissance": {
+                "count": 19,
+                "detected": 18,
+                "recall": 0.9473684210526315
+              },
+              "Shellcode": {
+                "count": 1,
+                "detected": 1,
+                "recall": 1.0
+              },
+              "Worms": {
+                "count": 2,
+                "detected": 1,
+                "recall": 0.5
+              }
+            }
+          },
+          "5pct": {
+            "n": 5725,
+            "recall": 0.9862023653088042,
+            "fpr": 0.5155841065905306,
+            "tp": 1501,
+            "fp": 2167,
+            "standardized_pauc_1pct": 0.5348031013892222,
+            "family": {
+              "Analysis": {
+                "count": 19,
+                "detected": 19,
+                "recall": 1.0
+              },
+              "Backdoor": {
+                "count": 15,
+                "detected": 15,
+                "recall": 1.0
+              },
+              "DoS": {
+                "count": 146,
+                "detected": 145,
+                "recall": 0.9931506849315068
+              },
+              "Exploits": {
+                "count": 948,
+                "detected": 942,
+                "recall": 0.9936708860759493
+              },
+              "Fuzzers": {
+                "count": 294,
+                "detected": 280,
+                "recall": 0.9523809523809523
+              },
+              "Generic": {
+                "count": 78,
+                "detected": 78,
+                "recall": 1.0
+              },
+              "Reconnaissance": {
+                "count": 19,
+                "detected": 19,
+                "recall": 1.0
+              },
+              "Shellcode": {
+                "count": 1,
+                "detected": 1,
+                "recall": 1.0
+              },
+              "Worms": {
+                "count": 2,
+                "detected": 2,
+                "recall": 1.0
+              }
+            }
+          }
+        },
+        "random_support_3": {
+          "1pct": {
+            "n": 5725,
+            "recall": 0.8843626806833115,
+            "fpr": 0.1763026409707352,
+            "tp": 1346,
+            "fp": 741,
+            "standardized_pauc_1pct": 0.5156928327566442,
+            "family": {
+              "Analysis": {
+                "count": 19,
+                "detected": 10,
+                "recall": 0.5263157894736842
+              },
+              "Backdoor": {
+                "count": 15,
+                "detected": 15,
+                "recall": 1.0
+              },
+              "DoS": {
+                "count": 146,
+                "detected": 117,
+                "recall": 0.8013698630136986
+              },
+              "Exploits": {
+                "count": 948,
+                "detected": 895,
+                "recall": 0.9440928270042194
+              },
+              "Fuzzers": {
+                "count": 294,
+                "detected": 216,
+                "recall": 0.7346938775510204
+              },
+              "Generic": {
+                "count": 78,
+                "detected": 73,
+                "recall": 0.9358974358974359
+              },
+              "Reconnaissance": {
+                "count": 19,
+                "detected": 18,
+                "recall": 0.9473684210526315
+              },
+              "Shellcode": {
+                "count": 1,
+                "detected": 1,
+                "recall": 1.0
+              },
+              "Worms": {
+                "count": 2,
+                "detected": 1,
+                "recall": 0.5
+              }
+            }
+          },
+          "5pct": {
+            "n": 5725,
+            "recall": 0.9816031537450722,
+            "fpr": 0.3799666904591958,
+            "tp": 1494,
+            "fp": 1597,
+            "standardized_pauc_1pct": 0.5156928327566442,
+            "family": {
+              "Analysis": {
+                "count": 19,
+                "detected": 14,
+                "recall": 0.7368421052631579
+              },
+              "Backdoor": {
+                "count": 15,
+                "detected": 15,
+                "recall": 1.0
+              },
+              "DoS": {
+                "count": 146,
+                "detected": 139,
+                "recall": 0.952054794520548
+              },
+              "Exploits": {
+                "count": 948,
+                "detected": 932,
+                "recall": 0.9831223628691983
+              },
+              "Fuzzers": {
+                "count": 294,
+                "detected": 294,
+                "recall": 1.0
+              },
+              "Generic": {
+                "count": 78,
+                "detected": 78,
+                "recall": 1.0
+              },
+              "Reconnaissance": {
+                "count": 19,
+                "detected": 19,
+                "recall": 1.0
+              },
+              "Shellcode": {
+                "count": 1,
+                "detected": 1,
+                "recall": 1.0
+              },
+              "Worms": {
+                "count": 2,
+                "detected": 2,
+                "recall": 1.0
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "role": "test_natural",
+      "comparison": "hard_pair_4",
+      "population": {
+        "rows": 32660,
+        "all_rows": 100000,
+        "normal": 30949,
+        "attack": 1711,
+        "all_normal": 96023,
+        "all_attack": 3977,
+        "families": {
+          "Analysis": {
+            "all": 112,
+            "retained": 19
+          },
+          "Backdoor": {
+            "all": 96,
+            "retained": 16
+          },
+          "Benign": {
+            "all": 96023,
+            "retained": 30949
+          },
+          "DoS": {
+            "all": 265,
+            "retained": 157
+          },
+          "Exploits": {
+            "all": 1343,
+            "retained": 1017
+          },
+          "Fuzzers": {
+            "all": 932,
+            "retained": 326
+          },
+          "Generic": {
+            "all": 636,
+            "retained": 88
+          },
+          "Reconnaissance": {
+            "all": 520,
+            "retained": 25
+          },
+          "Shellcode": {
+            "all": 61,
+            "retained": 61
+          },
+          "Worms": {
+            "all": 12,
+            "retained": 2
+          }
+        },
+        "mask_sha256": "456c9b555b1c4261908c2c4a1e8cf954165e5155aa638c4c8710524234f32be6"
+      },
+      "performances": {
+        "hard": {
+          "1pct": {
+            "n": 32660,
+            "recall": 0.9187609585037989,
+            "fpr": 0.03092183915473844,
+            "tp": 1572,
+            "fp": 957,
+            "standardized_pauc_1pct": 0.6646515219842272,
+            "family": {
+              "Analysis": {
+                "count": 19,
+                "detected": 6,
+                "recall": 0.3157894736842105
+              },
+              "Backdoor": {
+                "count": 16,
+                "detected": 14,
+                "recall": 0.875
+              },
+              "DoS": {
+                "count": 157,
+                "detected": 126,
+                "recall": 0.802547770700637
+              },
+              "Exploits": {
+                "count": 1017,
+                "detected": 948,
+                "recall": 0.9321533923303835
+              },
+              "Fuzzers": {
+                "count": 326,
+                "detected": 309,
+                "recall": 0.9478527607361963
+              },
+              "Generic": {
+                "count": 88,
+                "detected": 85,
+                "recall": 0.9659090909090909
+              },
+              "Reconnaissance": {
+                "count": 25,
+                "detected": 24,
+                "recall": 0.96
+              },
+              "Shellcode": {
+                "count": 61,
+                "detected": 59,
+                "recall": 0.9672131147540983
+              },
+              "Worms": {
+                "count": 2,
+                "detected": 1,
+                "recall": 0.5
+              }
+            }
+          },
+          "5pct": {
+            "n": 32660,
+            "recall": 0.9865575686732905,
+            "fpr": 0.11376781156095513,
+            "tp": 1688,
+            "fp": 3521,
+            "standardized_pauc_1pct": 0.6646515219842272,
+            "family": {
+              "Analysis": {
+                "count": 19,
+                "detected": 19,
+                "recall": 1.0
+              },
+              "Backdoor": {
+                "count": 16,
+                "detected": 16,
+                "recall": 1.0
+              },
+              "DoS": {
+                "count": 157,
+                "detected": 156,
+                "recall": 0.9936305732484076
+              },
+              "Exploits": {
+                "count": 1017,
+                "detected": 1009,
+                "recall": 0.992133726647001
+              },
+              "Fuzzers": {
+                "count": 326,
+                "detected": 312,
+                "recall": 0.9570552147239264
+              },
+              "Generic": {
+                "count": 88,
+                "detected": 88,
+                "recall": 1.0
+              },
+              "Reconnaissance": {
+                "count": 25,
+                "detected": 25,
+                "recall": 1.0
+              },
+              "Shellcode": {
+                "count": 61,
+                "detected": 61,
+                "recall": 1.0
+              },
+              "Worms": {
+                "count": 2,
+                "detected": 2,
+                "recall": 1.0
+              }
+            }
+          }
+        },
+        "random_support_4": {
+          "1pct": {
+            "n": 32660,
+            "recall": 0.6499123319696084,
+            "fpr": 0.028530808749878834,
+            "tp": 1112,
+            "fp": 883,
+            "standardized_pauc_1pct": 0.5582074509094925,
+            "family": {
+              "Analysis": {
+                "count": 19,
+                "detected": 9,
+                "recall": 0.47368421052631576
+              },
+              "Backdoor": {
+                "count": 16,
+                "detected": 10,
+                "recall": 0.625
+              },
+              "DoS": {
+                "count": 157,
+                "detected": 99,
+                "recall": 0.6305732484076433
+              },
+              "Exploits": {
+                "count": 1017,
+                "detected": 818,
+                "recall": 0.8043264503441495
+              },
+              "Fuzzers": {
+                "count": 326,
+                "detected": 72,
+                "recall": 0.22085889570552147
+              },
+              "Generic": {
+                "count": 88,
+                "detected": 52,
+                "recall": 0.5909090909090909
+              },
+              "Reconnaissance": {
+                "count": 25,
+                "detected": 12,
+                "recall": 0.48
+              },
+              "Shellcode": {
+                "count": 61,
+                "detected": 39,
+                "recall": 0.639344262295082
+              },
+              "Worms": {
+                "count": 2,
+                "detected": 1,
+                "recall": 0.5
+              }
+            }
+          },
+          "5pct": {
+            "n": 32660,
+            "recall": 0.9935710111046172,
+            "fpr": 0.1025235064137775,
+            "tp": 1700,
+            "fp": 3173,
+            "standardized_pauc_1pct": 0.5582074509094925,
+            "family": {
+              "Analysis": {
+                "count": 19,
+                "detected": 19,
+                "recall": 1.0
+              },
+              "Backdoor": {
+                "count": 16,
+                "detected": 16,
+                "recall": 1.0
+              },
+              "DoS": {
+                "count": 157,
+                "detected": 157,
+                "recall": 1.0
+              },
+              "Exploits": {
+                "count": 1017,
+                "detected": 1012,
+                "recall": 0.9950835791543756
+              },
+              "Fuzzers": {
+                "count": 326,
+                "detected": 321,
+                "recall": 0.9846625766871165
+              },
+              "Generic": {
+                "count": 88,
+                "detected": 87,
+                "recall": 0.9886363636363636
+              },
+              "Reconnaissance": {
+                "count": 25,
+                "detected": 25,
+                "recall": 1.0
+              },
+              "Shellcode": {
+                "count": 61,
+                "detected": 61,
+                "recall": 1.0
+              },
+              "Worms": {
+                "count": 2,
+                "detected": 2,
+                "recall": 1.0
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "role": "test_natural",
+      "comparison": "hard_pair_5",
+      "population": {
+        "rows": 4205,
+        "all_rows": 100000,
+        "normal": 3101,
+        "attack": 1104,
+        "all_normal": 96023,
+        "all_attack": 3977,
+        "families": {
+          "Analysis": {
+            "all": 112,
+            "retained": 6
+          },
+          "Backdoor": {
+            "all": 96,
+            "retained": 9
+          },
+          "Benign": {
+            "all": 96023,
+            "retained": 3101
+          },
+          "DoS": {
+            "all": 265,
+            "retained": 104
+          },
+          "Exploits": {
+            "all": 1343,
+            "retained": 755
+          },
+          "Fuzzers": {
+            "all": 932,
+            "retained": 150
+          },
+          "Generic": {
+            "all": 636,
+            "retained": 65
+          },
+          "Reconnaissance": {
+            "all": 520,
+            "retained": 13
+          },
+          "Shellcode": {
+            "all": 61,
+            "retained": 1
+          },
+          "Worms": {
+            "all": 12,
+            "retained": 1
+          }
+        },
+        "mask_sha256": "ec59c02478905da733f1245e71b916f958c234736fdf6b7eb7017493c4d6e134"
+      },
+      "performances": {
+        "hard": {
+          "1pct": {
+            "n": 4205,
+            "recall": 0.9510869565217391,
+            "fpr": 0.20702999032570138,
+            "tp": 1050,
+            "fp": 642,
+            "standardized_pauc_1pct": 0.5226494381811896,
+            "family": {
+              "Analysis": {
+                "count": 6,
+                "detected": 3,
+                "recall": 0.5
+              },
+              "Backdoor": {
+                "count": 9,
+                "detected": 7,
+                "recall": 0.7777777777777778
+              },
+              "DoS": {
+                "count": 104,
+                "detected": 90,
+                "recall": 0.8653846153846154
+              },
+              "Exploits": {
+                "count": 755,
+                "detected": 726,
+                "recall": 0.9615894039735099
+              },
+              "Fuzzers": {
+                "count": 150,
+                "detected": 146,
+                "recall": 0.9733333333333334
+              },
+              "Generic": {
+                "count": 65,
+                "detected": 63,
+                "recall": 0.9692307692307692
+              },
+              "Reconnaissance": {
+                "count": 13,
+                "detected": 13,
+                "recall": 1.0
+              },
+              "Shellcode": {
+                "count": 1,
+                "detected": 1,
+                "recall": 1.0
+              },
+              "Worms": {
+                "count": 1,
+                "detected": 1,
+                "recall": 1.0
+              }
+            }
+          },
+          "5pct": {
+            "n": 4205,
+            "recall": 0.9945652173913043,
+            "fpr": 0.5062882940986778,
+            "tp": 1098,
+            "fp": 1570,
+            "standardized_pauc_1pct": 0.5226494381811896,
+            "family": {
+              "Analysis": {
+                "count": 6,
+                "detected": 6,
+                "recall": 1.0
+              },
+              "Backdoor": {
+                "count": 9,
+                "detected": 9,
+                "recall": 1.0
+              },
+              "DoS": {
+                "count": 104,
+                "detected": 103,
+                "recall": 0.9903846153846154
+              },
+              "Exploits": {
+                "count": 755,
+                "detected": 753,
+                "recall": 0.9973509933774835
+              },
+              "Fuzzers": {
+                "count": 150,
+                "detected": 147,
+                "recall": 0.98
+              },
+              "Generic": {
+                "count": 65,
+                "detected": 65,
+                "recall": 1.0
+              },
+              "Reconnaissance": {
+                "count": 13,
+                "detected": 13,
+                "recall": 1.0
+              },
+              "Shellcode": {
+                "count": 1,
+                "detected": 1,
+                "recall": 1.0
+              },
+              "Worms": {
+                "count": 1,
+                "detected": 1,
+                "recall": 1.0
+              }
+            }
+          }
+        },
+        "random_support_5": {
+          "1pct": {
+            "n": 4205,
+            "recall": 0.8469202898550725,
+            "fpr": 0.19316349564656562,
+            "tp": 935,
+            "fp": 599,
+            "standardized_pauc_1pct": 0.49972485212541123,
+            "family": {
+              "Analysis": {
+                "count": 6,
+                "detected": 2,
+                "recall": 0.3333333333333333
+              },
+              "Backdoor": {
+                "count": 9,
+                "detected": 6,
+                "recall": 0.6666666666666666
+              },
+              "DoS": {
+                "count": 104,
+                "detected": 75,
+                "recall": 0.7211538461538461
+              },
+              "Exploits": {
+                "count": 755,
+                "detected": 655,
+                "recall": 0.8675496688741722
+              },
+              "Fuzzers": {
+                "count": 150,
+                "detected": 128,
+                "recall": 0.8533333333333334
+              },
+              "Generic": {
+                "count": 65,
+                "detected": 55,
+                "recall": 0.8461538461538461
+              },
+              "Reconnaissance": {
+                "count": 13,
+                "detected": 12,
+                "recall": 0.9230769230769231
+              },
+              "Shellcode": {
+                "count": 1,
+                "detected": 1,
+                "recall": 1.0
+              },
+              "Worms": {
+                "count": 1,
+                "detected": 1,
+                "recall": 1.0
+              }
+            }
+          },
+          "5pct": {
+            "n": 4205,
+            "recall": 1.0,
+            "fpr": 0.45436955820703,
+            "tp": 1104,
+            "fp": 1409,
+            "standardized_pauc_1pct": 0.49972485212541123,
+            "family": {
+              "Analysis": {
+                "count": 6,
+                "detected": 6,
+                "recall": 1.0
+              },
+              "Backdoor": {
+                "count": 9,
+                "detected": 9,
+                "recall": 1.0
+              },
+              "DoS": {
+                "count": 104,
+                "detected": 104,
+                "recall": 1.0
+              },
+              "Exploits": {
+                "count": 755,
+                "detected": 755,
+                "recall": 1.0
+              },
+              "Fuzzers": {
+                "count": 150,
+                "detected": 150,
+                "recall": 1.0
+              },
+              "Generic": {
+                "count": 65,
+                "detected": 65,
+                "recall": 1.0
+              },
+              "Reconnaissance": {
+                "count": 13,
+                "detected": 13,
+                "recall": 1.0
+              },
+              "Shellcode": {
+                "count": 1,
+                "detected": 1,
+                "recall": 1.0
+              },
+              "Worms": {
+                "count": 1,
+                "detected": 1,
+                "recall": 1.0
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

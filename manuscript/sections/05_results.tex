@@ -1,0 +1,143 @@
+\section{Results}
+\label{sec:results}
+
+\subsection{Separation in the representation used for detection}
+
+The source signature excluded repeated 41-field patterns across roles in all four domains. Some of these distinct patterns became indistinguishable to the detector (Table~\ref{tab:input-overlap}). In UNSW, 3,683 balanced-test records already matched an earlier input after removal of unavailable fields and training-constant groups. With the fitted transformation and conversion to float32, the number rose to 7,396. Attacks accounted for 7,213 of those records. Projection onto different hard supports increased the count to between 7,397 and 48,008 of 60,000. In CSE confirmation, 98 of 22,400 records matched an earlier full input, yet the number ranged from 112 to 19,058 in the five selected subspaces. A case that is novel to a full-input AE can thus be indistinguishable from an earlier case to a hard-selection AE.
+
+\input{sections/overlap_table}
+
+Applying the historical thresholds to the common unseen balanced-test cohort illustrates the size of the population change. In UNSW, 10,489--22,786 of the 30,000 attack rows survived, depending on the hard support. Mean recall on the retained rows was 0.5534 for the ordinary AE, 0.7218 for GC-FIW and 0.9231 for hard selection. Their normal false-positive rates on this cohort were 4.86\%, 4.34\% and 4.56\%, respectively. CSE showed a similar increase in false-positive rates (3.48\%, 3.77\% and 3.47\%). Removing model-visible repeats therefore changed both the attack mix and the upper tail of the normal scores. The recall differences on these subsets cannot be read as performance at a realized 1\% FPR.
+
+Excluding matches earlier, at calibration and development as well as evaluation, produced a different comparison. In the one-thread refits, all three selected UNSW models were evaluated on the same 29,817 normal and 22,786 attack records in every seed. Their mean recalls were 0.5355, 0.6941 and 0.9002 for ordinary AE, GC-FIW and hard selection, at observed FPRs of 1.06\%, 1.09\% and 1.11\%. In CSE the two allocation methods now nearly tied (0.4617 and 0.4620). The calibration distribution, candidate choice and retained test mix can all change in this analysis. Supplement~S7 gives all four domains.
+
+We also repeated the originally selected fits for every domain--seed pair in which at least half of the hard-model early-stopping rows matched optimization inputs (three CSE and three UNSW pairs). We retained the 42,500 optimizer rows and their order. For each model we removed exact optimizer matches from its early-stopping holdout, selected the epoch by the original rule, and recalibrated on the original normal calibration role. The ordinary and GC-FIW fits retained the original balanced-test recall and FPR at nominal 1\% in all six pairs. Hard-selection recall changes ranged from $-0.2147$ to $+0.0159$. For UNSW seed 20260830, only 472 of 7,500 holdout rows remained. The selected epoch moved from 45 to 55, and balanced-test recall fell from 0.9607 to 0.7460 while FPR changed from 1.09\% to 1.04\%. The sensitivity conditions on the originally selected group support. It shows that even when optimization rows and test membership are held fixed, the choice of normal records used to select an epoch can materially affect a hard detector.
+
+\subsection{Exploratory effects across four domains}
+
+Table~\ref{tab:exploratory} reports attack recall at the nominal 1\% FPR point. GC-FIW exceeds the ordinary AE for every paired seed in every domain. Its mean gains are 0.0034 in BoT, 0.1404 in CSE, 0.0509 in ToN, and 0.1458 in UNSW. BoT is already near saturation, leaving little room for reallocation, while the other three domains show larger but uneven effects.
+
+\begin{table}[tbp]
+\centering
+\caption{Exploratory attack recall at the nominal 1\% FPR point (mean $\pm$ sample SD over five model seeds). Panel A compares reconstruction allocations; Panel B provides one-class context and a supervised reference.}
+\label{tab:exploratory}
+\scriptsize
+\setlength{\tabcolsep}{5pt}
+\raggedright\textit{Panel A. Primary reconstruction-allocation comparison}\par\vspace{0.15em}
+\begin{tabular}{@{}p{0.22\textwidth}rrrr@{}}
+\toprule
+Domain & Ordinary AE & GC-FIW & Hard selection & Best allocation \\
+\midrule
+BoT-IoT & $0.9525\pm0.0020$ & $\mathbf{0.9559\pm0.0018}$ & $0.9539\pm0.0006$ & GC-FIW \\
+CSE-CIC-IDS2018 & $0.3276\pm0.0179$ & $0.4681\pm0.0576$ & $\mathbf{0.5238\pm0.0580}$ & Hard \\
+ToN-IoT & $0.2135\pm0.0157$ & $\mathbf{0.2644\pm0.0210}$ & $\mathbf{0.2644\pm0.0183}$ & Tie \\
+UNSW-NB15 & $0.6104\pm0.0622$ & $0.7562\pm0.0191$ & $\mathbf{0.9562\pm0.0241}$ & Hard \\
+\bottomrule
+\end{tabular}
+
+\vspace{0.7em}
+\raggedright\textit{Panel B. Context baselines and supervised reference}\par\vspace{0.15em}
+\begin{tabular}{@{}p{0.22\textwidth}rrrr@{}}
+\toprule
+Domain & Isolation Forest & PCA reconstruction & Linear OCSVM & Supervised RF$^{\dagger}$ \\
+\midrule
+BoT-IoT & $0.0075\pm0.0018$ & $0.2934\pm0.0001$ & $0.1287\pm0.0000$ & $0.9996\pm0.0001$ \\
+CSE-CIC-IDS2018 & $0.2137\pm0.0378$ & $0.1461\pm0.0000$ & $0.0615\pm0.0001$ & $0.9634\pm0.0001$ \\
+ToN-IoT & $0.0363\pm0.0034$ & $0.2023\pm0.0000$ & $0.0199\pm0.0006$ & $0.9548\pm0.0011$ \\
+UNSW-NB15 & $0.4373\pm0.0158$ & $0.8639\pm0.0000$ & $0.2853\pm0.0580$ & $1.0000\pm0.0000$ \\
+\bottomrule
+\end{tabular}
+
+\parbox{\textwidth}{\footnotesize\vspace{0.35em}$^{\dagger}$The supervised RF is trained directly on labeled samples and is not a same-setting one-class baseline. Bold values mark the highest mean among the three reconstruction allocations; the ToN means are equal to four decimals.}
+\end{table}
+
+On the same balanced-test roles, the realized FPRs for ordinary AE, GC-FIW and hard selection were 1.01/1.09/1.11\% in BoT, 1.03/1.08/1.06\% in CSE, 0.87/0.87/0.96\% in ToN and 1.05/1.10/1.09\% in UNSW. Each value is a five-seed mean. The ranking by recall is conditional on the rate each frozen threshold actually achieved.
+
+Continuous weighting and hard selection do not have a stable ordering. At the 1\% point, hard selection exceeds GC-FIW by 0.2000 in UNSW, while their means are equal to four decimals in ToN and close in BoT. The CSE paired interval for their direct difference crosses zero. At the 5\% point, the ordering changes: GC-FIW has the higher mean in all four domains, including a 0.1513 advantage in CSE. Family-macro recall shows similar variation, so the reversal is not explained only by the largest attack class.
+
+The classical methods also vary by domain. PCA is competitive in UNSW but substantially weaker in the other three domains, and Isolation Forest and linear OCSVM do not approach the AE variants at this operating point. The supervised RF reference remains far above every one-class method in CSE and ToN. It indicates available discriminative signal, not performance attainable under normal-only AE fitting.
+
+\subsection{What the RF assignment adds}
+\label{sec:control-results}
+
+Equalizing total mass across groups improved mean recall over ordinary per-column reconstruction in all four original partitions. Assigning the observed RF weights to the intended groups then gave a further mean increase over both uniform and shuffled weights (Table~\ref{tab:matched-controls}). In CSE, uniform weights gave 0.3956 recall, the mean shuffled assignment 0.4094 and GC-FIW 0.4681. For the 5.87-point gain over shuffling, the five-seed interval ranged from $-1.65$ to $+13.39$ percentage points. Only BoT had an interval entirely above zero for that contrast, with a mean gain of just 0.24 points. For ToN, applying RF weights to residuals from the ordinary AE without retraining raised recall to 0.3353, compared with 0.2644 for joint training and scoring. Both had an observed FPR of 0.87\% to two decimals. The score-only advantage held in all five fits.
+
+\input{sections/matched_controls_table}
+
+The clearest differences arose when RF determined which inputs survived. Compared with independently selected random supports, hard RF selection increased mean recall by 17.36 points in CSE and 18.22 in UNSW. The corresponding conditional intervals were [8.29, 26.44] and [15.71, 20.74] points. Realized mean FPRs for the RF and random arms were 1.06\% and 1.03\% in CSE, and 1.10\% and 1.10\% in UNSW. At each of the three fixed group budgets, the RF supports also exceeded the random supports on average in both domains. At a retrospective common observed FPR cap of 1\%, the selected hard RF advantages were 16.32 points in CSE and 19.72 in UNSW. Matching the number of groups did not fix encoded width: the selected CSE RF models retained 135--172 columns, whereas the random models retained 150--438. On test rows unseen under both supports in each pair, mean hard RF advantages were 17.95 points in CSE and 14.42 in UNSW. Each comparison uses its own intersection of rows. Supplement~S6 reports the sizes, conditional intervals and fixed-budget effects.
+
+\subsection{Sensitivity to outer partition}
+\label{sec:outer-results}
+
+\input{sections/partitions_table}
+
+Both alternative CSE partitions favored GC-FIW over the ordinary AE at the nominal 1\% threshold, but the mean recall difference varied from 0.1448 to 0.2448. In ToN the two differences were 0.0658 and 0.0802. Every paired GC-FIW fit exceeded its ordinary counterpart in these four comparisons. Actual FPRs across methods averaged 1.03--1.13\% in CSE and 0.94--0.98\% in ToN. The comparison between the two allocation methods was more sensitive to membership. In CSE the mean GC-FIW minus hard-selection difference was $+0.0729$ on the first partition and $-0.0041$ on the second.
+
+Repeating calibration and model selection after excluding input matches to upstream roles preserved positive mean GC-FIW minus ordinary recall differences on all four partitions. In CSE these differences were 0.2331 and 0.1282, and in ToN they were 0.0804 and 0.0660. Coverage matters for interpreting the second CSE result: depending on the selected support, 6,185--29,950 normal and 10,185--29,992 attack rows remained. The realized FPR there averaged 1.93\% for ordinary AE and GC-FIW and 1.19\% for hard selection. Supplementary tables report the seed-specific denominators.
+
+\subsection{Historical frozen-threshold confirmation}
+
+Table~\ref{tab:confirmation} contains the main confirmation result and the paired effects relative to the ordinary AE. In CSE, GC-FIW raises recall from 0.6218 to 0.7442; the mean paired difference is 0.1224, with a 95\% paired interval of [0.0521, 0.1927] and five winning seeds. In ToN, recall rises from 0.3794 to 0.4162; the difference is 0.0368, with interval [0.0166, 0.0570] and five winning seeds.
+
+Hard selection also improves the ordinary AE. Its mean paired differences are 0.1113 in CSE and 0.0231 in ToN, with five and four winning seeds. Direct GC-FIW--hard-selection intervals cross zero in both domains. The confirmation therefore supports both ways of using semantic importance, but does not identify one allocation as uniformly better.
+
+\begin{table}[H]
+\centering
+\caption{Historical frozen-threshold confirmation (mean $\pm$ sample SD over five model seeds). Paired intervals describe the recall difference from the ordinary AE under the same seed.}
+\label{tab:confirmation}
+\scriptsize
+\setlength{\tabcolsep}{5pt}
+\raggedright\textit{Panel A. Operating-point and ranking metrics}\par\vspace{0.15em}
+\begin{tabularx}{\textwidth}{@{}lLrrrr@{}}
+\toprule
+Domain & Method & Attack recall & Observed FPR & Worst family & pAUC@1\% \\
+\midrule
+CSE & Ordinary AE & $0.6218\pm0.0265$ & $0.0102\pm0.0009$ & $0.0660\pm0.0055$ & $0.7246\pm0.0157$ \\
+ & GC-FIW & $0.7442\pm0.0446$ & $0.0101\pm0.0008$ & $0.1450\pm0.0395$ & $0.7527\pm0.0200$ \\
+ & Hard selection & $0.7331\pm0.0497$ & $0.0094\pm0.0012$ & $0.1240\pm0.0756$ & $0.7627\pm0.0175$ \\
+\addlinespace[0.2em]
+ToN & Ordinary AE & $0.3794\pm0.0046$ & $0.0159\pm0.0005$ & $0.0050\pm0.0000$ & $0.6181\pm0.0083$ \\
+ & GC-FIW & $0.4162\pm0.0152$ & $0.0150\pm0.0006$ & $0.0060\pm0.0042$ & $0.6121\pm0.0165$ \\
+ & Hard selection & $0.4026\pm0.0181$ & $0.0160\pm0.0009$ & $0.0100\pm0.0035$ & $0.6195\pm0.0160$ \\
+\bottomrule
+\end{tabularx}
+
+\vspace{0.65em}
+\raggedright\textit{Panel B. Paired recall effects relative to the ordinary AE}\par\vspace{0.15em}
+\begin{tabularx}{\textwidth}{@{}lLrrr@{}}
+\toprule
+Domain & Method & Mean difference & 95\% paired interval & Winning seeds \\
+\midrule
+CSE & GC-FIW & $+0.1224$ & $[0.0521,\ 0.1927]$ & 5/5 \\
+ & Hard selection & $+0.1113$ & $[0.0557,\ 0.1670]$ & 5/5 \\
+ToN & GC-FIW & $+0.0368$ & $[0.0166,\ 0.0570]$ & 5/5 \\
+ & Hard selection & $+0.0231$ & $[0.0012,\ 0.0450]$ & 4/5 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+In CSE, the importance-aware methods improve recall without moving observed FPR away from approximately 1\%. In ToN, all three methods operate above the nominal FPR target. The standardized low-FPR partial AUC also does not improve for GC-FIW in ToN despite its higher recall at the frozen threshold. This is a useful distinction: a gain at one operating threshold is not the same as a uniformly better low-FPR ranking curve.
+
+\subsection{Family heterogeneity and threshold transfer}
+
+Aggregate recall conceals substantial family variation. In CSE, GC-FIW raises mean recall for Bot from 0.38 to 0.86 and for SSH-Bruteforce from 0.20 to 0.73, whereas hard selection gives the highest value for DDOS attack-HOIC (0.33). In ToN, GC-FIW gives the highest recall for password and xss, while hard selection gives the highest recall for ddos. The difficult families remain difficult: dos and scanning stay near 0.01 for every method. Figure~\ref{fig:family-recall} gives absolute recall for every family and method.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/r1/family-recall.pdf}
+  \caption{Attack-family recall (\%) at the original frozen nominal-1\% thresholds, averaged over five fits. Each family contributes 200 eligible source patterns. Darker cells indicate higher recall. OpenAI Codex assisted with plotting code.}
+  \label{fig:family-recall}
+\end{figure}
+
+In ToN, all 15 frozen model--seed pairs exceeded both calibration targets. With one vote per eligible normal pattern, realized FPR ranged from 1.430\% to 1.755\% at nominal 1\% and from 7.565\% to 8.605\% at nominal 5\%. The 20,000 selected normal patterns represented 33,473 normal records in the source archive. Weighting these same scores by source multiplicity changed the mean GC-FIW FPR from 1.498\% to 0.897\% at nominal 1\% and from 8.226\% to 4.971\% at nominal 5\%. The ordinary and hard AEs showed similar changes (Fig.~\ref{fig:ton-tail}). In CSE the corresponding GC-FIW values changed little, from 1.009\% to 0.967\% and from 4.999\% to 4.910\%. The reweighting keeps both the selected patterns and the thresholds fixed. It identifies the effect of how often those particular patterns are counted. There was also a cohort difference at either weighting. At nominal 1\%, GC-FIW flagged 0.904\% of distinct normal patterns from the earlier ToN natural test and 1.498\% from confirmation. With source-occurrence weights these rates were 0.348\% and 0.897\%. This contrast combines source-pattern exclusion and differences in sampling, so it cannot identify a causal effect of novelty.
+
+A separate retrospective ROC comparison kept complete score ties together and asked how much recall each model could attain at an observed FPR of at most 1\%. In CSE the five-fit means were 0.6073, 0.7539 and 0.7423 for ordinary AE, GC-FIW and hard selection. In ToN the corresponding values were 0.3463, 0.3682 and 0.3334. Thus GC-FIW retained a modest ToN advantage over the ordinary AE at this particular budget, even though its standardized partial area over the full 0--1\% range was lower. These empirical ROC points use the evaluation labels and do not supply deployable thresholds.
+
+Restricting this comparison to inputs unseen under both the full encoding and the fitted hard support changed the population most in CSE. Depending on the seed, 2,547--19,889 normal and 795--2,399 attack patterns remained there. Three of the five common subsets omitted all 200 FTP-BruteForce patterns and retained only six of 200 Bot patterns. A macro-average over the represented families therefore has a different denominator from the historical 12-family average. On these seed-specific common subsets the respective mean recalls at the same cap were 0.5164, 0.5833 and 0.5955. ToN retained 19,890--19,965 normal and 1,754--1,764 attack patterns, giving 0.3537, 0.3757 and 0.3400. Each within-seed comparison uses the same rows for all three methods. The supplementary tables give the retained counts and recall for each family.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/r1/ton-normal-tail-and-roc.pdf}
+  \caption{ToN normal-score tails and low-FPR recall across five fits. The upper panels compare alert fractions at cutoffs derived from normal calibration scores. The lower panels show attainable recall at common false-positive budgets on all confirmation patterns and on patterns unseen under both model representations. OpenAI Codex assisted with plotting code.}
+  \label{fig:ton-tail}
+\end{figure}

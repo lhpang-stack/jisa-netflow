@@ -1,0 +1,85 @@
+\section{Experimental design}
+\label{sec:experiments}
+
+\subsection{Datasets, roles, and preprocessing}
+
+We use NF-BoT-IoT-v2, NF-CSE-CIC-IDS2018-v2, NF-ToN-IoT-v2, and NF-UNSW-NB15-v2. These releases share the extended NetFlow v2 schema but originate from four different security datasets~\citep{sarhan2022standard,sarhan2023botv2,sarhan2023csev2,sarhan2023tonv2,sarhan2023unswv2}. Table~\ref{tab:datasets} gives their source scale and encoded dimensionality. From each domain, 285,000 fixed records are assigned to six roles: 50,000 normal records for AE training, 15,000 normal records for threshold calibration, 30,000 labeled records for importance estimation, 30,000 labeled records for development validation, 60,000 balanced-test records, and 100,000 natural-test records.
+
+\begin{table}[H]
+\centering
+\caption{Source scale and frozen role allocation. Attack rates refer to the complete source archives; source rows and 41-field source signatures are disjoint across the six roles within a domain.}
+\label{tab:datasets}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabularx}{\textwidth}{@{}Lrrrr@{}}
+\toprule
+Domain & Source records & Attack rate & Attack types & Encoded columns \\
+\midrule
+NF-BoT-IoT-v2 & 37,763,497 & 99.64\% & 4 & 528 \\
+NF-CSE-CIC-IDS2018-v2 & 18,893,708 & 11.95\% & 14 & 452 \\
+NF-ToN-IoT-v2 & 16,940,496 & 63.99\% & 9 & 416 \\
+NF-UNSW-NB15-v2 & 2,390,275 & 3.98\% & 9 & 602 \\
+\bottomrule
+\end{tabularx}
+
+\vspace{0.5em}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}lYYYYYY@{}}
+\toprule
+Role per domain & AE fit & Calib. & Imp. & Dev. & Balanced & Natural \\
+\midrule
+Records & 50,000 & 15,000 & 30,000 & 30,000 & 60,000 & 100,000 \\
+Label use & No & No & Yes & Yes & Eval. & Eval. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The grouping code hashes 41 source fields, including \texttt{DNS\_QUERY\_ID}. It excludes both IP addresses, role and row identifiers, and the labels. Patterns with conflicting binary labels in the exploratory pool are removed. Complete pattern groups are assigned together subject to binary role quotas. The importance and development roles each contain 15,000 normal and 15,000 attack records. Per-family quotas for the preliminary draw do not guarantee the same counts after whole-pattern reassignment. The detector drops \texttt{DNS\_QUERY\_ID}, so distinct source signatures can yield identical inputs. Numeric variables are median-imputed, transformed by $\log(1+x)$, and standardized. Categorical variables are imputed with the training mode and one-hot encoded, with unseen categories mapped to an all-zero block, and TCP bitmasks are expanded into binary indicators. Columns constant in the AE-training role are removed. Category vocabularies, imputation values, and standardization parameters are fitted only on normal AE-training records.
+
+\subsection{Models and optimization}
+
+All neural models use five seeds, 20260827--20260831. Ordinary and GC-FIW AEs have encoder widths $128$--$64$--$16$ and a symmetric decoder. They are trained with Adam, batch size 512, learning rate $10^{-3}$, weight decay $10^{-5}$, at most 80 epochs, and early stopping with patience 8 on a normal holdout drawn from the AE-training role. This internal 42,500/7,500 split is by record. Both parts contribute to fitting the preprocessor, and repeated inputs may occur on both sides of the early-stopping split. Hard-selection AEs follow the same schedule; the bottleneck is reduced if the retained input dimension is no larger than the original bottleneck, while the other hidden widths are unchanged.
+
+The primary comparison contains the ordinary AE, GC-FIW, and hard-selection AE. PCA reconstruction, Isolation Forest~\citep{liu2012iforest}, and linear one-class SVM provide classical one-class context. The classical configurations provide reference points for this dataset and budget. The fully supervised random forest provides a separate supervised reference. Importance estimation uses a 300-tree random forest with balanced subsampling and minimum leaf size two.
+
+\subsection{Exploration and frozen confirmation}
+
+The four-domain tracks had already informed method development, so they are treated as exploratory evidence. Confirmation was limited to CSE and ToN: unused normal-pattern capacity in BoT and rare-family capacity in UNSW could not support the same protocol without changing its quotas.
+
+Before any confirmation score was read, we froze the final semantic-family mapping, model artifacts, preprocessing objects, thresholds, sample quotas, extraction seed, and metrics. Two earlier preparation attempts had stopped before materialization or scoring; their score-blind revisions are documented in \ref{app:audit}. The CSE confirmation set contains 20,000 unused normal patterns and 200 patterns from each of 12 semantic attack families, for 22,400 records. The ToN set contains 20,000 unused normal patterns and 200 patterns from each of nine attack families, for 21,800 records. Three original CSE Web sublabels are reported as one \emph{Web application} family because identical 41-field patterns carried inconsistent fine-grained labels. Each confirmation record has a source-row identifier and 41-field signature absent from all six earlier roles. Normal records receive equal weight in calibration, whereas each eligible sampled normal signature receives one vote in confirmation. Frequent patterns can therefore contribute repeatedly to calibration and only once to confirmation. The confirmation FPR estimates the false-alert fraction among sampled eligible patterns. The exclusions operate within the same source archives. An evaluation at a different site or time would address a separate transfer question.
+
+For the post-review input audit, we compared rows before encoding, after projection onto the retained engineered variables, after the full float32 transformation, and on each selected hard support. Complete encoded rows were compared for numerical equality, with positive and negative zero treated identically. Labels and source identifiers were excluded from the matching key. Pairwise tables give distinct intersections, affected rows on both sides and class-specific denominators. We also counted the union across earlier roles so that a test row shared with several roles contributes only once.\par
+
+The 30 frozen model units---two domains, five seeds, and three methods---were scored once. Confirmation involved no retraining, preprocessor fitting, candidate reselection, or threshold recalibration. Figure~\ref{fig:workflow} summarizes the role separation and evidence flow.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/r1/fig01_research_workflow.pdf}
+  \caption{Data roles and evidence flow. Labels inform importance estimation and separate development-time selection; AE parameter updates remain normal-only. Confirmation uses previously frozen models, preprocessing objects, and thresholds on unused records and patterns from the same archives. OpenAI Codex assisted with the programmatically rendered schematic layout.}
+  \label{fig:workflow}
+\end{figure}
+
+\subsection{Metrics and paired summaries}
+
+The primary endpoint is attack recall at the frozen nominal-1\% FPR threshold. For a target $\alpha$, calibration takes the higher empirical quantile at $1-\alpha$ (NumPy's \texttt{method="higher"}); scores equal to the threshold count as alerts. Ties can raise the observed calibration alert fraction above $\alpha$. We report the observed FPR on confirmation normal patterns alongside it. Equal attack-family quotas make overall confirmation attack recall equal to macro-averaged family recall; it is not weighted by natural attack prevalence. Secondary measures are worst-family recall, standardized partial AUC over FPR $[0,0.01]$, recall at the 5\% operating point, AUROC, AUPRC, F1, and MCC. These sample compositions do not identify production alert precision or operational alert volume.
+
+For the five paired model seeds, summaries include the mean, sample standard deviation, winning-seed count, and a paired $t$ interval for the recall difference. Each seed changes the RF estimator, normal fit/holdout split, network initialization and minibatch order. The outer roles are fixed in each domain. The intervals therefore describe sensitivity to model fitting in this design; they are not population-level confidence intervals over networks, time periods, or independently resampled datasets. We interpret domain replication, paired direction, and the separately frozen confirmation together.
+
+\subsection{Comparisons added during revision}
+\label{sec:revision-design}
+
+We kept the original confirmation intact and designed three additional comparisons after peer review. First, on the four original exploratory partitions we refitted the ordinary AE and compared the RF allocation with (i) uniform total importance mass per group and (ii) five permutations of the observed group weights. Every continuous arm distributed its assigned group mass across that group's columns and selected $\lambda$ from $\{0.25,0.50,1\}$. A score-only arm applied each strength to residuals from the very same ordinary AE checkpoint. It used the same normal calibration and labeled development roles as the jointly trained weighted models. For hard selection we compared the RF ranking with five separate random group orderings. Each order supplied nested 25\%, 50\% and 75\% supports. Matching the group budget need not match the number of encoded inputs or trainable parameters. We therefore recorded both for each candidate and also compared hard models at each fixed fraction.
+
+Each assignment or ordering was fixed within a domain across the five fitting seeds. All arms used the same fitting code, one CPU thread, and the same development-selection rule. The five randomized arms each selected their own candidate. We averaged their outcomes within seed before computing paired differences with the RF arm. Five assignments characterize sensitivity to these particular perturbations. The historical four-thread fits and the one-thread comparisons are reported separately.
+
+Second, to measure sensitivity to outer role assignment we redistributed whole 41-field signatures within the original exploratory record pool in CSE and ToN. We used two fixed outer seeds (20261125 and 20261126), refitted preprocessing on each partition's permitted normal training role and repeated RF fitting, AE training, calibration and development selection with the five original model seeds. We report results by outer partition. All three partitions of a domain draw on the same pool. Rows from the historical confirmation were ineligible. The early-stopping split inside each 50,000-row normal training role remained record-based. In the alternative CSE partitions, 102--145 of the 7,500 holdout rows had a full input vector also seen by the optimizer. Under the selected hard supports this range widened to 109--6,110. Thus early stopping monitored generalization to held-out training records, which could include previously seen vectors. The holdout supplied no test estimates.
+
+Third, we quantified exact input equality across roles, treating signed zeros as equal. We first scored the selected methods on common unseen test rows using their original calibration and development decisions. For the three primary methods we also asked whether excluding exposed inputs at calibration and candidate selection changes the conclusion. We retained the original fitting roles. For each candidate we removed from calibration every vector appearing in either fitting role under that candidate's representation. We applied the same higher-quantile rule to the remaining normal records. We excluded from development every input seen in either fitting role or in the original calibration role and selected candidates on the intersection of the eligible development sets. We compared selected methods on a common test cohort, excluding matches to any upstream role. For confirmation, all six earlier roles counted as upstream. Family counts and realized FPR accompany these comparisons because a small hard support can remove a large fraction of an evaluation population.
+
+\subsection{Interpretation audits and reproducibility controls}
+
+Development-only audits tested stronger interpretations of RF importance without altering the confirmation. They asked whether importance behaved as a residual parameter, a global input metric, an independent capacity parameter, or a selector of useful conditional-prediction queries. For the last question, top-ranked semantic groups were compared with 1,000 random group sets of equal budget in each domain. Admission criteria and multi-domain gates were specified before results were read. Failed explanations remain in the evidence record as interpretation boundaries, not as post-hoc model-selection rules.
+
+The archived run records contain model-level thresholds, configuration digests and preprocessing metadata. The original confirmation procedure also checked artifact and data manifests before scoring. During revision we reconstructed both confirmation score archives from the verified inputs and the archived fit decisions. Their SHA-256 digests matched the original records for CSE and ToN. This verifies the scores, labels and row order for all 30 fitted units. The digests of the two original manifests survive, but their files remain unavailable. Appendix~\ref{app:audit} distinguishes recovered scores from newly serialized checkpoints.
+
+Figure scripts read the archived family metrics and the per-seed tail and ROC summaries computed from the verified scores. The supplement includes those plotting inputs and the scripts that produce them. OpenAI Codex assisted with plotting and layout code. The accompanying evidence package separates aggregate-table and figure reconstruction from end-to-end experiment reproduction, which starts from the four cited source archives. Replay of the selected models additionally uses archived development decisions and the recorded software and CPU-thread settings.

@@ -1,0 +1,4618 @@
+diff --git a/README.md b/README.md
+index 0106f79..95f6269 100644
+--- a/README.md
++++ b/README.md
+@@ -2,16 +2,12 @@
+ 
+ 面向多个公开网络流量数据集的特征重要性加权自编码器（FIW-AE）异常检测研究工程。
+ 
+-当前主线已由决策0056回退为机制比较与严谨实证：在数据域内记录隔离和严格1%正常误报
+-约束下，研究判别式语义特征重要性以组总量守恒连续加权和硬筛选进入一类AE时的收益、
+-风险、工作点依赖与解释边界。项目不再以提出新神经网络、击败软硬包络或取得SOTA为完成
+-条件。完整范围见`docs/empirical_mechanism_study_scope.md`，主协议见
+-`docs/experimental_protocol.md`。
++当前研究问题已收敛为：在数据域内记录隔离和严格1%正常误报约束下，如何把判别式语义
++特征重要性转成适合一类 AE 的重构分配，并超过普通 AE、组总量守恒 GC-FIW、硬筛选 AE 及其
++开发集合法选择包络。未知攻击家族安全与跨域迁移只作边界压力问题。详见
++`docs/research_problem_and_baseline_reset.md`。
+ 
+-实验与两主域独立确认现已闭环并由标签 `archive-confirmation-20260830` 冻结。当前进入有
+-边界的论文前置证据定稿阶段，只整理冻结结果、主张、表图规格和论文骨架，不运行新实验、
+-不重评分或改变统计口径。入口见 `paper_preparation/README.md`。5G-NIDD与跨域迁移只保留
+-为闭环后的扩展接口。项目遵循以下原则：
++当前里程碑是建立四个 NetFlow v2 数据集的统一实验路线，并保留 5G-NIDD 独立外部验证路线。项目遵循以下原则：
+ 
+ - 原始数据、处理后数据、代码和实验结果分层存放；原始数据不进入 Git。
+ - 官方测试集只用于最终评估，不参与预处理拟合、特征权重估计、阈值选择或超参数选择。
+@@ -28,8 +24,6 @@
+ │   ├── raw/                 # 原始数据或本地软链接，不进入 Git
+ │   └── processed/           # 可再生成的数组、预处理器和元数据
+ ├── docs/                    # 实验协议、决策记录与数据说明
+-├── paper_preparation/       # 冻结证据到论文表图和TeX正文的前置输入
+-├── research_materials/      # 本地论文与官方数据包，整体不进入Git
+ ├── results/                 # 指标、图表和实验日志，不进入 Git
+ ├── src/fiwae/               # 可复用 Python 包
+ └── tests/                   # 数据契约和防泄漏测试
+@@ -233,66 +227,23 @@ pytest
+ 
+ ## 当前状态
+ 
+-- 决策0064已关闭实验调整并归档当前主线；项目暂停，不自动启动报告或新实验；
+-- 决策0056已停止继续搜索RF静态统计身份和新AE候选，主线转为低误报机制实证研究；
+-- 普通AE、GC-FIW、硬筛选AE及描述性软硬策略已冻结为核心研究对象；
+-- 四域五种子与既有测试轨属于探索证据，不能改称独立确认；
+-- CSE-CIC-IDS2018与ToN-IoT的独立确认集、一次性评分和完整性复核均已完成；
+-- 两域模式隔离容量审计已通过：CSE/ToN分别有18,287,568/15,851,063条可用记录，
+-  均能支持每攻击类别200个不重复新模式和至少20,000个新正常模式；
+-- 核心三方法两域五种子的冻结工件30/30完整，统一清单、三遍流式生成守卫与只读评分
+-  核心已通过合成测试；首次正式`prepare`因CSE Web攻击类别冲突容量不足而在物化/评分前
+-  失败关闭；决策0061的语义家族协议又因冻结800个Web并集候选中仅118个对其他攻击类别
+-  封闭而在物化前停止；0062精确容量审计和0063唯一候选覆盖修正随后完成最终确认闭环。
+ - 已完成四个 NetFlow v2 数据集的流式审计、模式隔离角色划分和无泄漏预处理。
+ - 已完成普通 AE 与 FIW-AE 的四域、五随机种子配对实验；FIW-AE 在四域的严格低误报率召回均获得正向配对差值。
+ - 已完成 Isolation Forest、PCA 重构和线性 One-Class SVM 的四域、五随机种子比较。
+ - 已完成语义特征筛选 AE 的四域、五随机种子机制消融。
+-- 四域旧测试轨仍只作探索证据；0063两主域未用来源行/模式结果单独构成独立确认层。
++- 当前结果属于固定样本角色上的探索性证据，尚未作为独立确认性结论。
+ - 已完成开发验证轨的 M1/M2 可证伪寻向：M2 与当前 M1 定义均未通过预注册闸门，现已停止扩量。
+ - 已完成语义残差专家两域单种子寻向：八项闸门通过七项，但未优于更简单的 M1 仅评分对照，已停止扩量；尚未形成正式论文方法。
+ 
+ 跨 Codex 任务继续工作时，先阅读
+ [`docs/project_handoff.md`](docs/project_handoff.md) 获取当前证据、边界和后续顺序。
+ 
+-当前机制实证范围与最小确认路线见
+-[`docs/empirical_mechanism_study_scope.md`](docs/empirical_mechanism_study_scope.md)和
+-[`docs/experimental_protocol.md`](docs/experimental_protocol.md)。历史“中等偏上方法论文”
+-扩量计划保留在[`docs/paper_upgrade_preparation_plan.md`](docs/paper_upgrade_preparation_plan.md)，
+-不得据此直接启动旧矩阵。
++面向中等偏上论文体量的下一阶段准备、材料清单、阶段闸门和长实验分工见
++[`docs/paper_upgrade_preparation_plan.md`](docs/paper_upgrade_preparation_plan.md)。
+ 第一轮相关工作冲突核验和候选方向初筛见
+ [`docs/literature_conflict_matrix.md`](docs/literature_conflict_matrix.md)。
+ 封存确认集的记录级容量上界和稀有类别风险见
+ [`docs/confirmation_capacity_audit.md`](docs/confirmation_capacity_audit.md)。
+-两主域排除旧行与旧模式后的正式容量结论见
+-[`docs/confirmation_pattern_capacity_findings.md`](docs/confirmation_pattern_capacity_findings.md)。
+-核心三方法的冻结模型、预处理器、选择与阈值盘点见
+-[`docs/confirmation_artifact_inventory.md`](docs/confirmation_artifact_inventory.md)。
+-确认工件清单、抽样泄漏守卫和只读评分接口见
+-[`docs/confirmation_engineering_interfaces.md`](docs/confirmation_engineering_interfaces.md)。
+-首次正式确认的生成前失败与停止边界见
+-[`docs/confirmation_prepare_failure_findings.md`](docs/confirmation_prepare_failure_findings.md)。
+-两主域标签/攻击类别歧义容量和推荐确认粒度见
+-[`docs/confirmation_ambiguity_capacity_findings.md`](docs/confirmation_ambiguity_capacity_findings.md)。
+-冻结的语义家族独立确认协议见
+-[`docs/confirmation_v2_preregistration.md`](docs/confirmation_v2_preregistration.md)和
+-[`docs/decisions/0061-semantic-family-independent-confirmation.md`](docs/decisions/0061-semantic-family-independent-confirmation.md)。
+-0061的生成前失败与第二个容量契约缺口见
+-[`docs/confirmation_v2_prepare_failure_findings.md`](docs/confirmation_v2_prepare_failure_findings.md)。
+-后续精确语义家族封闭容量审计由
+-[`docs/decisions/0062-semantic-family-closure-capacity-audit.md`](docs/decisions/0062-semantic-family-closure-capacity-audit.md)
+-结果前冻结；审计结果确认`Web application`精确封闭容量为407，见
+-[`docs/confirmation_family_closure_capacity_findings.md`](docs/confirmation_family_closure_capacity_findings.md)。
+-最终候选覆盖修正与确认生成顺序见
+-[`docs/decisions/0063-final-semantic-family-confirmation-prepare.md`](docs/decisions/0063-final-semantic-family-confirmation-prepare.md)
+-和[`docs/confirmation_v3_preregistration.md`](docs/confirmation_v3_preregistration.md)。
+-0063确认数据已成功封存并通过独立复核，证据见
+-[`docs/confirmation_v3_prepare_review_findings.md`](docs/confirmation_v3_prepare_review_findings.md)；
+-唯一评分现已完成，主结果见
+-[`docs/confirmation_v3_score_findings.md`](docs/confirmation_v3_score_findings.md)。
+-最终暂停边界与本机工件哈希见
+-[`docs/final_mainline_archive_manifest.md`](docs/final_mainline_archive_manifest.md)和
+-[`docs/decisions/0064-close-experiments-and-archive-mainline.md`](docs/decisions/0064-close-experiments-and-archive-mainline.md)。
+ 当前 M3 CPU/MPS 短时资源基准与默认设备选择见
+ [`docs/compute_resource_findings.md`](docs/compute_resource_findings.md)。
+ 双层语义组门控候选方法、退化风险和最小可证伪原型见
+diff --git a/configs/netflow_v2_confirmation.toml b/configs/netflow_v2_confirmation.toml
+deleted file mode 100644
+index 9d69f7d..0000000
+--- a/configs/netflow_v2_confirmation.toml
++++ /dev/null
+@@ -1,51 +0,0 @@
+-version = 1
+-decision_id = "0059"
+-seed = 20260901
+-chunk_size = 250000
+-reserve_multiplier = 4
+-score_batch_size = 4096
+-
+-[paths]
+-source_audit = "results/data_audit/netflow_v2/netflow_v2_audit.json"
+-grouped_dir = "data/processed/netflow_v2_grouped"
+-artifact_manifest = "results/netflow_v2_confirmation_artifacts/artifact_manifest.json"
+-artifact_manifest_sha256 = "88c69d57123d3ba31f028a1fd637a1e0ff4df2fc3d5a4fc58d394df78258bb21"
+-confirmation_data_dir = "data/processed/netflow_v2_confirmation"
+-confirmation_results_dir = "results/netflow_v2_confirmation"
+-
+-[[datasets]]
+-id = "nf_cse_cic_ids2018_v2"
+-normal_quota = 20000
+-attack_quota = 200
+-attacks = [
+-  "Bot",
+-  "Brute Force -Web",
+-  "Brute Force -XSS",
+-  "DDoS attacks-LOIC-HTTP",
+-  "DDOS attack-HOIC",
+-  "DDOS attack-LOIC-UDP",
+-  "DoS attacks-GoldenEye",
+-  "DoS attacks-Hulk",
+-  "DoS attacks-SlowHTTPTest",
+-  "DoS attacks-Slowloris",
+-  "FTP-BruteForce",
+-  "Infilteration",
+-  "SQL Injection",
+-  "SSH-Bruteforce",
+-]
+-
+-[[datasets]]
+-id = "nf_ton_iot_v2"
+-normal_quota = 20000
+-attack_quota = 200
+-attacks = [
+-  "backdoor",
+-  "ddos",
+-  "dos",
+-  "injection",
+-  "mitm",
+-  "password",
+-  "ransomware",
+-  "scanning",
+-  "xss",
+-]
+diff --git a/configs/netflow_v2_confirmation_ambiguity_capacity.toml b/configs/netflow_v2_confirmation_ambiguity_capacity.toml
+deleted file mode 100644
+index 62a3f05..0000000
+--- a/configs/netflow_v2_confirmation_ambiguity_capacity.toml
++++ /dev/null
+@@ -1,11 +0,0 @@
+-version = 1
+-
+-[data]
+-source_audit = "results/data_audit/netflow_v2/netflow_v2_audit.json"
+-grouped_dir = "data/processed/netflow_v2_grouped"
+-output_path = "results/netflow_v2_confirmation_ambiguity_capacity/ambiguity_capacity.json"
+-datasets = ["nf_cse_cic_ids2018_v2", "nf_ton_iot_v2"]
+-
+-[audit]
+-chunk_size = 250000
+-pattern_cap_per_attack = 20000
+diff --git a/configs/netflow_v2_confirmation_artifacts.toml b/configs/netflow_v2_confirmation_artifacts.toml
+deleted file mode 100644
+index 52960e4..0000000
+--- a/configs/netflow_v2_confirmation_artifacts.toml
++++ /dev/null
+@@ -1,12 +0,0 @@
+-version = 1
+-
+-[data]
+-arrays_root = "data/processed/netflow_v2_arrays"
+-output_path = "results/netflow_v2_confirmation_artifacts/artifact_manifest.json"
+-datasets = ["nf_cse_cic_ids2018_v2", "nf_ton_iot_v2"]
+-seeds = [20260827, 20260828, 20260829, 20260830, 20260831]
+-
+-[method_roots]
+-ordinary_ae = "results/netflow_v2_pilot"
+-gc_fiw = "results/netflow_v2_group_conserving_fiw"
+-hard_selection_ae = "results/netflow_v2_feature_selection"
+diff --git a/configs/netflow_v2_confirmation_family_closure_capacity.toml b/configs/netflow_v2_confirmation_family_closure_capacity.toml
+deleted file mode 100644
+index e05e911..0000000
+--- a/configs/netflow_v2_confirmation_family_closure_capacity.toml
++++ /dev/null
+@@ -1,45 +0,0 @@
+-version = 1
+-decision_id = "0062"
+-
+-[data]
+-source_audit = "results/data_audit/netflow_v2/netflow_v2_audit.json"
+-grouped_dir = "data/processed/netflow_v2_grouped"
+-output_path = "results/netflow_v2_confirmation_family_closure_capacity/family_closure_capacity.json"
+-
+-[audit]
+-chunk_size = 250000
+-pattern_cap_per_family = 20000
+-required_exact = [
+-  { dataset_id = "nf_cse_cic_ids2018_v2", family = "Web application" },
+-]
+-
+-[[datasets]]
+-id = "nf_cse_cic_ids2018_v2"
+-families = [
+-  { name = "Bot", source_attacks = ["Bot"] },
+-  { name = "Web application", source_attacks = ["Brute Force -Web", "Brute Force -XSS", "SQL Injection"] },
+-  { name = "DDoS attacks-LOIC-HTTP", source_attacks = ["DDoS attacks-LOIC-HTTP"] },
+-  { name = "DDOS attack-HOIC", source_attacks = ["DDOS attack-HOIC"] },
+-  { name = "DDOS attack-LOIC-UDP", source_attacks = ["DDOS attack-LOIC-UDP"] },
+-  { name = "DoS attacks-GoldenEye", source_attacks = ["DoS attacks-GoldenEye"] },
+-  { name = "DoS attacks-Hulk", source_attacks = ["DoS attacks-Hulk"] },
+-  { name = "DoS attacks-SlowHTTPTest", source_attacks = ["DoS attacks-SlowHTTPTest"] },
+-  { name = "DoS attacks-Slowloris", source_attacks = ["DoS attacks-Slowloris"] },
+-  { name = "FTP-BruteForce", source_attacks = ["FTP-BruteForce"] },
+-  { name = "Infilteration", source_attacks = ["Infilteration"] },
+-  { name = "SSH-Bruteforce", source_attacks = ["SSH-Bruteforce"] },
+-]
+-
+-[[datasets]]
+-id = "nf_ton_iot_v2"
+-families = [
+-  { name = "backdoor", source_attacks = ["backdoor"] },
+-  { name = "ddos", source_attacks = ["ddos"] },
+-  { name = "dos", source_attacks = ["dos"] },
+-  { name = "injection", source_attacks = ["injection"] },
+-  { name = "mitm", source_attacks = ["mitm"] },
+-  { name = "password", source_attacks = ["password"] },
+-  { name = "ransomware", source_attacks = ["ransomware"] },
+-  { name = "scanning", source_attacks = ["scanning"] },
+-  { name = "xss", source_attacks = ["xss"] },
+-]
+diff --git a/configs/netflow_v2_confirmation_pattern_capacity.toml b/configs/netflow_v2_confirmation_pattern_capacity.toml
+deleted file mode 100644
+index 92b13a7..0000000
+--- a/configs/netflow_v2_confirmation_pattern_capacity.toml
++++ /dev/null
+@@ -1,15 +0,0 @@
+-version = 1
+-
+-[data]
+-audit_path = "results/data_audit/netflow_v2/netflow_v2_audit.json"
+-grouped_dir = "data/processed/netflow_v2_grouped"
+-output_dir = "results/netflow_v2_confirmation_pattern_capacity"
+-datasets = [
+-  "nf_cse_cic_ids2018_v2",
+-  "nf_ton_iot_v2",
+-]
+-
+-[audit]
+-chunk_size = 250000
+-distinct_pattern_cap_per_attack = 20000
+-verify_archive_sha256 = true
+diff --git a/configs/netflow_v2_confirmation_v2.toml b/configs/netflow_v2_confirmation_v2.toml
+deleted file mode 100644
+index f5c4774..0000000
+--- a/configs/netflow_v2_confirmation_v2.toml
++++ /dev/null
+@@ -1,49 +0,0 @@
+-version = 2
+-decision_id = "0061"
+-seed = 20260901
+-chunk_size = 250000
+-reserve_multiplier = 4
+-score_batch_size = 4096
+-
+-[paths]
+-source_audit = "results/data_audit/netflow_v2/netflow_v2_audit.json"
+-grouped_dir = "data/processed/netflow_v2_grouped"
+-artifact_manifest = "results/netflow_v2_confirmation_artifacts/artifact_manifest.json"
+-artifact_manifest_sha256 = "88c69d57123d3ba31f028a1fd637a1e0ff4df2fc3d5a4fc58d394df78258bb21"
+-confirmation_data_dir = "data/processed/netflow_v2_confirmation_0061"
+-confirmation_results_dir = "results/netflow_v2_confirmation_0061"
+-
+-[[datasets]]
+-id = "nf_cse_cic_ids2018_v2"
+-normal_quota = 20000
+-attack_quota = 200
+-families = [
+-  { name = "Bot", source_attacks = ["Bot"] },
+-  { name = "Web application", source_attacks = ["Brute Force -Web", "Brute Force -XSS", "SQL Injection"] },
+-  { name = "DDoS attacks-LOIC-HTTP", source_attacks = ["DDoS attacks-LOIC-HTTP"] },
+-  { name = "DDOS attack-HOIC", source_attacks = ["DDOS attack-HOIC"] },
+-  { name = "DDOS attack-LOIC-UDP", source_attacks = ["DDOS attack-LOIC-UDP"] },
+-  { name = "DoS attacks-GoldenEye", source_attacks = ["DoS attacks-GoldenEye"] },
+-  { name = "DoS attacks-Hulk", source_attacks = ["DoS attacks-Hulk"] },
+-  { name = "DoS attacks-SlowHTTPTest", source_attacks = ["DoS attacks-SlowHTTPTest"] },
+-  { name = "DoS attacks-Slowloris", source_attacks = ["DoS attacks-Slowloris"] },
+-  { name = "FTP-BruteForce", source_attacks = ["FTP-BruteForce"] },
+-  { name = "Infilteration", source_attacks = ["Infilteration"] },
+-  { name = "SSH-Bruteforce", source_attacks = ["SSH-Bruteforce"] },
+-]
+-
+-[[datasets]]
+-id = "nf_ton_iot_v2"
+-normal_quota = 20000
+-attack_quota = 200
+-families = [
+-  { name = "backdoor", source_attacks = ["backdoor"] },
+-  { name = "ddos", source_attacks = ["ddos"] },
+-  { name = "dos", source_attacks = ["dos"] },
+-  { name = "injection", source_attacks = ["injection"] },
+-  { name = "mitm", source_attacks = ["mitm"] },
+-  { name = "password", source_attacks = ["password"] },
+-  { name = "ransomware", source_attacks = ["ransomware"] },
+-  { name = "scanning", source_attacks = ["scanning"] },
+-  { name = "xss", source_attacks = ["xss"] },
+-]
+diff --git a/configs/netflow_v2_confirmation_v3.toml b/configs/netflow_v2_confirmation_v3.toml
+deleted file mode 100644
+index 8868b4c..0000000
+--- a/configs/netflow_v2_confirmation_v3.toml
++++ /dev/null
+@@ -1,53 +0,0 @@
+-version = 3
+-decision_id = "0063"
+-seed = 20260901
+-chunk_size = 250000
+-reserve_multiplier = 4
+-score_batch_size = 4096
+-
+-[paths]
+-source_audit = "results/data_audit/netflow_v2/netflow_v2_audit.json"
+-grouped_dir = "data/processed/netflow_v2_grouped"
+-artifact_manifest = "results/netflow_v2_confirmation_artifacts/artifact_manifest.json"
+-artifact_manifest_sha256 = "88c69d57123d3ba31f028a1fd637a1e0ff4df2fc3d5a4fc58d394df78258bb21"
+-confirmation_data_dir = "data/processed/netflow_v2_confirmation_0063"
+-confirmation_results_dir = "results/netflow_v2_confirmation_0063"
+-
+-[[datasets]]
+-id = "nf_cse_cic_ids2018_v2"
+-normal_quota = 20000
+-attack_quota = 200
+-candidate_limit_overrides = [
+-  { family = "Web application", limit = 20000 },
+-]
+-families = [
+-  { name = "Bot", source_attacks = ["Bot"] },
+-  { name = "Web application", source_attacks = ["Brute Force -Web", "Brute Force -XSS", "SQL Injection"] },
+-  { name = "DDoS attacks-LOIC-HTTP", source_attacks = ["DDoS attacks-LOIC-HTTP"] },
+-  { name = "DDOS attack-HOIC", source_attacks = ["DDOS attack-HOIC"] },
+-  { name = "DDOS attack-LOIC-UDP", source_attacks = ["DDOS attack-LOIC-UDP"] },
+-  { name = "DoS attacks-GoldenEye", source_attacks = ["DoS attacks-GoldenEye"] },
+-  { name = "DoS attacks-Hulk", source_attacks = ["DoS attacks-Hulk"] },
+-  { name = "DoS attacks-SlowHTTPTest", source_attacks = ["DoS attacks-SlowHTTPTest"] },
+-  { name = "DoS attacks-Slowloris", source_attacks = ["DoS attacks-Slowloris"] },
+-  { name = "FTP-BruteForce", source_attacks = ["FTP-BruteForce"] },
+-  { name = "Infilteration", source_attacks = ["Infilteration"] },
+-  { name = "SSH-Bruteforce", source_attacks = ["SSH-Bruteforce"] },
+-]
+-
+-[[datasets]]
+-id = "nf_ton_iot_v2"
+-normal_quota = 20000
+-attack_quota = 200
+-candidate_limit_overrides = []
+-families = [
+-  { name = "backdoor", source_attacks = ["backdoor"] },
+-  { name = "ddos", source_attacks = ["ddos"] },
+-  { name = "dos", source_attacks = ["dos"] },
+-  { name = "injection", source_attacks = ["injection"] },
+-  { name = "mitm", source_attacks = ["mitm"] },
+-  { name = "password", source_attacks = ["password"] },
+-  { name = "ransomware", source_attacks = ["ransomware"] },
+-  { name = "scanning", source_attacks = ["scanning"] },
+-  { name = "xss", source_attacks = ["xss"] },
+-]
+diff --git a/configs/netflow_v2_spectral_capacity_premise.toml b/configs/netflow_v2_spectral_capacity_premise.toml
+deleted file mode 100644
+index 5118f67..0000000
+--- a/configs/netflow_v2_spectral_capacity_premise.toml
++++ /dev/null
+@@ -1,39 +0,0 @@
+-version = 1
+-seed = 20260830
+-
+-[data]
+-dataset_root = "data/processed/netflow_v2_arrays"
+-importance_root = "results/netflow_v2_importance_order_bridge"
+-datasets = [
+-  "nf_bot_iot_v2",
+-  "nf_cse_cic_ids2018_v2",
+-  "nf_ton_iot_v2",
+-  "nf_unsw_nb15_v2",
+-]
+-promotion_datasets = [
+-  "nf_cse_cic_ids2018_v2",
+-  "nf_ton_iot_v2",
+-  "nf_unsw_nb15_v2",
+-]
+-
+-[probe]
+-rank = 16
+-semantic_weight_floor = 0.05
+-importance_strength = 1.0
+-hard_support_fraction = 0.25
+-score_batch_size = 4096
+-covariance_batch_size = 4096
+-random_permutations = 99
+-random_seed = 20261500
+-
+-[evaluation]
+-target_fpr = 0.01
+-minimum_family_rows = 50
+-
+-[gates]
+-minimum_validation_fpr = 0.005
+-maximum_validation_fpr = 0.015
+-minimum_capacity_macro_gain = 0.02
+-maximum_random_permutation_p_value = 0.05
+-maximum_worst_family_deficit = 0.02
+-minimum_supported_promotion_domains = 2
+diff --git a/pyproject.toml b/pyproject.toml
+index dcf5e5e..2d9c412 100644
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -50,11 +50,6 @@ fiwae-netflow-feature-selection = "fiwae.netflow_feature_selection:main"
+ fiwae-netflow-supervised-upper-bound = "fiwae.netflow_supervised_upper_bound:main"
+ fiwae-compute-benchmark = "fiwae.compute_benchmark:main"
+ fiwae-confirmation-capacity = "fiwae.confirmation_capacity:main"
+-fiwae-confirmation-pattern-capacity = "fiwae.confirmation_pattern_capacity:main"
+-fiwae-confirmation-artifacts = "fiwae.confirmation_artifacts:main"
+-fiwae-confirmation = "fiwae.confirmation_pipeline:main"
+-fiwae-confirmation-ambiguity-capacity = "fiwae.confirmation_ambiguity_capacity:main"
+-fiwae-confirmation-family-closure-capacity = "fiwae.confirmation_family_closure_capacity:main"
+ fiwae-netflow-gated-prototype = "fiwae.netflow_gated_prototype:main"
+ fiwae-netflow-m1-family-probe = "fiwae.netflow_m1_family_probe:main"
+ fiwae-netflow-semantic-expert-probe = "fiwae.netflow_semantic_expert_probe:main"
+@@ -74,7 +69,6 @@ fiwae-netflow-cross-domain-attack-coverage = "fiwae.netflow_cross_domain_attack_
+ fiwae-netflow-training-aware-support = "fiwae.netflow_training_aware_support:main"
+ fiwae-netflow-importance-order-bridge = "fiwae.netflow_importance_order_bridge:main"
+ fiwae-netflow-importance-metric-premise = "fiwae.netflow_importance_metric_premise:main"
+-fiwae-netflow-spectral-capacity-premise = "fiwae.netflow_spectral_capacity_premise:main"
+ 
+ [tool.setuptools.packages.find]
+ where = ["src"]
+diff --git a/src/fiwae/confirmation_ambiguity_capacity.py b/src/fiwae/confirmation_ambiguity_capacity.py
+deleted file mode 100644
+index 142acdd..0000000
+--- a/src/fiwae/confirmation_ambiguity_capacity.py
++++ /dev/null
+@@ -1,234 +0,0 @@
+-from __future__ import annotations
+-
+-import argparse
+-import json
+-import tomllib
+-from dataclasses import dataclass
+-from datetime import UTC, datetime
+-from pathlib import Path
+-from typing import Any
+-
+-import numpy as np
+-
+-from fiwae.confirmation_generation import _scan_chunks
+-from fiwae.confirmation_pattern_capacity import (
+-    _canonical_signature_dtypes,
+-    _load_grouped_evidence,
+-)
+-from fiwae.dataset_integrity import row_signatures
+-from fiwae.provenance import git_commit, sha256, verify_sha256
+-
+-
+-@dataclass(frozen=True)
+-class AmbiguityCapacityConfig:
+-    source_audit: Path
+-    grouped_dir: Path
+-    output_path: Path
+-    datasets: tuple[str, ...]
+-    chunk_size: int
+-    pattern_cap_per_attack: int
+-
+-
+-def load_ambiguity_capacity_config(path: Path) -> AmbiguityCapacityConfig:
+-    with path.open("rb") as handle:
+-        raw = tomllib.load(handle)
+-    if raw.get("version") != 1:
+-        raise ValueError("仅支持version=1的语义歧义容量配置。")
+-    data = raw["data"]
+-    audit = raw["audit"]
+-    config = AmbiguityCapacityConfig(
+-        source_audit=Path(data["source_audit"]),
+-        grouped_dir=Path(data["grouped_dir"]),
+-        output_path=Path(data["output_path"]),
+-        datasets=tuple(str(value) for value in data["datasets"]),
+-        chunk_size=int(audit["chunk_size"]),
+-        pattern_cap_per_attack=int(audit["pattern_cap_per_attack"]),
+-    )
+-    if config.datasets != ("nf_cse_cic_ids2018_v2", "nf_ton_iot_v2"):
+-        raise ValueError("语义歧义审计只允许冻结的CSE与ToN顺序。")
+-    if config.chunk_size != 250000 or config.pattern_cap_per_attack != 20000:
+-        raise ValueError("语义歧义审计参数偏离决策0060。")
+-    return config
+-
+-
+-def audit_dataset_ambiguity_capacity(
+-    source_report: dict[str, Any],
+-    grouped_path: Path,
+-    grouping_path: Path,
+-    *,
+-    chunk_size: int,
+-    pattern_cap_per_attack: int,
+-) -> dict[str, Any]:
+-    dataset_id = str(source_report["dataset_id"])
+-    used_rows, used_signatures, old_patterns, columns, _ = _load_grouped_evidence(
+-        grouped_path, grouping_path
+-    )
+-    canonical_dtypes = _canonical_signature_dtypes(source_report, columns)
+-    patterns: dict[str, set[int]] = {}
+-    truncated: dict[str, bool] = {}
+-    offset = 0
+-    verified_used = 0
+-    for chunk in _scan_chunks(source_report, columns, canonical_dtypes, chunk_size):
+-        signatures = row_signatures(chunk, columns)
+-        end = offset + len(chunk)
+-        left = int(np.searchsorted(used_rows, offset, side="left"))
+-        right = int(np.searchsorted(used_rows, end, side="left"))
+-        local_used = used_rows[left:right] - offset
+-        if len(local_used) and not np.array_equal(
+-            signatures[local_used], used_signatures[left:right]
+-        ):
+-            raise ValueError(f"{dataset_id} 无法复现旧角色模式签名。")
+-        verified_used += len(local_used)
+-        used_mask = np.zeros(len(chunk), dtype=bool)
+-        used_mask[local_used] = True
+-        eligible = ~used_mask & ~np.isin(signatures, old_patterns)
+-        attacks = chunk["Attack"].astype(str).to_numpy()
+-        for attack in np.unique(attacks[eligible]):
+-            stored = patterns.setdefault(str(attack), set())
+-            for signature in np.unique(signatures[eligible & (attacks == attack)]):
+-                value = int(signature)
+-                if value in stored:
+-                    continue
+-                if len(stored) == pattern_cap_per_attack:
+-                    truncated[str(attack)] = True
+-                    break
+-                stored.add(value)
+-        offset = end
+-    if offset != int(source_report["row_count"]) or verified_used != len(used_rows):
+-        raise ValueError(f"{dataset_id} 第一遍完整性不通过。")
+-
+-    union = {signature for values in patterns.values() for signature in values}
+-    union_array = np.fromiter(union, dtype=np.uint64)
+-    labels_by_pattern: dict[int, set[int]] = {value: set() for value in union}
+-    attacks_by_pattern: dict[int, set[str]] = {value: set() for value in union}
+-    for chunk in _scan_chunks(source_report, columns, canonical_dtypes, chunk_size):
+-        signatures = row_signatures(chunk, columns)
+-        mask = np.isin(signatures, union_array)
+-        labels = chunk["Label"].to_numpy(dtype=np.int64)
+-        attacks = chunk["Attack"].astype(str).to_numpy()
+-        for signature, label, attack in zip(
+-            signatures[mask], labels[mask], attacks[mask], strict=True
+-        ):
+-            key = int(signature)
+-            labels_by_pattern[key].add(int(label))
+-            attacks_by_pattern[key].add(str(attack))
+-
+-    rows = []
+-    for attack, values in patterns.items():
+-        expected_label = 0 if attack == "Benign" else 1
+-        binary_unambiguous = sum(
+-            labels_by_pattern[value] == {expected_label} for value in values
+-        )
+-        attack_unambiguous = sum(
+-            labels_by_pattern[value] == {expected_label}
+-            and attacks_by_pattern[value] == {attack}
+-            for value in values
+-        )
+-        rows.append(
+-            {
+-                "attack": attack,
+-                "audited_distinct_patterns": len(values),
+-                "pattern_count_is_exact": not truncated.get(attack, False),
+-                "binary_label_unambiguous_patterns": int(binary_unambiguous),
+-                "attack_category_unambiguous_patterns": int(attack_unambiguous),
+-                "cross_binary_label_conflict_patterns": len(values) - binary_unambiguous,
+-                "same_binary_label_cross_attack_conflict_patterns": (
+-                    binary_unambiguous - attack_unambiguous
+-                ),
+-                "supports_200_binary_unambiguous": binary_unambiguous >= 200,
+-                "supports_200_attack_unambiguous": attack_unambiguous >= 200,
+-            }
+-        )
+-    rows.sort(key=lambda item: int(item["attack_category_unambiguous_patterns"]))
+-    return {
+-        "dataset_id": dataset_id,
+-        "raw_rows": offset,
+-        "verified_used_signature_rows": verified_used,
+-        "old_pattern_count": len(old_patterns),
+-        "attack_capacity": rows,
+-    }
+-
+-
+-def run_ambiguity_capacity_audit(
+-    config: AmbiguityCapacityConfig, *, project_root: Path
+-) -> dict[str, Any]:
+-    source = json.loads(config.source_audit.read_text(encoding="utf-8"))
+-    reports = {str(item["dataset_id"]): item for item in source["reports"]}
+-    datasets = []
+-    for dataset_id in config.datasets:
+-        report = reports[dataset_id]
+-        verify_sha256(Path(report["archive"]), str(report["archive_sha256"]))
+-        datasets.append(
+-            audit_dataset_ambiguity_capacity(
+-                report,
+-                config.grouped_dir / f"{dataset_id}_grouped_roles.csv.gz",
+-                config.grouped_dir / f"{dataset_id}_grouping.json",
+-                chunk_size=config.chunk_size,
+-                pattern_cap_per_attack=config.pattern_cap_per_attack,
+-            )
+-        )
+-    return {
+-        "purpose": "read_only_confirmation_semantic_ambiguity_capacity",
+-        "generated_at_utc": datetime.now(UTC).isoformat(),
+-        "git_commit": git_commit(project_root),
+-        "source_audit_sha256": sha256(config.source_audit),
+-        "model_artifacts_loaded": False,
+-        "model_scores_loaded": False,
+-        "confirmation_data_materialized": False,
+-        "datasets": datasets,
+-    }
+-
+-
+-def render_markdown(report: dict[str, Any]) -> str:
+-    lines = [
+-        "# 两主域确认语义歧义容量审计",
+-        "",
+-        "> 只读原始归档；未加载模型或分数，未物化确认数据。",
+-        "",
+-    ]
+-    for dataset in report["datasets"]:
+-        lines.extend(
+-            [
+-                f"## {dataset['dataset_id']}",
+-                "",
+-                "| 类别 | 审计模式 | 精确 | 二元无歧义 | 类别无歧义 | 跨二元冲突 | "
+-                "同标签跨攻击冲突 | 二元支持200 | 类别支持200 |",
+-                "|---|---:|---|---:|---:|---:|---:|---|---|",
+-            ]
+-        )
+-        for item in dataset["attack_capacity"]:
+-            lines.append(
+-                f"| {item['attack']} | {item['audited_distinct_patterns']:,} | "
+-                f"{'是' if item['pattern_count_is_exact'] else '否（下界样本）'} | "
+-                f"{item['binary_label_unambiguous_patterns']:,} | "
+-                f"{item['attack_category_unambiguous_patterns']:,} | "
+-                f"{item['cross_binary_label_conflict_patterns']:,} | "
+-                f"{item['same_binary_label_cross_attack_conflict_patterns']:,} | "
+-                f"{'是' if item['supports_200_binary_unambiguous'] else '否'} | "
+-                f"{'是' if item['supports_200_attack_unambiguous'] else '否'} |"
+-            )
+-        lines.append("")
+-    return "\n".join(lines)
+-
+-
+-def main() -> None:
+-    parser = argparse.ArgumentParser(description="只读审计确认模式的标签与攻击类别歧义容量。")
+-    parser.add_argument("--config", required=True, type=Path)
+-    parser.add_argument("--project-root", type=Path, default=Path.cwd())
+-    args = parser.parse_args()
+-    config = load_ambiguity_capacity_config(args.config)
+-    if config.output_path.exists():
+-        raise FileExistsError(f"语义歧义审计输出已存在：{config.output_path}")
+-    report = run_ambiguity_capacity_audit(config, project_root=args.project_root)
+-    config.output_path.parent.mkdir(parents=True, exist_ok=True)
+-    config.output_path.write_text(
+-        json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+-    )
+-    config.output_path.with_suffix(".md").write_text(
+-        render_markdown(report) + "\n", encoding="utf-8"
+-    )
+-    print(f"语义歧义容量审计完成：{config.output_path}")
+-
+-
+-if __name__ == "__main__":
+-    main()
+diff --git a/src/fiwae/confirmation_artifacts.py b/src/fiwae/confirmation_artifacts.py
+deleted file mode 100644
+index 706b4d3..0000000
+--- a/src/fiwae/confirmation_artifacts.py
++++ /dev/null
+@@ -1,241 +0,0 @@
+-from __future__ import annotations
+-
+-import argparse
+-import json
+-import math
+-import platform
+-import tomllib
+-from dataclasses import dataclass
+-from datetime import UTC, datetime
+-from pathlib import Path
+-from typing import Any
+-
+-import numpy as np
+-import torch
+-
+-from fiwae.provenance import git_commit, sha256
+-
+-
+-@dataclass(frozen=True)
+-class ConfirmationArtifactConfig:
+-    arrays_root: Path
+-    output_path: Path
+-    datasets: tuple[str, ...]
+-    seeds: tuple[int, ...]
+-    method_roots: dict[str, Path]
+-
+-
+-METHOD_AUXILIARY = {
+-    "ordinary_ae": "scores.npz",
+-    "gc_fiw": "weights_and_scores.npz",
+-    "hard_selection_ae": "selection_and_scores.npz",
+-}
+-
+-
+-def safe_load_checkpoint(path: Path) -> dict[str, Any]:
+-    allowed_numpy_types = [
+-        np._core.multiarray._reconstruct,
+-        np.ndarray,
+-        np.dtype,
+-        type(np.dtype("float32")),
+-        type(np.dtype("float64")),
+-        type(np.dtype("int64")),
+-    ]
+-    with torch.serialization.safe_globals(allowed_numpy_types):
+-        checkpoint = torch.load(path, map_location="cpu", weights_only=True)
+-    if not isinstance(checkpoint, dict):
+-        raise ValueError(f"检查点顶层必须是字典：{path}")
+-    return checkpoint
+-
+-
+-def load_artifact_config(path: Path) -> ConfirmationArtifactConfig:
+-    with path.open("rb") as handle:
+-        raw = tomllib.load(handle)
+-    if raw.get("version") != 1:
+-        raise ValueError("仅支持 version = 1 的确认工件配置。")
+-    data = raw["data"]
+-    methods = {str(key): Path(value) for key, value in raw["method_roots"].items()}
+-    if set(methods) != set(METHOD_AUXILIARY):
+-        raise ValueError(f"核心方法必须精确为：{sorted(METHOD_AUXILIARY)}")
+-    config = ConfirmationArtifactConfig(
+-        arrays_root=Path(data["arrays_root"]),
+-        output_path=Path(data["output_path"]),
+-        datasets=tuple(str(value) for value in data["datasets"]),
+-        seeds=tuple(int(value) for value in data["seeds"]),
+-        method_roots=methods,
+-    )
+-    if not config.datasets or len(set(config.datasets)) != len(config.datasets):
+-        raise ValueError("datasets 必须非空且不得重复。")
+-    if not config.seeds or len(set(config.seeds)) != len(config.seeds):
+-        raise ValueError("seeds 必须非空且不得重复。")
+-    return config
+-
+-
+-def _artifact(path: Path) -> dict[str, Any]:
+-    if not path.is_file() or path.stat().st_size == 0:
+-        raise FileNotFoundError(f"缺少非空冻结工件：{path}")
+-    return {"path": str(path), "sha256": sha256(path), "size_bytes": path.stat().st_size}
+-
+-
+-def _validate_checkpoint(
+-    method: str, checkpoint_path: Path, metrics: dict[str, Any]
+-) -> dict[str, Any]:
+-    checkpoint = safe_load_checkpoint(checkpoint_path)
+-    required = {"state_dict", "input_dim", "hidden_dims", "seed"}
+-    missing = required.difference(checkpoint)
+-    if missing:
+-        raise ValueError(f"检查点缺少结构字段：{checkpoint_path}: {sorted(missing)}")
+-    if int(checkpoint["seed"]) != int(metrics["seed"]):
+-        raise ValueError(f"检查点种子与指标不一致：{checkpoint_path}")
+-    input_dim = int(checkpoint["input_dim"])
+-    hidden_dims = [int(value) for value in checkpoint["hidden_dims"]]
+-    if input_dim != int(metrics["model"]["input_dim"]):
+-        raise ValueError(f"检查点输入维数与指标不一致：{checkpoint_path}")
+-    if hidden_dims != [int(value) for value in metrics["model"]["hidden_dims"]]:
+-        raise ValueError(f"检查点隐藏层与指标不一致：{checkpoint_path}")
+-
+-    detail: dict[str, Any] = {"input_dim": input_dim, "hidden_dims": hidden_dims}
+-    if method == "ordinary_ae":
+-        if "weights" in checkpoint or "selected_indices" in checkpoint:
+-            raise ValueError("普通AE检查点不得包含GC权重或硬筛选索引。")
+-    elif method == "gc_fiw":
+-        weights = np.asarray(checkpoint.get("weights"), dtype=np.float64)
+-        if weights.shape != (input_dim,) or not np.isfinite(weights).all():
+-            raise ValueError(f"GC-FIW检查点权重无效：{checkpoint_path}")
+-        if np.any(weights <= 0):
+-            raise ValueError(f"GC-FIW检查点权重必须为正：{checkpoint_path}")
+-        detail["selected_strength"] = float(metrics["selected_strength"])
+-        detail["weight_count"] = len(weights)
+-    else:
+-        indices = np.asarray(checkpoint.get("selected_indices"), dtype=np.int64)
+-        expected = np.asarray(metrics["selected_encoded_indices"], dtype=np.int64)
+-        if indices.ndim != 1 or len(indices) != input_dim or not np.array_equal(
+-            indices, expected
+-        ):
+-            raise ValueError(f"硬筛选索引与指标不一致：{checkpoint_path}")
+-        if len(np.unique(indices)) != len(indices) or np.any(indices < 0):
+-            raise ValueError(f"硬筛选索引无效：{checkpoint_path}")
+-        detail["selected_retention_fraction"] = float(
+-            metrics["selected_retention_fraction"]
+-        )
+-        detail["selected_indices"] = indices.tolist()
+-    return detail
+-
+-
+-def _thresholds(metrics: dict[str, Any], metrics_path: Path) -> dict[str, float]:
+-    result: dict[str, float] = {}
+-    for name in ("fixed_fpr_1pct", "fixed_fpr_5pct"):
+-        value = float(metrics["thresholds"][name])
+-        if not math.isfinite(value) or value < 0:
+-            raise ValueError(f"冻结阈值无效：{metrics_path}/{name}")
+-        result[name] = value
+-    return result
+-
+-
+-def build_confirmation_artifact_manifest(
+-    config: ConfirmationArtifactConfig, *, project_root: Path
+-) -> dict[str, Any]:
+-    datasets: list[dict[str, Any]] = []
+-    for dataset_id in config.datasets:
+-        arrays_dir = config.arrays_root / dataset_id
+-        metadata_path = arrays_dir / "metadata.json"
+-        metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
+-        if metadata.get("fit_role") != "ae_train":
+-            raise ValueError(f"{dataset_id} 预处理器并非仅拟合 ae_train。")
+-        keep_mask_path = arrays_dir / "encoded_keep_mask.npy"
+-        keep_mask = np.load(keep_mask_path)
+-        retained = int(metadata["retained_dimension_count"])
+-        if keep_mask.ndim != 1 or int(keep_mask.astype(bool).sum()) != retained:
+-            raise ValueError(f"{dataset_id} 编码保留掩码与元数据不一致。")
+-        metadata_hash = sha256(metadata_path)
+-        preprocessing = {
+-            "metadata": _artifact(metadata_path),
+-            "preprocessor": _artifact(arrays_dir / "preprocessor.joblib"),
+-            "keep_mask": _artifact(keep_mask_path),
+-            "resolved_config": _artifact(arrays_dir / "resolved_preprocessing.toml"),
+-            "fit_role": "ae_train",
+-            "retained_dimension_count": retained,
+-        }
+-
+-        models: list[dict[str, Any]] = []
+-        for method, root in config.method_roots.items():
+-            for seed in config.seeds:
+-                run_dir = root / dataset_id / f"seed_{seed}"
+-                metrics_path = run_dir / "metrics.json"
+-                metrics = json.loads(metrics_path.read_text(encoding="utf-8"))
+-                if metrics.get("dataset_id") != dataset_id or int(metrics.get("seed")) != seed:
+-                    raise ValueError(f"指标目录身份不一致：{metrics_path}")
+-                if metrics.get("preprocessing_metadata_sha256") != metadata_hash:
+-                    raise ValueError(f"模型与预处理元数据哈希不一致：{metrics_path}")
+-                checkpoint_path = run_dir / "model.pt"
+-                structure = _validate_checkpoint(method, checkpoint_path, metrics)
+-                if method in {"ordinary_ae", "gc_fiw"} and structure["input_dim"] != retained:
+-                    raise ValueError(f"{method} 输入维数与预处理保留维数不一致。")
+-                models.append(
+-                    {
+-                        "method": method,
+-                        "seed": seed,
+-                        "thresholds": _thresholds(metrics, metrics_path),
+-                        "structure": structure,
+-                        "checkpoint": _artifact(checkpoint_path),
+-                        "metrics": _artifact(metrics_path),
+-                        "resolved_config": _artifact(run_dir / "resolved_config.toml"),
+-                        "auxiliary": _artifact(run_dir / METHOD_AUXILIARY[method]),
+-                    }
+-                )
+-        datasets.append(
+-            {
+-                "dataset_id": dataset_id,
+-                "preprocessing": preprocessing,
+-                "models": models,
+-            }
+-        )
+-
+-    return {
+-        "purpose": "immutable_confirmation_artifact_manifest",
+-        "generated_at_utc": datetime.now(UTC).isoformat(),
+-        "git_commit": git_commit(project_root),
+-        "confirmation_data_loaded": False,
+-        "per_sample_model_scores_loaded": False,
+-        "checkpoints_loaded_for_structure_validation": True,
+-        "runtime": {
+-            "python": platform.python_version(),
+-            "numpy": np.__version__,
+-            "torch": torch.__version__,
+-        },
+-        "datasets": datasets,
+-    }
+-
+-
+-def verify_manifest_artifacts(manifest: dict[str, Any]) -> None:
+-    for dataset in manifest["datasets"]:
+-        preprocessing = dataset["preprocessing"]
+-        for name in ("metadata", "preprocessor", "keep_mask", "resolved_config"):
+-            item = preprocessing[name]
+-            if sha256(Path(item["path"])) != item["sha256"]:
+-                raise ValueError(f"冻结预处理工件哈希不一致：{item['path']}")
+-        for model in dataset["models"]:
+-            for name in ("checkpoint", "metrics", "resolved_config", "auxiliary"):
+-                item = model[name]
+-                if sha256(Path(item["path"])) != item["sha256"]:
+-                    raise ValueError(f"冻结模型工件哈希不一致：{item['path']}")
+-
+-
+-def main() -> None:
+-    parser = argparse.ArgumentParser(description="生成两主域核心方法冻结工件清单。")
+-    parser.add_argument("--config", required=True, type=Path)
+-    parser.add_argument("--project-root", type=Path, default=Path.cwd())
+-    args = parser.parse_args()
+-    config = load_artifact_config(args.config)
+-    if config.output_path.exists():
+-        raise FileExistsError(f"工件清单已存在，拒绝覆盖：{config.output_path}")
+-    manifest = build_confirmation_artifact_manifest(config, project_root=args.project_root)
+-    config.output_path.parent.mkdir(parents=True, exist_ok=True)
+-    config.output_path.write_text(
+-        json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+-    )
+-    print(f"冻结确认工件清单已生成：{config.output_path}")
+-
+-
+-if __name__ == "__main__":
+-    main()
+diff --git a/src/fiwae/confirmation_family_closure_capacity.py b/src/fiwae/confirmation_family_closure_capacity.py
+deleted file mode 100644
+index 286fb0f..0000000
+--- a/src/fiwae/confirmation_family_closure_capacity.py
++++ /dev/null
+@@ -1,280 +0,0 @@
+-from __future__ import annotations
+-
+-import argparse
+-import json
+-import tomllib
+-from dataclasses import dataclass
+-from datetime import UTC, datetime
+-from pathlib import Path
+-from typing import Any
+-
+-import numpy as np
+-
+-from fiwae.confirmation_generation import _scan_chunks
+-from fiwae.confirmation_pattern_capacity import (
+-    _canonical_signature_dtypes,
+-    _load_grouped_evidence,
+-)
+-from fiwae.confirmation_pipeline import FROZEN_FAMILIES
+-from fiwae.dataset_integrity import row_signatures
+-from fiwae.provenance import git_commit, sha256, verify_sha256
+-
+-
+-@dataclass(frozen=True)
+-class FamilyClosureDatasetSpec:
+-    dataset_id: str
+-    families: tuple[tuple[str, tuple[str, ...]], ...]
+-
+-    @property
+-    def mapping(self) -> dict[str, tuple[str, ...]]:
+-        return {"Benign": ("Benign",), **dict(self.families)}
+-
+-
+-@dataclass(frozen=True)
+-class FamilyClosureCapacityConfig:
+-    source_audit: Path
+-    grouped_dir: Path
+-    output_path: Path
+-    datasets: tuple[FamilyClosureDatasetSpec, ...]
+-    chunk_size: int
+-    pattern_cap_per_family: int
+-    required_exact: tuple[tuple[str, str], ...]
+-
+-
+-def load_family_closure_capacity_config(path: Path) -> FamilyClosureCapacityConfig:
+-    with path.open("rb") as handle:
+-        raw = tomllib.load(handle)
+-    if raw.get("version") != 1 or raw.get("decision_id") != "0062":
+-        raise ValueError("家族封闭容量配置必须绑定version=1与决策0062。")
+-    data = raw["data"]
+-    audit = raw["audit"]
+-    datasets = tuple(
+-        FamilyClosureDatasetSpec(
+-            dataset_id=str(item["id"]),
+-            families=tuple(
+-                (
+-                    str(family["name"]),
+-                    tuple(str(value) for value in family["source_attacks"]),
+-                )
+-                for family in item["families"]
+-            ),
+-        )
+-        for item in raw["datasets"]
+-    )
+-    config = FamilyClosureCapacityConfig(
+-        source_audit=Path(data["source_audit"]),
+-        grouped_dir=Path(data["grouped_dir"]),
+-        output_path=Path(data["output_path"]),
+-        datasets=datasets,
+-        chunk_size=int(audit["chunk_size"]),
+-        pattern_cap_per_family=int(audit["pattern_cap_per_family"]),
+-        required_exact=tuple(
+-            (str(item["dataset_id"]), str(item["family"]))
+-            for item in audit["required_exact"]
+-        ),
+-    )
+-    if tuple(item.dataset_id for item in datasets) != tuple(FROZEN_FAMILIES):
+-        raise ValueError("家族封闭容量审计只允许冻结的CSE与ToN顺序。")
+-    if any(item.families != FROZEN_FAMILIES[item.dataset_id] for item in datasets):
+-        raise ValueError("语义家族映射偏离决策0061。")
+-    if config.chunk_size != 250000 or config.pattern_cap_per_family != 20000:
+-        raise ValueError("家族封闭容量审计参数偏离决策0062。")
+-    if config.required_exact != (("nf_cse_cic_ids2018_v2", "Web application"),):
+-        raise ValueError("决策0062必须精确审计CSE Web application。")
+-    return config
+-
+-
+-def audit_dataset_family_closure_capacity(
+-    source_report: dict[str, Any],
+-    grouped_path: Path,
+-    grouping_path: Path,
+-    *,
+-    mapping: dict[str, tuple[str, ...]],
+-    chunk_size: int,
+-    pattern_cap_per_family: int,
+-) -> dict[str, Any]:
+-    dataset_id = str(source_report["dataset_id"])
+-    flattened = [attack for values in mapping.values() for attack in values]
+-    if any(not values for values in mapping.values()) or len(flattened) != len(set(flattened)):
+-        raise ValueError("原始攻击名必须且只能属于一个非空语义家族。")
+-    used_rows, used_signatures, old_patterns, columns, _ = _load_grouped_evidence(
+-        grouped_path, grouping_path
+-    )
+-    canonical_dtypes = _canonical_signature_dtypes(source_report, columns)
+-    patterns = {family: set() for family in mapping}
+-    truncated = {family: False for family in mapping}
+-    offset = 0
+-    verified_used = 0
+-    for chunk in _scan_chunks(source_report, columns, canonical_dtypes, chunk_size):
+-        signatures = row_signatures(chunk, columns)
+-        end = offset + len(chunk)
+-        left = int(np.searchsorted(used_rows, offset, side="left"))
+-        right = int(np.searchsorted(used_rows, end, side="left"))
+-        local_used = used_rows[left:right] - offset
+-        if len(local_used) and not np.array_equal(
+-            signatures[local_used], used_signatures[left:right]
+-        ):
+-            raise ValueError(f"{dataset_id} 无法复现旧角色模式签名。")
+-        verified_used += len(local_used)
+-        used_mask = np.zeros(len(chunk), dtype=bool)
+-        used_mask[local_used] = True
+-        eligible = ~used_mask & ~np.isin(signatures, old_patterns)
+-        attacks = chunk["Attack"].astype(str).to_numpy()
+-        for family, source_attacks in mapping.items():
+-            stored = patterns[family]
+-            candidates = np.unique(
+-                signatures[eligible & np.isin(attacks, source_attacks)]
+-            )
+-            for signature in candidates:
+-                value = int(signature)
+-                if value in stored:
+-                    continue
+-                if len(stored) == pattern_cap_per_family:
+-                    truncated[family] = True
+-                    break
+-                stored.add(value)
+-        offset = end
+-    if offset != int(source_report["row_count"]) or verified_used != len(used_rows):
+-        raise ValueError(f"{dataset_id} 第一遍完整性不通过。")
+-
+-    union = {signature for values in patterns.values() for signature in values}
+-    union_array = np.fromiter(union, dtype=np.uint64)
+-    labels_by_pattern = {value: set() for value in union}
+-    attacks_by_pattern = {value: set() for value in union}
+-    for chunk in _scan_chunks(source_report, columns, canonical_dtypes, chunk_size):
+-        signatures = row_signatures(chunk, columns)
+-        mask = np.isin(signatures, union_array)
+-        labels = chunk["Label"].to_numpy(dtype=np.int64)
+-        attacks = chunk["Attack"].astype(str).to_numpy()
+-        for signature, label, attack in zip(
+-            signatures[mask], labels[mask], attacks[mask], strict=True
+-        ):
+-            key = int(signature)
+-            labels_by_pattern[key].add(int(label))
+-            attacks_by_pattern[key].add(str(attack))
+-
+-    rows = []
+-    for family, values in patterns.items():
+-        expected_label = 0 if family == "Benign" else 1
+-        allowed = set(mapping[family])
+-        binary_unambiguous = sum(
+-            labels_by_pattern[value] == {expected_label} for value in values
+-        )
+-        family_closed = sum(
+-            labels_by_pattern[value] == {expected_label}
+-            and attacks_by_pattern[value].issubset(allowed)
+-            for value in values
+-        )
+-        rows.append(
+-            {
+-                "family": family,
+-                "source_attacks": list(mapping[family]),
+-                "audited_distinct_patterns": len(values),
+-                "capacity_is_exact": not truncated[family],
+-                "binary_label_unambiguous_patterns": int(binary_unambiguous),
+-                "family_closed_patterns": int(family_closed),
+-                "cross_binary_label_conflict_patterns": len(values) - binary_unambiguous,
+-                "outside_family_attack_conflict_patterns": binary_unambiguous - family_closed,
+-                "supports_200_family_closed": family_closed >= 200,
+-            }
+-        )
+-    rows.sort(key=lambda item: int(item["family_closed_patterns"]))
+-    return {
+-        "dataset_id": dataset_id,
+-        "raw_rows": offset,
+-        "verified_used_signature_rows": verified_used,
+-        "old_pattern_count": len(old_patterns),
+-        "family_capacity": rows,
+-    }
+-
+-
+-def run_family_closure_capacity_audit(
+-    config: FamilyClosureCapacityConfig, *, project_root: Path
+-) -> dict[str, Any]:
+-    source = json.loads(config.source_audit.read_text(encoding="utf-8"))
+-    reports = {str(item["dataset_id"]): item for item in source["reports"]}
+-    datasets = []
+-    for spec in config.datasets:
+-        report = reports[spec.dataset_id]
+-        verify_sha256(Path(report["archive"]), str(report["archive_sha256"]))
+-        result = audit_dataset_family_closure_capacity(
+-            report,
+-            config.grouped_dir / f"{spec.dataset_id}_grouped_roles.csv.gz",
+-            config.grouped_dir / f"{spec.dataset_id}_grouping.json",
+-            mapping=spec.mapping,
+-            chunk_size=config.chunk_size,
+-            pattern_cap_per_family=config.pattern_cap_per_family,
+-        )
+-        datasets.append(result)
+-    by_key = {
+-        (dataset["dataset_id"], item["family"]): item
+-        for dataset in datasets
+-        for item in dataset["family_capacity"]
+-    }
+-    for key in config.required_exact:
+-        if not by_key[key]["capacity_is_exact"]:
+-            raise ValueError(f"要求精确容量的语义家族达到审计上限：{key}")
+-    return {
+-        "purpose": "read_only_confirmation_semantic_family_closure_capacity",
+-        "generated_at_utc": datetime.now(UTC).isoformat(),
+-        "git_commit": git_commit(project_root),
+-        "source_audit_sha256": sha256(config.source_audit),
+-        "model_artifacts_loaded": False,
+-        "model_scores_loaded": False,
+-        "confirmation_data_materialized": False,
+-        "datasets": datasets,
+-    }
+-
+-
+-def render_markdown(report: dict[str, Any]) -> str:
+-    lines = [
+-        "# 两主域确认语义家族封闭容量审计",
+-        "",
+-        "> 只读原始归档；未加载模型或分数，未物化确认数据。",
+-        "",
+-    ]
+-    for dataset in report["datasets"]:
+-        lines.extend(
+-            [
+-                f"## {dataset['dataset_id']}",
+-                "",
+-                "| 语义家族 | 来源标签 | 审计模式 | 精确 | 二元无歧义 | 家族封闭 | "
+-                "家族外攻击冲突 | 支持200 |",
+-                "|---|---|---:|---|---:|---:|---:|---|",
+-            ]
+-        )
+-        for item in dataset["family_capacity"]:
+-            lines.append(
+-                f"| {item['family']} | {', '.join(item['source_attacks'])} | "
+-                f"{item['audited_distinct_patterns']:,} | "
+-                f"{'是' if item['capacity_is_exact'] else '否（下界）'} | "
+-                f"{item['binary_label_unambiguous_patterns']:,} | "
+-                f"{item['family_closed_patterns']:,} | "
+-                f"{item['outside_family_attack_conflict_patterns']:,} | "
+-                f"{'是' if item['supports_200_family_closed'] else '否'} |"
+-            )
+-        lines.append("")
+-    return "\n".join(lines)
+-
+-
+-def main() -> None:
+-    parser = argparse.ArgumentParser(description="只读审计确认语义家族相对其他攻击的封闭容量。")
+-    parser.add_argument("--config", required=True, type=Path)
+-    parser.add_argument("--project-root", type=Path, default=Path.cwd())
+-    args = parser.parse_args()
+-    config = load_family_closure_capacity_config(args.config)
+-    if config.output_path.exists():
+-        raise FileExistsError(f"语义家族封闭容量审计输出已存在：{config.output_path}")
+-    report = run_family_closure_capacity_audit(config, project_root=args.project_root)
+-    config.output_path.parent.mkdir(parents=True, exist_ok=True)
+-    config.output_path.write_text(
+-        json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+-    )
+-    config.output_path.with_suffix(".md").write_text(
+-        render_markdown(report) + "\n", encoding="utf-8"
+-    )
+-    print(f"语义家族封闭容量审计完成：{config.output_path}")
+-
+-
+-if __name__ == "__main__":
+-    main()
+diff --git a/src/fiwae/confirmation_generation.py b/src/fiwae/confirmation_generation.py
+deleted file mode 100644
+index 3453778..0000000
+--- a/src/fiwae/confirmation_generation.py
++++ /dev/null
+@@ -1,330 +0,0 @@
+-from __future__ import annotations
+-
+-import gzip
+-import heapq
+-import json
+-import zipfile
+-from dataclasses import dataclass, field
+-from pathlib import Path
+-from typing import Any
+-
+-import numpy as np
+-import pandas as pd
+-
+-from fiwae.confirmation_guardrails import validate_confirmation_frame
+-from fiwae.confirmation_pattern_capacity import (
+-    _canonical_signature_dtypes,
+-    _load_grouped_evidence,
+-    _replay_role_csv_float_roundtrip,
+-)
+-from fiwae.dataset_integrity import row_signatures
+-from fiwae.netflow_prepare import deterministic_priorities
+-from fiwae.provenance import sha256
+-
+-
+-@dataclass
+-class _BoundedPatternPool:
+-    limit: int
+-    values: dict[int, tuple[int, int, int]] = field(default_factory=dict)
+-    heap: list[tuple[int, int, int]] = field(default_factory=list)
+-
+-    def _discard_stale_top(self) -> None:
+-        while self.heap:
+-            negative_priority, negative_source, signature = self.heap[0]
+-            current = self.values.get(signature)
+-            if current == (-negative_priority, -negative_source, signature):
+-                return
+-            heapq.heappop(self.heap)
+-
+-    def add(self, priority: int, source_row: int, signature: int) -> None:
+-        current = self.values.get(signature)
+-        candidate = (priority, source_row, signature)
+-        if current is not None:
+-            if candidate < current:
+-                self.values[signature] = candidate
+-                heapq.heappush(self.heap, (-priority, -source_row, signature))
+-            return
+-        if len(self.values) < self.limit:
+-            self.values[signature] = candidate
+-            heapq.heappush(self.heap, (-priority, -source_row, signature))
+-            return
+-        self._discard_stale_top()
+-        worst_negative_priority, worst_negative_source, worst_signature = self.heap[0]
+-        worst = (-worst_negative_priority, -worst_negative_source, worst_signature)
+-        if candidate >= worst:
+-            return
+-        heapq.heappop(self.heap)
+-        del self.values[worst_signature]
+-        self.values[signature] = candidate
+-        heapq.heappush(self.heap, (-priority, -source_row, signature))
+-
+-
+-def _scan_chunks(
+-    source_report: dict[str, Any],
+-    columns: list[str],
+-    canonical_dtypes: dict[str, str],
+-    chunk_size: int,
+-) -> Any:
+-    archive_path = Path(source_report["archive"])
+-    member = str(source_report["member"])
+-    archive = zipfile.ZipFile(archive_path)
+-    csv_file = archive.open(member)
+-    chunks = pd.read_csv(
+-        csv_file,
+-        usecols=[*columns, "Label", "Attack"],
+-        dtype=canonical_dtypes,
+-        chunksize=chunk_size,
+-        low_memory=False,
+-    )
+-    try:
+-        for chunk in chunks:
+-            yield _replay_role_csv_float_roundtrip(chunk, canonical_dtypes)
+-    finally:
+-        csv_file.close()
+-        archive.close()
+-
+-
+-def select_confirmation_sources(
+-    source_report: dict[str, Any],
+-    grouped_path: Path,
+-    grouping_path: Path,
+-    *,
+-    quotas: dict[str, int],
+-    seed: int,
+-    chunk_size: int,
+-    reserve_multiplier: int,
+-    source_attacks_by_family: dict[str, tuple[str, ...]] | None = None,
+-    candidate_limit_overrides: dict[str, int] | None = None,
+-) -> tuple[pd.DataFrame, dict[str, Any]]:
+-    if chunk_size <= 0 or reserve_multiplier < 2:
+-        raise ValueError("chunk_size必须为正，候选池倍数至少为2。")
+-    if not quotas or any(value <= 0 for value in quotas.values()):
+-        raise ValueError("逐类别配额必须非空且为正。")
+-    if source_attacks_by_family is None:
+-        source_attacks_by_family = {name: (name,) for name in quotas}
+-    if set(source_attacks_by_family) != set(quotas):
+-        raise ValueError("语义家族来源攻击映射必须与逐家族配额完全一致。")
+-    flattened_attacks = [
+-        attack for values in source_attacks_by_family.values() for attack in values
+-    ]
+-    if any(not values for values in source_attacks_by_family.values()) or len(
+-        flattened_attacks
+-    ) != len(set(flattened_attacks)):
+-        raise ValueError("每个原始攻击名必须且只能属于一个非空语义家族。")
+-    candidate_limit_overrides = candidate_limit_overrides or {}
+-    if not set(candidate_limit_overrides).issubset(quotas):
+-        raise ValueError("候选上限覆盖包含未冻结的语义家族。")
+-    candidate_limits = {
+-        family: int(candidate_limit_overrides.get(family, int(quota) * reserve_multiplier))
+-        for family, quota in quotas.items()
+-    }
+-    if any(candidate_limits[family] < int(quota) for family, quota in quotas.items()):
+-        raise ValueError("每个语义家族候选上限不得低于正式配额。")
+-    dataset_id = str(source_report["dataset_id"])
+-    used_rows, used_signatures, old_patterns, columns, _ = _load_grouped_evidence(
+-        grouped_path, grouping_path
+-    )
+-    canonical_dtypes = _canonical_signature_dtypes(source_report, columns)
+-    pools = {
+-        attack: _BoundedPatternPool(candidate_limits[attack]) for attack in quotas
+-    }
+-    offset = 0
+-    verified_used = 0
+-
+-    for chunk in _scan_chunks(source_report, columns, canonical_dtypes, chunk_size):
+-        signatures = row_signatures(chunk, columns)
+-        end = offset + len(chunk)
+-        left = int(np.searchsorted(used_rows, offset, side="left"))
+-        right = int(np.searchsorted(used_rows, end, side="left"))
+-        local_used = used_rows[left:right] - offset
+-        if len(local_used) and not np.array_equal(
+-            signatures[local_used], used_signatures[left:right]
+-        ):
+-            raise ValueError(f"{dataset_id} 候选扫描无法复现旧角色签名。")
+-        verified_used += len(local_used)
+-        used_mask = np.zeros(len(chunk), dtype=bool)
+-        used_mask[local_used] = True
+-        eligible = ~used_mask & ~np.isin(signatures, old_patterns)
+-        attacks = chunk["Attack"].astype(str).to_numpy()
+-        source_rows = np.arange(offset, end, dtype=np.int64)
+-        for attack, pool in pools.items():
+-            positions = np.flatnonzero(
+-                eligible & np.isin(attacks, source_attacks_by_family[attack])
+-            )
+-            if not len(positions):
+-                continue
+-            unique_signatures, first = np.unique(signatures[positions], return_index=True)
+-            representative_rows = source_rows[positions[first]]
+-            priorities = deterministic_priorities(
+-                unique_signatures.view(np.int64),
+-                seed,
+-                f"{dataset_id}:confirmation:{attack}",
+-            )
+-            for priority, source_row, signature in zip(
+-                priorities, representative_rows, unique_signatures, strict=True
+-            ):
+-                pool.add(int(priority), int(source_row), int(signature))
+-        offset = end
+-
+-    expected_rows = int(source_report["row_count"])
+-    if offset != expected_rows or verified_used != len(used_rows):
+-        raise ValueError(f"{dataset_id} 候选扫描完整性不通过。")
+-
+-    candidate_signatures = {
+-        signature for pool in pools.values() for signature in pool.values
+-    }
+-    observed_labels: dict[int, set[int]] = {value: set() for value in candidate_signatures}
+-    observed_attacks: dict[int, set[str]] = {value: set() for value in candidate_signatures}
+-    candidate_array = np.fromiter(candidate_signatures, dtype=np.uint64)
+-    for chunk in _scan_chunks(source_report, columns, canonical_dtypes, chunk_size):
+-        signatures = row_signatures(chunk, columns)
+-        mask = np.isin(signatures, candidate_array)
+-        if not mask.any():
+-            continue
+-        labels = pd.to_numeric(chunk["Label"], errors="raise").to_numpy(dtype=np.int64)
+-        attacks = chunk["Attack"].astype(str).to_numpy()
+-        for signature, label, attack in zip(
+-            signatures[mask], labels[mask], attacks[mask], strict=True
+-        ):
+-            key = int(signature)
+-            observed_labels[key].add(int(label))
+-            observed_attacks[key].add(str(attack))
+-
+-    rows: list[dict[str, Any]] = []
+-    conflicts_removed = 0
+-    for attack, quota in quotas.items():
+-        valid = []
+-        expected_label = 0 if attack == "Benign" else 1
+-        for priority, source_row, signature in pools[attack].values.values():
+-            observed = observed_attacks[signature]
+-            allowed = set(source_attacks_by_family[attack])
+-            if observed_labels[signature] != {expected_label} or not observed.issubset(allowed):
+-                conflicts_removed += 1
+-                continue
+-            valid.append((priority, source_row, signature))
+-        valid.sort()
+-        if len(valid) < quota:
+-            raise ValueError(
+-                f"{dataset_id}/{attack} 去除冲突后仅有{len(valid)}个候选，少于{quota}。"
+-            )
+-        for priority, source_row, signature in valid[:quota]:
+-            rows.append(
+-                {
+-                    "source_row_index": source_row,
+-                    "pattern_signature": f"{signature:016x}",
+-                    "Label": expected_label,
+-                    "Attack": attack,
+-                    "selection_priority": f"{priority:016x}",
+-                }
+-            )
+-    selection = pd.DataFrame(rows).sort_values("source_row_index").reset_index(drop=True)
+-    validate_confirmation_frame(
+-        selection,
+-        old_source_rows=used_rows,
+-        old_pattern_signatures=old_patterns,
+-        quotas=quotas,
+-    )
+-    return selection, {
+-        "dataset_id": dataset_id,
+-        "seed": seed,
+-        "chunk_size": chunk_size,
+-        "reserve_multiplier": reserve_multiplier,
+-        "quotas": quotas,
+-        "candidate_limits": candidate_limits,
+-        "source_attacks_by_family": {
+-            name: list(values) for name, values in source_attacks_by_family.items()
+-        },
+-        "selected_rows": len(selection),
+-        "verified_used_signature_rows": verified_used,
+-        "old_pattern_count": len(old_patterns),
+-        "candidate_conflicts_removed": conflicts_removed,
+-        "source_archive_sha256": source_report["archive_sha256"],
+-        "confirmation_data_materialized": False,
+-    }
+-
+-
+-def materialize_confirmation_selection(
+-    source_report: dict[str, Any],
+-    grouping_path: Path,
+-    selection: pd.DataFrame,
+-    output_path: Path,
+-    *,
+-    chunk_size: int,
+-    source_attacks_by_family: dict[str, tuple[str, ...]] | None = None,
+-) -> dict[str, Any]:
+-    if output_path.exists():
+-        raise FileExistsError(f"确认输出已存在，拒绝覆盖：{output_path}")
+-    metadata = json.loads(grouping_path.read_text(encoding="utf-8"))
+-    columns = [str(value) for value in metadata["signature_columns"]]
+-    canonical_dtypes = _canonical_signature_dtypes(source_report, columns)
+-    selected_rows = selection["source_row_index"].to_numpy(dtype=np.int64)
+-    expected_signatures = {
+-        int(row.source_row_index): int(str(row.pattern_signature), 16)
+-        for row in selection.itertuples()
+-    }
+-    semantic_family_by_row = {
+-        int(row.source_row_index): str(row.Attack) for row in selection.itertuples()
+-    }
+-    temporary = output_path.with_suffix(output_path.suffix + ".tmp")
+-    temporary.parent.mkdir(parents=True, exist_ok=True)
+-    temporary.unlink(missing_ok=True)
+-    offset = 0
+-    written = 0
+-    wrote_header = False
+-    archive_path = Path(source_report["archive"])
+-    with (
+-        zipfile.ZipFile(archive_path) as archive,
+-        archive.open(str(source_report["member"])) as csv_file,
+-        gzip.open(temporary, "wt", encoding="utf-8", newline="") as destination,
+-    ):
+-        for raw_chunk in pd.read_csv(
+-            csv_file, dtype=canonical_dtypes, chunksize=chunk_size, low_memory=False
+-        ):
+-            chunk = _replay_role_csv_float_roundtrip(raw_chunk, canonical_dtypes)
+-            end = offset + len(chunk)
+-            left = int(np.searchsorted(selected_rows, offset, side="left"))
+-            right = int(np.searchsorted(selected_rows, end, side="left"))
+-            if right > left:
+-                local = selected_rows[left:right] - offset
+-                extracted = chunk.iloc[local].copy()
+-                signatures = row_signatures(extracted, columns)
+-                for source_row, signature in zip(
+-                    selected_rows[left:right], signatures, strict=True
+-                ):
+-                    if int(signature) != expected_signatures[int(source_row)]:
+-                        raise ValueError(f"物化行{source_row}的模式签名与选择清单不一致。")
+-                extracted.insert(0, "source_row_index", selected_rows[left:right])
+-                extracted.insert(
+-                    1, "pattern_signature", [f"{int(value):016x}" for value in signatures]
+-                )
+-                semantic_families = np.array(
+-                    [semantic_family_by_row[int(value)] for value in selected_rows[left:right]],
+-                    dtype=object,
+-                )
+-                raw_attacks = extracted["Attack"].astype(str).to_numpy()
+-                if source_attacks_by_family is not None:
+-                    invalid = [
+-                        (family, raw)
+-                        for family, raw in zip(semantic_families, raw_attacks, strict=True)
+-                        if raw not in source_attacks_by_family[str(family)]
+-                    ]
+-                    if invalid:
+-                        temporary.unlink(missing_ok=True)
+-                        raise ValueError(f"物化原始攻击名不属于冻结语义家族：{invalid[:3]}")
+-                extracted.insert(4, "RawAttack", raw_attacks)
+-                extracted["Attack"] = semantic_families
+-                extracted.to_csv(destination, index=False, header=not wrote_header)
+-                wrote_header = True
+-                written += len(extracted)
+-            offset = end
+-    if written != len(selection) or offset != int(source_report["row_count"]):
+-        temporary.unlink(missing_ok=True)
+-        raise ValueError("确认物化未完整覆盖选择清单或原始归档。")
+-    temporary.replace(output_path)
+-    return {
+-        "dataset_id": source_report["dataset_id"],
+-        "output": str(output_path),
+-        "output_sha256": sha256(output_path),
+-        "rows": written,
+-        "source_archive_sha256": source_report["archive_sha256"],
+-    }
+diff --git a/src/fiwae/confirmation_guardrails.py b/src/fiwae/confirmation_guardrails.py
+deleted file mode 100644
+index 1e7c689..0000000
+--- a/src/fiwae/confirmation_guardrails.py
++++ /dev/null
+@@ -1,253 +0,0 @@
+-from __future__ import annotations
+-
+-from pathlib import Path
+-from typing import Any
+-
+-import joblib
+-import numpy as np
+-import pandas as pd
+-import torch
+-
+-from fiwae.confirmation_artifacts import safe_load_checkpoint, verify_manifest_artifacts
+-from fiwae.model import Autoencoder
+-from fiwae.netflow_prepare import deterministic_priorities
+-from fiwae.netflow_preprocess import engineer_features, load_preprocessing_config
+-
+-CONFIRMATION_ID_COLUMNS = {
+-    "source_row_index",
+-    "pattern_signature",
+-    "Label",
+-    "Attack",
+-}
+-
+-
+-def _signature_values(series: pd.Series) -> np.ndarray:
+-    try:
+-        return np.fromiter(
+-            (int(value, 16) for value in series.astype(str)),
+-            dtype=np.uint64,
+-            count=len(series),
+-        )
+-    except ValueError as error:
+-        raise ValueError("pattern_signature 必须是16进制字符串。") from error
+-
+-
+-def validate_confirmation_frame(
+-    frame: pd.DataFrame,
+-    *,
+-    old_source_rows: np.ndarray,
+-    old_pattern_signatures: np.ndarray,
+-    quotas: dict[str, int],
+-    source_attacks_by_family: dict[str, tuple[str, ...]] | None = None,
+-) -> None:
+-    missing = CONFIRMATION_ID_COLUMNS.difference(frame.columns)
+-    if missing:
+-        raise ValueError(f"确认记录缺少身份字段：{sorted(missing)}")
+-    source_rows = frame["source_row_index"].to_numpy(dtype=np.int64)
+-    signatures = _signature_values(frame["pattern_signature"])
+-    if len(np.unique(source_rows)) != len(source_rows):
+-        raise ValueError("确认记录 source_row_index 不唯一。")
+-    if len(np.unique(signatures)) != len(signatures):
+-        raise ValueError("确认记录内部特征模式不唯一。")
+-    if np.isin(source_rows, np.asarray(old_source_rows, dtype=np.int64)).any():
+-        raise ValueError("确认记录包含旧角色来源行。")
+-    if np.isin(
+-        signatures, np.asarray(old_pattern_signatures, dtype=np.uint64)
+-    ).any():
+-        raise ValueError("确认记录包含旧角色特征模式。")
+-
+-    labels = pd.to_numeric(frame["Label"], errors="raise").to_numpy(dtype=np.int64)
+-    attacks = frame["Attack"].astype(str).to_numpy()
+-    if np.any(~np.isin(labels, [0, 1])):
+-        raise ValueError("确认标签只允许0或1。")
+-    if np.any((attacks == "Benign") != (labels == 0)):
+-        raise ValueError("Benign与二元标签不一致。")
+-    actual = {str(key): int(value) for key, value in frame["Attack"].value_counts().items()}
+-    if actual != quotas:
+-        raise ValueError(f"确认逐类别配额不守恒：{actual}!={quotas}")
+-    if source_attacks_by_family is not None:
+-        if "RawAttack" not in frame:
+-            raise ValueError("正式语义家族确认记录缺少RawAttack来源标签。")
+-        if set(source_attacks_by_family) != set(quotas):
+-            raise ValueError("语义家族来源攻击映射与配额不一致。")
+-        raw_attacks = frame["RawAttack"].astype(str).to_numpy()
+-        invalid = [
+-            (family, raw)
+-            for family, raw in zip(attacks, raw_attacks, strict=True)
+-            if raw not in source_attacks_by_family[family]
+-        ]
+-        if invalid:
+-            raise ValueError(f"原始攻击名不属于冻结语义家族：{invalid[:3]}")
+-
+-
+-def deterministic_pattern_sample(
+-    candidates: pd.DataFrame,
+-    *,
+-    old_source_rows: np.ndarray,
+-    old_pattern_signatures: np.ndarray,
+-    quotas: dict[str, int],
+-    seed: int,
+-    dataset_id: str,
+-) -> pd.DataFrame:
+-    missing = CONFIRMATION_ID_COLUMNS.difference(candidates.columns)
+-    if missing:
+-        raise ValueError(f"候选记录缺少身份字段：{sorted(missing)}")
+-    if candidates["source_row_index"].duplicated().any():
+-        raise ValueError("候选 source_row_index 不唯一。")
+-    if not quotas or any(int(value) <= 0 for value in quotas.values()):
+-        raise ValueError("逐类别配额必须非空且为正数。")
+-
+-    working = candidates.copy()
+-    working["_signature"] = _signature_values(working["pattern_signature"])
+-    working = working.loc[
+-        ~working["source_row_index"].isin(
+-            np.asarray(old_source_rows, dtype=np.int64).tolist()
+-        )
+-        & ~working["_signature"].isin(
+-            np.asarray(old_pattern_signatures, dtype=np.uint64).tolist()
+-        )
+-    ].copy()
+-
+-    grouped = working.groupby("_signature", sort=False)
+-    conflict_signatures = set(
+-        grouped["Attack"].nunique()[grouped["Attack"].nunique() > 1].index.tolist()
+-    ) | set(grouped["Label"].nunique()[grouped["Label"].nunique() > 1].index.tolist())
+-    if conflict_signatures:
+-        working = working.loc[~working["_signature"].isin(conflict_signatures)].copy()
+-    working.sort_values("source_row_index", inplace=True)
+-    working.drop_duplicates("_signature", keep="first", inplace=True)
+-
+-    selected: list[pd.DataFrame] = []
+-    for attack, quota in quotas.items():
+-        subset = working.loc[working["Attack"].astype(str) == attack].copy()
+-        if len(subset) < quota:
+-            raise ValueError(
+-                f"{dataset_id}/{attack} 仅有{len(subset)}个合格唯一模式，少于{quota}。"
+-            )
+-        signatures = subset["_signature"].to_numpy(dtype=np.uint64)
+-        priorities = deterministic_priorities(
+-            signatures.view(np.int64), seed, f"{dataset_id}:confirmation:{attack}"
+-        )
+-        subset["_priority"] = priorities
+-        subset.sort_values(["_priority", "source_row_index"], inplace=True)
+-        selected.append(subset.iloc[:quota])
+-    result = pd.concat(selected, ignore_index=True)
+-    result.sort_values("source_row_index", inplace=True)
+-    result.drop(columns=["_signature", "_priority"], inplace=True)
+-    result.reset_index(drop=True, inplace=True)
+-    validate_confirmation_frame(
+-        result,
+-        old_source_rows=old_source_rows,
+-        old_pattern_signatures=old_pattern_signatures,
+-        quotas=quotas,
+-    )
+-    return result
+-
+-
+-def transform_confirmation_features(
+-    frame: pd.DataFrame,
+-    *,
+-    preprocessor_path: Path,
+-    keep_mask_path: Path,
+-    preprocessing_config_path: Path,
+-) -> np.ndarray:
+-    config = load_preprocessing_config(preprocessing_config_path)
+-    raw_features = engineer_features(frame.drop(columns=["RawAttack"], errors="ignore"), config)
+-    preprocessor = joblib.load(preprocessor_path)
+-    if not hasattr(preprocessor, "transform"):
+-        raise ValueError("冻结预处理器缺少 transform。")
+-    transformed = np.asarray(preprocessor.transform(raw_features))
+-    keep_mask = np.load(keep_mask_path).astype(bool)
+-    if transformed.ndim != 2 or transformed.shape[1] != len(keep_mask):
+-        raise ValueError("冻结预处理器输出维数与保留掩码不一致。")
+-    result = transformed[:, keep_mask].astype(np.float32, copy=False)
+-    if not np.isfinite(result).all():
+-        raise ValueError("确认记录冻结变换后包含非有限值。")
+-    return result
+-
+-
+-def score_frozen_checkpoint(
+-    features: np.ndarray,
+-    *,
+-    checkpoint_path: Path,
+-    method: str,
+-    batch_size: int = 4096,
+-) -> np.ndarray:
+-    if method not in {"ordinary_ae", "gc_fiw", "hard_selection_ae"}:
+-        raise ValueError(f"未知冻结方法：{method}")
+-    if batch_size <= 0 or features.ndim != 2 or not np.isfinite(features).all():
+-        raise ValueError("评分特征必须是有限二维数组且batch_size为正。")
+-    checkpoint = safe_load_checkpoint(checkpoint_path)
+-    input_dim = int(checkpoint["input_dim"])
+-    hidden_dims = tuple(int(value) for value in checkpoint["hidden_dims"])
+-    selected = None
+-    weights = None
+-    if method == "hard_selection_ae":
+-        selected = np.asarray(checkpoint["selected_indices"], dtype=np.int64)
+-        model_features = features[:, selected]
+-    else:
+-        model_features = features
+-    if method == "gc_fiw":
+-        weights = np.asarray(checkpoint["weights"], dtype=np.float32)
+-        weights = weights / weights.mean()
+-    if model_features.shape[1] != input_dim:
+-        raise ValueError("确认特征维数与冻结检查点不一致。")
+-
+-    model = Autoencoder(input_dim, hidden_dims)
+-    model.load_state_dict(checkpoint["state_dict"])
+-    model.eval()
+-    chunks: list[np.ndarray] = []
+-    with torch.no_grad():
+-        for start in range(0, len(model_features), batch_size):
+-            batch = torch.as_tensor(model_features[start : start + batch_size], dtype=torch.float32)
+-            squared = (batch - model(batch)) ** 2
+-            if weights is not None:
+-                squared = squared * torch.as_tensor(weights, dtype=torch.float32)
+-            chunks.append(torch.mean(squared, dim=1).numpy())
+-    scores = np.concatenate(chunks).astype(np.float64) if chunks else np.empty(0)
+-    if not np.isfinite(scores).all():
+-        raise ValueError("冻结评分产生非有限值。")
+-    return scores
+-
+-
+-def score_manifest_dataset(
+-    frame: pd.DataFrame,
+-    manifest: dict[str, Any],
+-    *,
+-    dataset_id: str,
+-    batch_size: int = 4096,
+-) -> dict[str, Any]:
+-    verify_manifest_artifacts(manifest)
+-    matches = [item for item in manifest["datasets"] if item["dataset_id"] == dataset_id]
+-    if len(matches) != 1:
+-        raise ValueError(f"工件清单无法唯一定位数据集：{dataset_id}")
+-    dataset = matches[0]
+-    preprocessing = dataset["preprocessing"]
+-    features = transform_confirmation_features(
+-        frame,
+-        preprocessor_path=Path(preprocessing["preprocessor"]["path"]),
+-        keep_mask_path=Path(preprocessing["keep_mask"]["path"]),
+-        preprocessing_config_path=Path(preprocessing["resolved_config"]["path"]),
+-    )
+-    outputs = []
+-    for item in dataset["models"]:
+-        outputs.append(
+-            {
+-                "method": item["method"],
+-                "seed": item["seed"],
+-                "thresholds": item["thresholds"],
+-                "scores": score_frozen_checkpoint(
+-                    features,
+-                    checkpoint_path=Path(item["checkpoint"]["path"]),
+-                    method=item["method"],
+-                    batch_size=batch_size,
+-                ),
+-            }
+-        )
+-    return {
+-        "dataset_id": dataset_id,
+-        "training_performed": False,
+-        "preprocessor_fit_performed": False,
+-        "threshold_recalibration_performed": False,
+-        "models": outputs,
+-    }
+diff --git a/src/fiwae/confirmation_pattern_capacity.py b/src/fiwae/confirmation_pattern_capacity.py
+deleted file mode 100644
+index 88e4b04..0000000
+--- a/src/fiwae/confirmation_pattern_capacity.py
++++ /dev/null
+@@ -1,427 +0,0 @@
+-from __future__ import annotations
+-
+-import argparse
+-import json
+-import platform
+-import shutil
+-import tomllib
+-import zipfile
+-from dataclasses import dataclass
+-from datetime import UTC, datetime
+-from pathlib import Path
+-from typing import Any
+-
+-import numpy as np
+-import pandas as pd
+-
+-from fiwae.dataset_integrity import row_signatures
+-from fiwae.provenance import git_commit, sha256, verify_sha256
+-
+-
+-@dataclass(frozen=True)
+-class PatternCapacityConfig:
+-    audit_path: Path
+-    grouped_dir: Path
+-    output_dir: Path
+-    datasets: tuple[str, ...]
+-    chunk_size: int
+-    distinct_pattern_cap_per_attack: int
+-    verify_archive_sha256: bool
+-
+-
+-def load_pattern_capacity_config(path: Path) -> PatternCapacityConfig:
+-    with path.open("rb") as handle:
+-        raw = tomllib.load(handle)
+-    if raw.get("version") != 1:
+-        raise ValueError("仅支持 version = 1 的模式容量审计配置。")
+-    data = raw["data"]
+-    audit = raw["audit"]
+-    config = PatternCapacityConfig(
+-        audit_path=Path(data["audit_path"]),
+-        grouped_dir=Path(data["grouped_dir"]),
+-        output_dir=Path(data["output_dir"]),
+-        datasets=tuple(str(value) for value in data["datasets"]),
+-        chunk_size=int(audit["chunk_size"]),
+-        distinct_pattern_cap_per_attack=int(
+-            audit["distinct_pattern_cap_per_attack"]
+-        ),
+-        verify_archive_sha256=bool(audit["verify_archive_sha256"]),
+-    )
+-    if not config.datasets or len(set(config.datasets)) != len(config.datasets):
+-        raise ValueError("datasets 必须非空且不得重复。")
+-    if config.chunk_size <= 0 or config.distinct_pattern_cap_per_attack <= 0:
+-        raise ValueError("分块大小和逐攻击模式计数上限必须为正数。")
+-    return config
+-
+-
+-def _load_grouped_evidence(
+-    grouped_path: Path, grouping_path: Path
+-) -> tuple[np.ndarray, np.ndarray, np.ndarray, list[str], dict[str, Any]]:
+-    if not grouped_path.is_file() or not grouping_path.is_file():
+-        raise FileNotFoundError(f"缺少固定角色或分组元数据：{grouped_path}")
+-    metadata = json.loads(grouping_path.read_text(encoding="utf-8"))
+-    columns = [str(value) for value in metadata["signature_columns"]]
+-    grouped = pd.read_csv(
+-        grouped_path,
+-        usecols=["source_row_index", "pattern_signature", "Attack"],
+-        low_memory=False,
+-    )
+-    source_rows = grouped["source_row_index"].to_numpy(dtype=np.int64)
+-    if len(np.unique(source_rows)) != len(source_rows):
+-        raise ValueError(f"固定角色 source_row_index 存在重复：{grouped_path}")
+-    signatures = np.fromiter(
+-        (int(value, 16) for value in grouped["pattern_signature"].astype(str)),
+-        dtype=np.uint64,
+-        count=len(grouped),
+-    )
+-    order = np.argsort(source_rows)
+-    old_patterns = np.unique(signatures)
+-    expected_unique = int(metadata["unique_pattern_count"])
+-    if len(old_patterns) != expected_unique:
+-        raise ValueError(
+-            f"固定角色唯一模式数与元数据不符：{len(old_patterns)}!={expected_unique}"
+-        )
+-    grouped_hash = sha256(grouped_path)
+-    if grouped_hash != str(metadata["output_sha256"]):
+-        raise ValueError(f"固定角色SHA-256与分组元数据不符：{grouped_path}")
+-    return (
+-        source_rows[order],
+-        signatures[order],
+-        old_patterns,
+-        columns,
+-        {
+-            "grouped_rows": int(len(grouped)),
+-            "grouped_attack_counts": {
+-                str(key): int(value)
+-                for key, value in grouped["Attack"].value_counts(dropna=False).items()
+-            },
+-            "grouped_sha256": grouped_hash,
+-            "grouping_sha256": sha256(grouping_path),
+-            "grouping_declared_output_sha256": metadata["output_sha256"],
+-        },
+-    )
+-
+-
+-def _canonical_signature_dtypes(
+-    source_report: dict[str, Any], columns: list[str]
+-) -> dict[str, str]:
+-    observed = source_report.get("observed_dtypes")
+-    if not isinstance(observed, dict):
+-        raise ValueError("原始审计缺少 observed_dtypes，无法冻结签名字段类型。")
+-    dtypes: dict[str, str] = {}
+-    for column in columns:
+-        values = observed.get(column)
+-        if not isinstance(values, list) or len(values) != 1:
+-            raise ValueError(f"签名字段 {column} 没有唯一的原始审计类型：{values}")
+-        dtype = str(values[0])
+-        if dtype not in {"int64", "float64"}:
+-            raise ValueError(f"签名字段 {column} 的类型未获支持：{dtype}")
+-        dtypes[column] = dtype
+-    return dtypes
+-
+-
+-def _replay_role_csv_float_roundtrip(
+-    frame: pd.DataFrame, canonical_dtypes: dict[str, str]
+-) -> pd.DataFrame:
+-    """复现原始角色提取时的一次默认 CSV 浮点写入—读取语义。"""
+-    result = frame.copy()
+-    for column, dtype in canonical_dtypes.items():
+-        if dtype == "float64":
+-            result[column] = pd.to_numeric(
+-                result[column].astype(str), errors="raise"
+-            ).astype(np.float64)
+-    return result
+-
+-
+-def audit_dataset_pattern_capacity(
+-    source_report: dict[str, Any],
+-    grouped_path: Path,
+-    grouping_path: Path,
+-    *,
+-    chunk_size: int,
+-    distinct_pattern_cap_per_attack: int,
+-    verify_archive: bool,
+-) -> dict[str, Any]:
+-    dataset_id = str(source_report["dataset_id"])
+-    archive_path = Path(source_report["archive"])
+-    member = str(source_report["member"])
+-    if not archive_path.is_file():
+-        raise FileNotFoundError(f"缺少原始归档：{archive_path}")
+-    if verify_archive:
+-        verify_sha256(archive_path, str(source_report["archive_sha256"]))
+-
+-    used_rows, used_signatures, old_patterns, columns, grouped_info = (
+-        _load_grouped_evidence(grouped_path, grouping_path)
+-    )
+-    expected_rows = int(source_report["row_count"])
+-    if len(used_rows) and (used_rows[0] < 0 or used_rows[-1] >= expected_rows):
+-        raise ValueError(f"{dataset_id} 的固定角色原始行号越界。")
+-
+-    label_column = "Label"
+-    attack_column = "Attack"
+-    usecols = [*columns, label_column, attack_column]
+-    canonical_dtypes = _canonical_signature_dtypes(source_report, columns)
+-    counters: dict[str, dict[str, int]] = {}
+-    distinct_patterns: dict[str, set[int]] = {}
+-    distinct_truncated: dict[str, bool] = {}
+-    observed_attack_counts: dict[str, int] = {}
+-    verified_used_rows = 0
+-    offset = 0
+-
+-    with zipfile.ZipFile(archive_path) as archive, archive.open(member) as csv_file:
+-        chunks = pd.read_csv(
+-            csv_file,
+-            usecols=usecols,
+-            dtype=canonical_dtypes,
+-            chunksize=chunk_size,
+-            low_memory=False,
+-        )
+-        for chunk in chunks:
+-            chunk = _replay_role_csv_float_roundtrip(chunk, canonical_dtypes)
+-            signatures = row_signatures(chunk, columns)
+-            chunk_end = offset + len(chunk)
+-            left = int(np.searchsorted(used_rows, offset, side="left"))
+-            right = int(np.searchsorted(used_rows, chunk_end, side="left"))
+-            local_used = used_rows[left:right] - offset
+-            if len(local_used):
+-                actual = signatures[local_used]
+-                expected = used_signatures[left:right]
+-                mismatch = np.flatnonzero(actual != expected)
+-                if len(mismatch):
+-                    position = int(mismatch[0])
+-                    source_row = int(used_rows[left + position])
+-                    raise ValueError(
+-                        f"{dataset_id} 原始行 {source_row} 的模式签名无法复现。"
+-                    )
+-                verified_used_rows += len(local_used)
+-
+-            used_mask = np.zeros(len(chunk), dtype=bool)
+-            used_mask[local_used] = True
+-            old_pattern_mask = np.isin(signatures, old_patterns, assume_unique=False)
+-            eligible_mask = ~used_mask & ~old_pattern_mask
+-            attacks = chunk[attack_column].astype(str).to_numpy()
+-
+-            for attack in np.unique(attacks):
+-                attack_mask = attacks == attack
+-                raw_count = int(attack_mask.sum())
+-                used_count = int((attack_mask & used_mask).sum())
+-                overlap_count = int((attack_mask & ~used_mask & old_pattern_mask).sum())
+-                eligible_count = int((attack_mask & eligible_mask).sum())
+-                observed_attack_counts[attack] = (
+-                    observed_attack_counts.get(attack, 0) + raw_count
+-                )
+-                values = counters.setdefault(
+-                    attack,
+-                    {
+-                        "raw_rows": 0,
+-                        "used_source_rows": 0,
+-                        "unused_rows_overlapping_old_patterns": 0,
+-                        "eligible_pattern_isolated_rows": 0,
+-                    },
+-                )
+-                values["raw_rows"] += raw_count
+-                values["used_source_rows"] += used_count
+-                values["unused_rows_overlapping_old_patterns"] += overlap_count
+-                values["eligible_pattern_isolated_rows"] += eligible_count
+-
+-                stored = distinct_patterns.setdefault(attack, set())
+-                if eligible_count and not distinct_truncated.get(attack, False):
+-                    for signature in np.unique(signatures[attack_mask & eligible_mask]):
+-                        value = int(signature)
+-                        if value in stored:
+-                            continue
+-                        if len(stored) == distinct_pattern_cap_per_attack:
+-                            distinct_truncated[attack] = True
+-                            break
+-                        stored.add(value)
+-
+-            offset = chunk_end
+-            print(f"[{dataset_id}] 已只读扫描 {offset:,}/{expected_rows:,} 行", flush=True)
+-
+-    if offset != expected_rows:
+-        raise ValueError(f"{dataset_id} 原始行数不符：{offset}!={expected_rows}")
+-    if verified_used_rows != len(used_rows):
+-        raise ValueError(
+-            f"{dataset_id} 仅复核 {verified_used_rows}/{len(used_rows)} 条固定角色原始行。"
+-        )
+-    expected_attacks = {
+-        str(key): int(value) for key, value in source_report["attack_counts"].items()
+-    }
+-    if observed_attack_counts != expected_attacks:
+-        raise ValueError(f"{dataset_id} 的逐攻击计数与原始审计不一致。")
+-
+-    attack_capacity: list[dict[str, Any]] = []
+-    for attack, values in counters.items():
+-        unused_rows = values["raw_rows"] - values["used_source_rows"]
+-        if (
+-            values["unused_rows_overlapping_old_patterns"]
+-            + values["eligible_pattern_isolated_rows"]
+-            != unused_rows
+-        ):
+-            raise AssertionError(f"{dataset_id}/{attack} 容量分解不守恒。")
+-        stored_count = len(distinct_patterns[attack])
+-        exact = not distinct_truncated.get(attack, False)
+-        attack_capacity.append(
+-            {
+-                "attack": attack,
+-                **values,
+-                "unused_source_rows": unused_rows,
+-                "eligible_fraction_of_unused": (
+-                    values["eligible_pattern_isolated_rows"] / max(unused_rows, 1)
+-                ),
+-                "distinct_eligible_pattern_count": stored_count,
+-                "distinct_eligible_pattern_count_is_exact": exact,
+-                "distinct_pattern_count_display": (
+-                    str(stored_count) if exact else f">={stored_count}"
+-                ),
+-            }
+-        )
+-    attack_capacity.sort(key=lambda item: int(item["eligible_pattern_isolated_rows"]))
+-    eligible_total = sum(
+-        int(item["eligible_pattern_isolated_rows"]) for item in attack_capacity
+-    )
+-    return {
+-        "dataset_id": dataset_id,
+-        "title": source_report["title"],
+-        "archive": str(archive_path),
+-        "member": member,
+-        "archive_sha256": source_report["archive_sha256"],
+-        "archive_sha256_verified": verify_archive,
+-        "signature_columns": columns,
+-        "canonical_signature_dtypes": canonical_dtypes,
+-        "signature_replay": "one_default_csv_float_write_read_roundtrip",
+-        "signature_column_count": len(columns),
+-        "raw_rows": offset,
+-        "used_rows": len(used_rows),
+-        "verified_used_signature_rows": verified_used_rows,
+-        "old_pattern_count": len(old_patterns),
+-        "eligible_pattern_isolated_rows": eligible_total,
+-        "attacks_below_500_eligible_rows": [
+-            item["attack"]
+-            for item in attack_capacity
+-            if item["attack"] != "Benign"
+-            and int(item["eligible_pattern_isolated_rows"]) < 500
+-        ],
+-        "grouped_evidence": grouped_info,
+-        "attack_capacity": attack_capacity,
+-    }
+-
+-
+-def run_pattern_capacity_audit(
+-    config: PatternCapacityConfig, *, project_root: Path
+-) -> dict[str, Any]:
+-    source_audit = json.loads(config.audit_path.read_text(encoding="utf-8"))
+-    reports = {str(item["dataset_id"]): item for item in source_audit["reports"]}
+-    missing = sorted(set(config.datasets) - reports.keys())
+-    if missing:
+-        raise ValueError(f"原始审计缺少数据集：{missing}")
+-    datasets = []
+-    for dataset_id in config.datasets:
+-        datasets.append(
+-            audit_dataset_pattern_capacity(
+-                reports[dataset_id],
+-                config.grouped_dir / f"{dataset_id}_grouped_roles.csv.gz",
+-                config.grouped_dir / f"{dataset_id}_grouping.json",
+-                chunk_size=config.chunk_size,
+-                distinct_pattern_cap_per_attack=config.distinct_pattern_cap_per_attack,
+-                verify_archive=config.verify_archive_sha256,
+-            )
+-        )
+-    return {
+-        "purpose": "read_only_confirmation_pattern_capacity_audit",
+-        "generated_at_utc": datetime.now(UTC).isoformat(),
+-        "git_commit": git_commit(project_root),
+-        "source_audit": str(config.audit_path),
+-        "source_audit_sha256": sha256(config.audit_path),
+-        "chunk_size": config.chunk_size,
+-        "distinct_pattern_cap_per_attack": config.distinct_pattern_cap_per_attack,
+-        "model_scores_loaded": False,
+-        "confirmation_data_materialized": False,
+-        "thresholds_or_hyperparameters_changed": False,
+-        "runtime": {
+-            "python": platform.python_version(),
+-            "numpy": np.__version__,
+-            "pandas": pd.__version__,
+-        },
+-        "datasets": datasets,
+-    }
+-
+-
+-def render_markdown(report: dict[str, Any]) -> str:
+-    lines = [
+-        "# CSE与ToN独立确认模式容量审计",
+-        "",
+-        "> 本审计只读原始归档；未生成确认集、未加载模型分数、未修改阈值或超参数。",
+-        "> 可用行必须同时满足：原始行未进入旧角色，且41维可迁移特征模式未在旧角色出现。",
+-        "",
+-        "| 数据集 | 原始行 | 旧角色行 | 已复核旧签名 | 旧模式 | "
+-        "模式隔离可用行 | 少于500的异常类别 |",
+-        "|---|---:|---:|---:|---:|---:|---|",
+-    ]
+-    for dataset in report["datasets"]:
+-        scarce = "、".join(dataset["attacks_below_500_eligible_rows"]) or "无"
+-        lines.append(
+-            f"| {dataset['dataset_id']} | {dataset['raw_rows']:,} | "
+-            f"{dataset['used_rows']:,} | {dataset['verified_used_signature_rows']:,} | "
+-            f"{dataset['old_pattern_count']:,} | "
+-            f"{dataset['eligible_pattern_isolated_rows']:,} | {scarce} |"
+-        )
+-    lines.extend(["", "## 逐攻击类别", ""])
+-    for dataset in report["datasets"]:
+-        lines.extend(
+-            [
+-                f"### {dataset['dataset_id']}",
+-                "",
+-                "| 类别 | 原始行 | 已用行 | 未用行 | 与旧模式重合 | "
+-                "模式隔离可用行 | 可用比例 | 新模式种类 |",
+-                "|---|---:|---:|---:|---:|---:|---:|---:|",
+-            ]
+-        )
+-        for item in dataset["attack_capacity"]:
+-            lines.append(
+-                f"| {item['attack']} | {item['raw_rows']:,} | "
+-                f"{item['used_source_rows']:,} | {item['unused_source_rows']:,} | "
+-                f"{item['unused_rows_overlapping_old_patterns']:,} | "
+-                f"{item['eligible_pattern_isolated_rows']:,} | "
+-                f"{item['eligible_fraction_of_unused']:.2%} | "
+-                f"{item['distinct_pattern_count_display']} |"
+-            )
+-        lines.append("")
+-    lines.extend(
+-        [
+-            "## 解释边界",
+-            "",
+-            "- `新模式种类`达到配置上限时仅报告保守下界，不据此生成样本。",
+-            "- 本审计证明数据容量与旧模式隔离可实现，不构成任何方法效果证据。",
+-            "- 任何确认集生成、配额、随机种子和评分规则仍须在后续结果前协议中冻结。",
+-        ]
+-    )
+-    return "\n".join(lines)
+-
+-
+-def main() -> None:
+-    parser = argparse.ArgumentParser(description="只读核验独立确认集的模式隔离容量。")
+-    parser.add_argument("--config", required=True, type=Path)
+-    parser.add_argument("--project-root", type=Path, default=Path.cwd())
+-    args = parser.parse_args()
+-    config = load_pattern_capacity_config(args.config)
+-    output_dir = config.output_dir
+-    targets = [
+-        output_dir / "pattern_capacity_audit.json",
+-        output_dir / "pattern_capacity_audit.md",
+-        output_dir / "resolved_config.toml",
+-    ]
+-    if any(path.exists() for path in targets):
+-        raise FileExistsError(f"输出已存在，拒绝覆盖：{output_dir}")
+-    report = run_pattern_capacity_audit(config, project_root=args.project_root)
+-    output_dir.mkdir(parents=True, exist_ok=True)
+-    targets[0].write_text(
+-        json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+-    )
+-    targets[1].write_text(render_markdown(report) + "\n", encoding="utf-8")
+-    shutil.copy2(args.config, targets[2])
+-    print(f"模式隔离容量审计完成：{targets[1]}")
+-
+-
+-if __name__ == "__main__":
+-    main()
+diff --git a/src/fiwae/confirmation_pipeline.py b/src/fiwae/confirmation_pipeline.py
+deleted file mode 100644
+index 7d207bb..0000000
+--- a/src/fiwae/confirmation_pipeline.py
++++ /dev/null
+@@ -1,457 +0,0 @@
+-from __future__ import annotations
+-
+-import argparse
+-import json
+-import platform
+-import tomllib
+-from dataclasses import dataclass
+-from datetime import UTC, datetime
+-from pathlib import Path
+-from typing import Any
+-
+-import numpy as np
+-import pandas as pd
+-import torch
+-from scipy.stats import t
+-from sklearn.metrics import roc_auc_score
+-
+-from fiwae.confirmation_artifacts import verify_manifest_artifacts
+-from fiwae.confirmation_generation import (
+-    materialize_confirmation_selection,
+-    select_confirmation_sources,
+-)
+-from fiwae.confirmation_guardrails import score_manifest_dataset, validate_confirmation_frame
+-from fiwae.confirmation_pattern_capacity import _load_grouped_evidence
+-from fiwae.metrics import binary_metrics, recall_by_attack_category
+-from fiwae.provenance import git_commit, sha256, verify_sha256
+-
+-FROZEN_ARTIFACT_MANIFEST_SHA256 = (
+-    "88c69d57123d3ba31f028a1fd637a1e0ff4df2fc3d5a4fc58d394df78258bb21"
+-)
+-FROZEN_FAMILIES = {
+-    "nf_cse_cic_ids2018_v2": (
+-        ("Bot", ("Bot",)),
+-        (
+-            "Web application",
+-            ("Brute Force -Web", "Brute Force -XSS", "SQL Injection"),
+-        ),
+-        ("DDoS attacks-LOIC-HTTP", ("DDoS attacks-LOIC-HTTP",)),
+-        ("DDOS attack-HOIC", ("DDOS attack-HOIC",)),
+-        ("DDOS attack-LOIC-UDP", ("DDOS attack-LOIC-UDP",)),
+-        ("DoS attacks-GoldenEye", ("DoS attacks-GoldenEye",)),
+-        ("DoS attacks-Hulk", ("DoS attacks-Hulk",)),
+-        ("DoS attacks-SlowHTTPTest", ("DoS attacks-SlowHTTPTest",)),
+-        ("DoS attacks-Slowloris", ("DoS attacks-Slowloris",)),
+-        ("FTP-BruteForce", ("FTP-BruteForce",)),
+-        ("Infilteration", ("Infilteration",)),
+-        ("SSH-Bruteforce", ("SSH-Bruteforce",)),
+-    ),
+-    "nf_ton_iot_v2": tuple(
+-        (name, (name,))
+-        for name in (
+-            "backdoor",
+-            "ddos",
+-            "dos",
+-            "injection",
+-            "mitm",
+-            "password",
+-            "ransomware",
+-            "scanning",
+-            "xss",
+-        )
+-    ),
+-}
+-FROZEN_CANDIDATE_LIMIT_OVERRIDES = {
+-    "nf_cse_cic_ids2018_v2": {"Web application": 20000},
+-    "nf_ton_iot_v2": {},
+-}
+-
+-
+-@dataclass(frozen=True)
+-class ConfirmationFamilySpec:
+-    name: str
+-    source_attacks: tuple[str, ...]
+-
+-
+-@dataclass(frozen=True)
+-class ConfirmationDatasetSpec:
+-    dataset_id: str
+-    normal_quota: int
+-    attack_quota: int
+-    families: tuple[ConfirmationFamilySpec, ...]
+-    candidate_limit_overrides: tuple[tuple[str, int], ...]
+-
+-    @property
+-    def quotas(self) -> dict[str, int]:
+-        return {
+-            "Benign": self.normal_quota,
+-            **{item.name: self.attack_quota for item in self.families},
+-        }
+-
+-    @property
+-    def source_attacks_by_family(self) -> dict[str, tuple[str, ...]]:
+-        return {
+-            "Benign": ("Benign",),
+-            **{item.name: item.source_attacks for item in self.families},
+-        }
+-
+-    @property
+-    def candidate_limits(self) -> dict[str, int]:
+-        return dict(self.candidate_limit_overrides)
+-
+-
+-@dataclass(frozen=True)
+-class ConfirmationConfig:
+-    decision_id: str
+-    seed: int
+-    chunk_size: int
+-    reserve_multiplier: int
+-    score_batch_size: int
+-    source_audit: Path
+-    grouped_dir: Path
+-    artifact_manifest: Path
+-    artifact_manifest_sha256: str
+-    confirmation_data_dir: Path
+-    confirmation_results_dir: Path
+-    datasets: tuple[ConfirmationDatasetSpec, ...]
+-
+-
+-def load_confirmation_config(path: Path) -> ConfirmationConfig:
+-    with path.open("rb") as handle:
+-        raw = tomllib.load(handle)
+-    if raw.get("version") != 3 or raw.get("decision_id") != "0063":
+-        raise ValueError("正式确认配置必须绑定version=3与决策0063。")
+-    paths = raw["paths"]
+-    datasets = tuple(
+-        ConfirmationDatasetSpec(
+-            dataset_id=str(item["id"]),
+-            normal_quota=int(item["normal_quota"]),
+-            attack_quota=int(item["attack_quota"]),
+-            families=tuple(
+-                ConfirmationFamilySpec(
+-                    name=str(family["name"]),
+-                    source_attacks=tuple(str(value) for value in family["source_attacks"]),
+-                )
+-                for family in item["families"]
+-            ),
+-            candidate_limit_overrides=tuple(
+-                (str(value["family"]), int(value["limit"]))
+-                for value in item.get("candidate_limit_overrides", [])
+-            ),
+-        )
+-        for item in raw["datasets"]
+-    )
+-    config = ConfirmationConfig(
+-        decision_id="0063",
+-        seed=int(raw["seed"]),
+-        chunk_size=int(raw["chunk_size"]),
+-        reserve_multiplier=int(raw["reserve_multiplier"]),
+-        score_batch_size=int(raw["score_batch_size"]),
+-        source_audit=Path(paths["source_audit"]),
+-        grouped_dir=Path(paths["grouped_dir"]),
+-        artifact_manifest=Path(paths["artifact_manifest"]),
+-        artifact_manifest_sha256=str(paths["artifact_manifest_sha256"]),
+-        confirmation_data_dir=Path(paths["confirmation_data_dir"]),
+-        confirmation_results_dir=Path(paths["confirmation_results_dir"]),
+-        datasets=datasets,
+-    )
+-    if (
+-        config.seed != 20260901
+-        or config.chunk_size != 250000
+-        or config.reserve_multiplier != 4
+-        or config.score_batch_size != 4096
+-    ):
+-        raise ValueError("正式确认运行参数偏离决策0063。")
+-    if config.artifact_manifest_sha256 != FROZEN_ARTIFACT_MANIFEST_SHA256:
+-        raise ValueError("冻结工件清单哈希偏离决策0063。")
+-    if tuple(item.dataset_id for item in datasets) != tuple(FROZEN_FAMILIES):
+-        raise ValueError("正式确认必须按冻结顺序包含CSE与ToN。")
+-    if any(
+-        item.normal_quota != 20000
+-        or item.attack_quota != 200
+-        or tuple((family.name, family.source_attacks) for family in item.families)
+-        != FROZEN_FAMILIES[item.dataset_id]
+-        or item.candidate_limits != FROZEN_CANDIDATE_LIMIT_OVERRIDES[item.dataset_id]
+-        for item in datasets
+-    ):
+-        raise ValueError("正式确认配额、语义家族映射或候选上限偏离决策0063。")
+-    return config
+-
+-
+-def _load_bound_artifact_manifest(config: ConfirmationConfig) -> dict[str, Any]:
+-    verify_sha256(config.artifact_manifest, config.artifact_manifest_sha256)
+-    manifest = json.loads(config.artifact_manifest.read_text(encoding="utf-8"))
+-    verify_manifest_artifacts(manifest)
+-    return manifest
+-
+-
+-def _mark_confirmation_data_materialized(record: dict[str, Any]) -> dict[str, Any]:
+-    return {**record, "confirmation_data_materialized": True}
+-
+-
+-def _portable_string_array(series: pd.Series) -> np.ndarray:
+-    return series.astype(str).to_numpy(dtype=np.str_)
+-
+-
+-def prepare_confirmation_data(
+-    config: ConfirmationConfig, *, config_path: Path, project_root: Path
+-) -> dict[str, Any]:
+-    if config.confirmation_data_dir.exists():
+-        raise FileExistsError(f"正式确认数据目录已存在：{config.confirmation_data_dir}")
+-    staging = config.confirmation_data_dir.with_name(config.confirmation_data_dir.name + ".tmp")
+-    if staging.exists():
+-        raise FileExistsError(f"发现待人工检查的确认暂存目录：{staging}")
+-    _load_bound_artifact_manifest(config)
+-    source_audit = json.loads(config.source_audit.read_text(encoding="utf-8"))
+-    reports = {str(item["dataset_id"]): item for item in source_audit["reports"]}
+-    staging.mkdir(parents=True)
+-    dataset_manifests = []
+-    for spec in config.datasets:
+-        source_report = reports[spec.dataset_id]
+-        verify_sha256(Path(source_report["archive"]), str(source_report["archive_sha256"]))
+-        grouped = config.grouped_dir / f"{spec.dataset_id}_grouped_roles.csv.gz"
+-        grouping = config.grouped_dir / f"{spec.dataset_id}_grouping.json"
+-        selection, selection_manifest = select_confirmation_sources(
+-            source_report,
+-            grouped,
+-            grouping,
+-            quotas=spec.quotas,
+-            seed=config.seed,
+-            chunk_size=config.chunk_size,
+-            reserve_multiplier=config.reserve_multiplier,
+-            source_attacks_by_family=spec.source_attacks_by_family,
+-            candidate_limit_overrides=spec.candidate_limits,
+-        )
+-        selection_path = staging / f"{spec.dataset_id}_selection.csv"
+-        selection.to_csv(selection_path, index=False)
+-        data_path = staging / f"{spec.dataset_id}_confirmation.csv.gz"
+-        materialized = materialize_confirmation_selection(
+-            source_report,
+-            grouping,
+-            selection,
+-            data_path,
+-            chunk_size=config.chunk_size,
+-            source_attacks_by_family=spec.source_attacks_by_family,
+-        )
+-        dataset_manifests.append(
+-            _mark_confirmation_data_materialized(
+-                {
+-                **selection_manifest,
+-                **materialized,
+-                "output": str(config.confirmation_data_dir / data_path.name),
+-                "selection": str(config.confirmation_data_dir / selection_path.name),
+-                "selection_sha256": sha256(selection_path),
+-                "grouped_roles_sha256": sha256(grouped),
+-                "grouping_sha256": sha256(grouping),
+-                }
+-            )
+-        )
+-    manifest = {
+-        "purpose": "sealed_independent_confirmation_data",
+-        "decision_id": config.decision_id,
+-        "generated_at_utc": datetime.now(UTC).isoformat(),
+-        "git_commit": git_commit(project_root),
+-        "config_sha256": sha256(config_path),
+-        "source_audit_sha256": sha256(config.source_audit),
+-        "artifact_manifest_sha256": config.artifact_manifest_sha256,
+-        "model_scores_loaded": False,
+-        "confirmation_data_materialized": True,
+-        "datasets": dataset_manifests,
+-    }
+-    manifest_path = staging / "confirmation_data_manifest.json"
+-    manifest_path.write_text(
+-        json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+-    )
+-    staging.replace(config.confirmation_data_dir)
+-    return manifest
+-
+-
+-def _model_metrics(
+-    labels: np.ndarray,
+-    attacks: np.ndarray,
+-    scores: np.ndarray,
+-    thresholds: dict[str, float],
+-) -> dict[str, Any]:
+-    tracks = {name: binary_metrics(labels, scores, value) for name, value in thresholds.items()}
+-    family = recall_by_attack_category(labels, attacks, scores, thresholds["fixed_fpr_1pct"])
+-    recalls = np.array([float(item["recall"]) for item in family.values()])
+-    return {
+-        "threshold_metrics": tracks,
+-        "attack_recall": family,
+-        "family_macro_recall": float(recalls.mean()),
+-        "worst_family_recall": float(recalls.min()),
+-        "standardized_pauc_0_01": float(roc_auc_score(labels, scores, max_fpr=0.01)),
+-    }
+-
+-
+-def _paired_summary(models: list[dict[str, Any]]) -> dict[str, Any]:
+-    by_key = {(item["method"], int(item["seed"])): item for item in models}
+-    seeds = sorted(seed for method, seed in by_key if method == "ordinary_ae")
+-    result: dict[str, Any] = {}
+-    for method in ("gc_fiw", "hard_selection_ae"):
+-        result[method] = {}
+-        for metric in (
+-            "recall",
+-            "false_positive_rate",
+-            "family_macro_recall",
+-            "worst_family_recall",
+-            "standardized_pauc_0_01",
+-        ):
+-            baseline_values = []
+-            method_values = []
+-            for seed in seeds:
+-                baseline = by_key[("ordinary_ae", seed)]
+-                current = by_key[(method, seed)]
+-                if metric in {"recall", "false_positive_rate"}:
+-                    baseline_values.append(
+-                        baseline["metrics"]["threshold_metrics"]["fixed_fpr_1pct"][metric]
+-                    )
+-                    method_values.append(
+-                        current["metrics"]["threshold_metrics"]["fixed_fpr_1pct"][metric]
+-                    )
+-                else:
+-                    baseline_values.append(baseline["metrics"][metric])
+-                    method_values.append(current["metrics"][metric])
+-            baseline_array = np.asarray(baseline_values, dtype=np.float64)
+-            method_array = np.asarray(method_values, dtype=np.float64)
+-            differences = method_array - baseline_array
+-            standard_error = differences.std(ddof=1) / np.sqrt(len(differences))
+-            half_width = float(t.ppf(0.975, len(differences) - 1) * standard_error)
+-            mean_difference = float(differences.mean())
+-            result[method][metric] = {
+-                "seed_count": len(differences),
+-                "baseline_mean": float(baseline_array.mean()),
+-                "baseline_std": float(baseline_array.std(ddof=1)),
+-                "fiw_mean": float(method_array.mean()),
+-                "fiw_std": float(method_array.std(ddof=1)),
+-                "mean_difference": mean_difference,
+-                "difference_std": float(differences.std(ddof=1)),
+-                "ci95_low": mean_difference - half_width,
+-                "ci95_high": mean_difference + half_width,
+-                "fiw_wins": int((differences > 0).sum()),
+-                "ties": int((differences == 0).sum()),
+-                "paired_differences": differences.tolist(),
+-            }
+-    return result
+-
+-
+-def score_confirmation_data(
+-    config: ConfirmationConfig, *, config_path: Path, project_root: Path
+-) -> dict[str, Any]:
+-    if config.confirmation_results_dir.exists():
+-        raise FileExistsError(f"正式确认结果目录已存在：{config.confirmation_results_dir}")
+-    staging = config.confirmation_results_dir.with_name(
+-        config.confirmation_results_dir.name + ".tmp"
+-    )
+-    if staging.exists():
+-        raise FileExistsError(f"发现待人工检查的确认评分暂存目录：{staging}")
+-    artifact_manifest = _load_bound_artifact_manifest(config)
+-    data_manifest_path = config.confirmation_data_dir / "confirmation_data_manifest.json"
+-    data_manifest = json.loads(data_manifest_path.read_text(encoding="utf-8"))
+-    if data_manifest["config_sha256"] != sha256(config_path):
+-        raise ValueError("确认数据与正式配置哈希不一致。")
+-    staging.mkdir(parents=True)
+-    reports = []
+-    for spec in config.datasets:
+-        record = next(
+-            item for item in data_manifest["datasets"] if item["dataset_id"] == spec.dataset_id
+-        )
+-        data_path = Path(record["output"])
+-        verify_sha256(data_path, record["output_sha256"])
+-        frame = pd.read_csv(data_path, dtype={"pattern_signature": str}, low_memory=False)
+-        grouped = config.grouped_dir / f"{spec.dataset_id}_grouped_roles.csv.gz"
+-        grouping = config.grouped_dir / f"{spec.dataset_id}_grouping.json"
+-        old_rows, _, old_patterns, _, _ = _load_grouped_evidence(grouped, grouping)
+-        validate_confirmation_frame(
+-            frame,
+-            old_source_rows=old_rows,
+-            old_pattern_signatures=old_patterns,
+-            quotas=spec.quotas,
+-            source_attacks_by_family=spec.source_attacks_by_family,
+-        )
+-        scored = score_manifest_dataset(
+-            frame,
+-            artifact_manifest,
+-            dataset_id=spec.dataset_id,
+-            batch_size=config.score_batch_size,
+-        )
+-        labels = frame["Label"].to_numpy(dtype=np.int64)
+-        attacks = _portable_string_array(frame["Attack"])
+-        score_arrays: dict[str, np.ndarray] = {
+-            "labels": labels,
+-            "attacks": attacks,
+-            "raw_attacks": _portable_string_array(frame["RawAttack"]),
+-            "source_row_index": frame["source_row_index"].to_numpy(dtype=np.int64),
+-        }
+-        model_reports = []
+-        for item in scored["models"]:
+-            key = f"{item['method']}__seed_{item['seed']}"
+-            score_arrays[key] = item["scores"]
+-            model_reports.append(
+-                {
+-                    "method": item["method"],
+-                    "seed": item["seed"],
+-                    "thresholds": item["thresholds"],
+-                    "metrics": _model_metrics(
+-                        labels, attacks, item["scores"], item["thresholds"]
+-                    ),
+-                }
+-            )
+-        score_path = staging / f"{spec.dataset_id}_scores.npz"
+-        np.savez_compressed(score_path, **score_arrays)
+-        reports.append(
+-            {
+-                "dataset_id": spec.dataset_id,
+-                "rows": len(frame),
+-                "data_sha256": record["output_sha256"],
+-                "scores_file": str(
+-                    config.confirmation_results_dir / score_path.name
+-                ),
+-                "scores_sha256": sha256(score_path),
+-                "models": model_reports,
+-                "paired_vs_ordinary": _paired_summary(model_reports),
+-            }
+-        )
+-    report = {
+-        "purpose": "one_shot_independent_confirmation_scores",
+-        "decision_id": config.decision_id,
+-        "generated_at_utc": datetime.now(UTC).isoformat(),
+-        "git_commit": git_commit(project_root),
+-        "config_sha256": sha256(config_path),
+-        "artifact_manifest_sha256": config.artifact_manifest_sha256,
+-        "confirmation_data_manifest_sha256": sha256(data_manifest_path),
+-        "training_performed": False,
+-        "preprocessor_fit_performed": False,
+-        "threshold_recalibration_performed": False,
+-        "runtime": {
+-            "python": platform.python_version(),
+-            "numpy": np.__version__,
+-            "pandas": pd.__version__,
+-            "torch": torch.__version__,
+-        },
+-        "datasets": reports,
+-    }
+-    (staging / "confirmation_metrics.json").write_text(
+-        json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+-    )
+-    staging.replace(config.confirmation_results_dir)
+-    return report
+-
+-
+-def main() -> None:
+-    parser = argparse.ArgumentParser(description="执行决策0063冻结的独立确认流水线。")
+-    parser.add_argument("action", choices=("prepare", "score"))
+-    parser.add_argument("--config", required=True, type=Path)
+-    parser.add_argument("--project-root", type=Path, default=Path.cwd())
+-    args = parser.parse_args()
+-    config = load_confirmation_config(args.config)
+-    if args.action == "prepare":
+-        prepare_confirmation_data(config, config_path=args.config, project_root=args.project_root)
+-        print(f"独立确认数据已封存：{config.confirmation_data_dir}")
+-    else:
+-        score_confirmation_data(config, config_path=args.config, project_root=args.project_root)
+-        print(f"独立确认评分已完成：{config.confirmation_results_dir}")
+-
+-
+-if __name__ == "__main__":
+-    main()
+diff --git a/src/fiwae/netflow_spectral_capacity_premise.py b/src/fiwae/netflow_spectral_capacity_premise.py
+deleted file mode 100644
+index ca8eb8c..0000000
+--- a/src/fiwae/netflow_spectral_capacity_premise.py
++++ /dev/null
+@@ -1,546 +0,0 @@
+-from __future__ import annotations
+-
+-import argparse
+-import hashlib
+-import json
+-import platform
+-import shutil
+-import time
+-import tomllib
+-from dataclasses import dataclass
+-from datetime import UTC, datetime
+-from pathlib import Path
+-from typing import Any
+-
+-import numpy as np
+-import scipy
+-import sklearn
+-
+-from fiwae.feature_importance import blend_with_uniform, load_feature_groups
+-from fiwae.importance_metric_probe import (
+-    ScoreMatrixReport,
+-    evaluate_score_matrix,
+-    permuted_weight_matrix,
+-    semantic_metric_weights,
+-)
+-from fiwae.netflow_baseline import _load_role
+-from fiwae.netflow_semantic_conditional_premise import load_verified_importance
+-from fiwae.provenance import git_commit, sha256
+-from fiwae.semantic_conditional_probe import validated_nonempty_groups
+-from fiwae.spectral_capacity_probe import (
+-    factorial_effects,
+-    fit_weighted_linear_subspace,
+-    hard_support_indices,
+-    permutation_p_value,
+-    reconstruction_scores,
+-    semantic_to_encoded_weights,
+-    streaming_mean_covariance,
+-)
+-
+-AUTHORIZED_ROLES = ("ae_train", "threshold_calibration", "validation")
+-
+-
+-@dataclass(frozen=True)
+-class SpectralCapacityConfig:
+-    seed: int
+-    dataset_root: Path
+-    importance_root: Path
+-    datasets: tuple[str, ...]
+-    promotion_datasets: tuple[str, ...]
+-    rank: int
+-    semantic_weight_floor: float
+-    importance_strength: float
+-    hard_support_fraction: float
+-    score_batch_size: int
+-    covariance_batch_size: int
+-    random_permutations: int
+-    random_seed: int
+-    target_fpr: float
+-    minimum_family_rows: int
+-    gates: dict[str, float | int]
+-
+-
+-def load_spectral_capacity_config(path: Path) -> SpectralCapacityConfig:
+-    with path.open("rb") as handle:
+-        raw = tomllib.load(handle)
+-    if raw.get("version") != 1:
+-        raise ValueError("仅支持 version = 1 的谱容量前提配置。")
+-    data, probe, evaluation = raw["data"], raw["probe"], raw["evaluation"]
+-    config = SpectralCapacityConfig(
+-        seed=int(raw["seed"]),
+-        dataset_root=Path(data["dataset_root"]),
+-        importance_root=Path(data["importance_root"]),
+-        datasets=tuple(str(value) for value in data["datasets"]),
+-        promotion_datasets=tuple(str(value) for value in data["promotion_datasets"]),
+-        rank=int(probe["rank"]),
+-        semantic_weight_floor=float(probe["semantic_weight_floor"]),
+-        importance_strength=float(probe["importance_strength"]),
+-        hard_support_fraction=float(probe["hard_support_fraction"]),
+-        score_batch_size=int(probe["score_batch_size"]),
+-        covariance_batch_size=int(probe["covariance_batch_size"]),
+-        random_permutations=int(probe["random_permutations"]),
+-        random_seed=int(probe["random_seed"]),
+-        target_fpr=float(evaluation["target_fpr"]),
+-        minimum_family_rows=int(evaluation["minimum_family_rows"]),
+-        gates={str(key): value for key, value in raw["gates"].items()},
+-    )
+-    if not config.datasets or len(config.datasets) != len(set(config.datasets)):
+-        raise ValueError("数据域必须非空且不得重复。")
+-    if not set(config.promotion_datasets).issubset(config.datasets):
+-        raise ValueError("晋级域必须属于正式数据域。")
+-    if min(
+-        config.rank,
+-        config.score_batch_size,
+-        config.covariance_batch_size,
+-        config.random_permutations,
+-        config.minimum_family_rows,
+-    ) <= 0:
+-        raise ValueError("秩、批大小、置换数和家族下限必须为正。")
+-    if not (
+-        0 < config.semantic_weight_floor < 1
+-        and 0 <= config.importance_strength <= 1
+-        and 0 < config.hard_support_fraction <= 1
+-        and 0 < config.target_fpr < 1
+-    ):
+-        raise ValueError("权重下限、强度、支持比例或目标FPR无效。")
+-    required_gates = {
+-        "minimum_validation_fpr",
+-        "maximum_validation_fpr",
+-        "minimum_capacity_macro_gain",
+-        "maximum_random_permutation_p_value",
+-        "maximum_worst_family_deficit",
+-        "minimum_supported_promotion_domains",
+-    }
+-    if set(config.gates) != required_gates:
+-        raise ValueError(f"谱容量闸门必须精确包含：{sorted(required_gates)}")
+-    return config
+-
+-
+-def load_authorized_role(
+-    dataset_dir: Path, role: str
+-) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+-    if role not in AUTHORIZED_ROLES:
+-        raise ValueError(f"谱容量前提审计禁止加载角色：{role}")
+-    return _load_role(dataset_dir, role)
+-
+-
+-def evaluate_capacity_gates(
+-    row: dict[str, Any], gates: dict[str, float | int]
+-) -> dict[str, bool]:
+-    checks = {
+-        "fpr": float(gates["minimum_validation_fpr"])
+-        <= float(row["methods"]["w_u"]["false_positive_rates"][0])
+-        <= float(gates["maximum_validation_fpr"]),
+-        "capacity_gain": float(row["effects"]["capacity"])
+-        >= float(gates["minimum_capacity_macro_gain"]),
+-        "random_p_value": float(row["attribution"]["random_permutation_p_value"])
+-        <= float(gates["maximum_random_permutation_p_value"]),
+-        "worst_family_protection": float(row["effects"]["worst_family_capacity_gain"])
+-        >= -float(gates["maximum_worst_family_deficit"]),
+-    }
+-    return {**checks, "domain_supported": all(checks.values())}
+-
+-
+-def _sha256_array(values: np.ndarray) -> str:
+-    array = np.ascontiguousarray(values)
+-    digest = hashlib.sha256()
+-    digest.update(str(array.dtype).encode())
+-    digest.update(str(array.shape).encode())
+-    digest.update(array.tobytes())
+-    return digest.hexdigest()
+-
+-
+-def _role_hashes(dataset_dir: Path, role: str) -> dict[str, str]:
+-    paths = tuple(
+-        dataset_dir / name
+-        for name in (
+-            f"X_{role}.npy",
+-            f"y_{role}.npy",
+-            f"attack_{role}.npy",
+-            f"source_row_index_{role}.npy",
+-        )
+-    )
+-    missing = [path.name for path in paths if not path.exists()]
+-    if missing:
+-        raise FileNotFoundError(f"角色 {role} 缺少来源文件：{missing}")
+-    return {path.name: sha256(path) for path in paths}
+-
+-
+-def _report_payload(report: ScoreMatrixReport) -> dict[str, Any]:
+-    return {
+-        "thresholds": report.thresholds.tolist(),
+-        "false_positive_rates": report.false_positive_rates.tolist(),
+-        "family_names": list(report.family_names),
+-        "family_counts": report.family_counts,
+-        "family_recalls": report.family_recalls.tolist(),
+-        "macro_recalls": report.macro_recalls.tolist(),
+-        "worst_family_recalls": report.worst_family_recalls.tolist(),
+-    }
+-
+-
+-def _evaluate_scores(
+-    calibration_scores: np.ndarray,
+-    validation_scores: np.ndarray,
+-    labels: np.ndarray,
+-    attacks: np.ndarray,
+-    config: SpectralCapacityConfig,
+-) -> ScoreMatrixReport:
+-    return evaluate_score_matrix(
+-        calibration_scores,
+-        validation_scores,
+-        labels,
+-        attacks,
+-        target_fpr=config.target_fpr,
+-        minimum_family_rows=config.minimum_family_rows,
+-    )
+-
+-
+-def _subspace_metadata(subspace: Any) -> dict[str, Any]:
+-    total = float(subspace.total_weighted_variance)
+-    return {
+-        "rank": int(subspace.components.shape[1]),
+-        "top_eigenvalues": subspace.eigenvalues.tolist(),
+-        "explained_variance_ratio_sum": (
+-            float(subspace.eigenvalues.sum() / total) if total > 0 else 0.0
+-        ),
+-    }
+-
+-
+-def _method_report(
+-    subspace: Any,
+-    calibration_features: np.ndarray,
+-    validation_features: np.ndarray,
+-    score_weights: np.ndarray,
+-    labels: np.ndarray,
+-    attacks: np.ndarray,
+-    config: SpectralCapacityConfig,
+-) -> ScoreMatrixReport:
+-    calibration_scores = reconstruction_scores(
+-        subspace,
+-        calibration_features,
+-        score_weights,
+-        batch_size=config.score_batch_size,
+-    )
+-    validation_scores = reconstruction_scores(
+-        subspace,
+-        validation_features,
+-        score_weights,
+-        batch_size=config.score_batch_size,
+-    )
+-    return _evaluate_scores(calibration_scores, validation_scores, labels, attacks, config)
+-
+-
+-def _evaluate_domain(
+-    dataset: str, config: SpectralCapacityConfig, output_dir: Path
+-) -> dict[str, Any]:
+-    domain_dir = output_dir / dataset
+-    domain_dir.mkdir(exist_ok=True)
+-    metrics_path = domain_dir / "metrics.json"
+-    if metrics_path.exists():
+-        return json.loads(metrics_path.read_text(encoding="utf-8"))
+-
+-    dataset_dir = config.dataset_root / dataset
+-    roles = {role: load_authorized_role(dataset_dir, role) for role in AUTHORIZED_ROLES}
+-    if np.any(roles["ae_train"][1] != 0) or np.any(
+-        roles["threshold_calibration"][1] != 0
+-    ):
+-        raise ValueError(f"{dataset} 的AE训练和阈值校准角色必须全部正常。")
+-    train = roles["ae_train"][0]
+-    calibration = roles["threshold_calibration"][0]
+-    validation, labels, attacks = roles["validation"]
+-    groups = load_feature_groups(dataset_dir)
+-    metadata_names, metadata_indices, empty_groups = validated_nonempty_groups(
+-        groups, train.shape[1]
+-    )
+-    importance, group_names, importance_provenance = load_verified_importance(
+-        config.importance_root, dataset, metadata_names
+-    )
+-    indices_by_name = dict(zip(metadata_names, metadata_indices, strict=True))
+-    group_indices = tuple(indices_by_name[name] for name in group_names)
+-    semantic_weights = semantic_metric_weights(
+-        importance, floor=config.semantic_weight_floor
+-    )
+-    encoded_full = semantic_to_encoded_weights(
+-        semantic_weights, group_indices, train.shape[1]
+-    )
+-    encoded_weights = np.asarray(
+-        blend_with_uniform(encoded_full, config.importance_strength), dtype=np.float64
+-    )
+-    uniform_weights = np.ones(train.shape[1], dtype=np.float64)
+-    random_semantic = permuted_weight_matrix(
+-        semantic_weights,
+-        repeats=config.random_permutations,
+-        seed=config.random_seed,
+-    )
+-
+-    print(f"[{dataset}] 计算正常均值与协方差。", flush=True)
+-    mean, covariance = streaming_mean_covariance(
+-        train, batch_size=config.covariance_batch_size
+-    )
+-    uniform_subspace = fit_weighted_linear_subspace(
+-        mean, covariance, uniform_weights, rank=config.rank
+-    )
+-    weighted_subspace = fit_weighted_linear_subspace(
+-        mean, covariance, encoded_weights, rank=config.rank
+-    )
+-    reports = {
+-        "u_u": _method_report(
+-            uniform_subspace,
+-            calibration,
+-            validation,
+-            uniform_weights,
+-            labels,
+-            attacks,
+-            config,
+-        ),
+-        "w_u": _method_report(
+-            weighted_subspace,
+-            calibration,
+-            validation,
+-            uniform_weights,
+-            labels,
+-            attacks,
+-            config,
+-        ),
+-        "u_w": _method_report(
+-            uniform_subspace,
+-            calibration,
+-            validation,
+-            encoded_weights,
+-            labels,
+-            attacks,
+-            config,
+-        ),
+-        "w_w": _method_report(
+-            weighted_subspace,
+-            calibration,
+-            validation,
+-            encoded_weights,
+-            labels,
+-            attacks,
+-            config,
+-        ),
+-    }
+-    if len({report.family_names for report in reports.values()}) != 1:
+-        raise RuntimeError("四个因子单元的合格攻击家族不一致。")
+-
+-    selected = hard_support_indices(
+-        semantic_weights, group_indices, fraction=config.hard_support_fraction
+-    )
+-    hard_rank = min(config.rank, max(1, len(selected) // 2))
+-    hard_subspace = fit_weighted_linear_subspace(
+-        mean[selected],
+-        covariance[np.ix_(selected, selected)],
+-        np.ones(len(selected), dtype=np.float64),
+-        rank=hard_rank,
+-    )
+-    reports["h_h"] = _method_report(
+-        hard_subspace,
+-        calibration[:, selected],
+-        validation[:, selected],
+-        np.ones(len(selected), dtype=np.float64),
+-        labels,
+-        attacks,
+-        config,
+-    )
+-
+-    macros = {
+-        name: float(reports[name].macro_recalls[0])
+-        for name in ("u_u", "w_u", "u_w", "w_w")
+-    }
+-    effects = factorial_effects(macros)
+-    family_capacity = reports["w_u"].family_recalls[:, 0] - reports["u_u"].family_recalls[:, 0]
+-    effects["worst_family_capacity_gain"] = float(family_capacity.min())
+-    effects["family_capacity_gains"] = dict(
+-        zip(reports["u_u"].family_names, family_capacity.tolist(), strict=True)
+-    )
+-
+-    print(f"[{dataset}] 开始 {config.random_permutations} 次组权重置换归因。", flush=True)
+-    random_macros = np.empty(config.random_permutations, dtype=np.float64)
+-    for permutation in range(config.random_permutations):
+-        random_encoded = semantic_to_encoded_weights(
+-            random_semantic[:, permutation], group_indices, train.shape[1]
+-        )
+-        random_encoded = np.asarray(
+-            blend_with_uniform(random_encoded, config.importance_strength), dtype=np.float64
+-        )
+-        random_subspace = fit_weighted_linear_subspace(
+-            mean, covariance, random_encoded, rank=config.rank
+-        )
+-        random_report = _method_report(
+-            random_subspace,
+-            calibration,
+-            validation,
+-            uniform_weights,
+-            labels,
+-            attacks,
+-            config,
+-        )
+-        if random_report.family_names != reports["u_u"].family_names:
+-            raise RuntimeError("置换单元的合格攻击家族不一致。")
+-        random_macros[permutation] = random_report.macro_recalls[0]
+-    random_effects = random_macros - macros["u_u"]
+-    attribution = {
+-        "random_permutation_count": config.random_permutations,
+-        "random_capacity_gains": random_effects.tolist(),
+-        "random_capacity_gain_median": float(np.median(random_effects)),
+-        "random_permutation_p_value": permutation_p_value(
+-            effects["capacity"], random_effects
+-        ),
+-        "random_semantic_weight_matrix_sha256": _sha256_array(random_semantic),
+-    }
+-    row: dict[str, Any] = {
+-        "dataset_id": dataset,
+-        "group_count": len(group_names),
+-        "group_names": list(group_names),
+-        "empty_groups": list(empty_groups),
+-        "semantic_weights": semantic_weights.tolist(),
+-        "encoded_weights_sha256": _sha256_array(encoded_weights),
+-        "methods": {name: _report_payload(report) for name, report in reports.items()},
+-        "subspaces": {
+-            "uniform": _subspace_metadata(uniform_subspace),
+-            "weighted": _subspace_metadata(weighted_subspace),
+-            "hard": {
+-                **_subspace_metadata(hard_subspace),
+-                "selected_encoded_dimension_count": len(selected),
+-                "selected_encoded_indices": selected.tolist(),
+-            },
+-        },
+-        "effects": effects,
+-        "attribution": attribution,
+-        "provenance": {
+-            **importance_provenance,
+-            "metadata_sha256": sha256(dataset_dir / "metadata.json"),
+-            "source_sha256": {
+-                role: _role_hashes(dataset_dir, role) for role in AUTHORIZED_ROLES
+-            },
+-        },
+-    }
+-    row["gates"] = evaluate_capacity_gates(row, config.gates)
+-    metrics_path.write_text(json.dumps(row, ensure_ascii=False, indent=2), encoding="utf-8")
+-    return row
+-
+-
+-def summarize_domains(
+-    rows: list[dict[str, Any]], config: SpectralCapacityConfig
+-) -> dict[str, Any]:
+-    by_name = {row["dataset_id"]: row for row in rows}
+-    supported = [
+-        dataset
+-        for dataset in config.promotion_datasets
+-        if bool(by_name[dataset]["gates"]["domain_supported"])
+-    ]
+-    required = int(config.gates["minimum_supported_promotion_domains"])
+-    return {
+-        "domains": [
+-            {
+-                "dataset_id": row["dataset_id"],
+-                "domain_supported": row["gates"]["domain_supported"],
+-                "checks": row["gates"],
+-            }
+-            for row in rows
+-        ],
+-        "supported_promotion_domains": supported,
+-        "supported_promotion_domain_count": len(supported),
+-        "required_supported_promotion_domains": required,
+-        "supported": len(supported) >= required,
+-    }
+-
+-
+-def _prepare_output(output_dir: Path, config_path: Path) -> None:
+-    config_hash = sha256(config_path)
+-    if output_dir.exists():
+-        resolved = output_dir / "resolved_config.toml"
+-        if not resolved.exists() or sha256(resolved) != config_hash:
+-            raise FileExistsError(f"输出目录存在且配置不一致，拒绝覆盖：{output_dir}")
+-        manifest_path = output_dir / "run_manifest.json"
+-        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+-        current_commit = git_commit(Path.cwd())
+-        previous_commit = manifest.get("git_commit")
+-        if previous_commit != current_commit:
+-            completed = sorted(output_dir.glob("*/metrics.json"))
+-            if completed:
+-                raise RuntimeError("已有单域结果，拒绝跨Git提交续跑。")
+-            history = list(manifest.get("pre_result_git_commits", []))
+-            if previous_commit and previous_commit not in history:
+-                history.append(previous_commit)
+-            manifest["pre_result_git_commits"] = history
+-            manifest["git_commit"] = current_commit
+-            manifest["restarted_at_utc"] = datetime.now(UTC).isoformat()
+-            manifest_path.write_text(
+-                json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8"
+-            )
+-        return
+-    output_dir.mkdir(parents=True)
+-    shutil.copy2(config_path, output_dir / "resolved_config.toml")
+-    manifest = {
+-        "status": "running",
+-        "started_at_utc": datetime.now(UTC).isoformat(),
+-        "config_sha256": config_hash,
+-        "git_commit": git_commit(Path.cwd()),
+-        "official_test_loaded": False,
+-        "loaded_roles": list(AUTHORIZED_ROLES),
+-    }
+-    (output_dir / "run_manifest.json").write_text(
+-        json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8"
+-    )
+-
+-
+-def run_spectral_capacity_audit(config_path: Path, output_dir: Path) -> dict[str, Any]:
+-    started = time.perf_counter()
+-    config = load_spectral_capacity_config(config_path)
+-    _prepare_output(output_dir, config_path)
+-    rows = []
+-    for dataset in config.datasets:
+-        print(f"[{dataset}] 开始RF重要性谱容量前提审计。", flush=True)
+-        rows.append(_evaluate_domain(dataset, config, output_dir))
+-        print(f"[{dataset}] 审计结果已落盘。", flush=True)
+-    summary = summarize_domains(rows, config)
+-    result = {
+-        "status": "complete_development_spectral_capacity_premise_audit",
+-        "generated_at_utc": datetime.now(UTC).isoformat(),
+-        "git_commit": git_commit(Path.cwd()),
+-        "config_sha256": sha256(config_path),
+-        "official_test_loaded": False,
+-        "loaded_roles": list(AUTHORIZED_ROLES),
+-        "platform": platform.platform(),
+-        "python": platform.python_version(),
+-        "numpy": np.__version__,
+-        "scipy": scipy.__version__,
+-        "sklearn": sklearn.__version__,
+-        "summary": summary,
+-        "elapsed_seconds": time.perf_counter() - started,
+-    }
+-    metrics_path = output_dir / "metrics.json"
+-    metrics_path.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
+-    manifest_path = output_dir / "run_manifest.json"
+-    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+-    manifest["status"] = "complete"
+-    manifest["metrics_sha256"] = sha256(metrics_path)
+-    manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
+-    print(
+-        f"谱容量前提审计完成：支持={summary['supported']}，"
+-        f"晋级域={summary['supported_promotion_domain_count']}。",
+-        flush=True,
+-    )
+-    return result
+-
+-
+-def main() -> None:
+-    parser = argparse.ArgumentParser(description="RF重要性谱容量前提审计")
+-    parser.add_argument(
+-        "--config",
+-        type=Path,
+-        default=Path("configs/netflow_v2_spectral_capacity_premise.toml"),
+-    )
+-    parser.add_argument(
+-        "--output-dir",
+-        type=Path,
+-        default=Path("results/netflow_v2_spectral_capacity_premise"),
+-    )
+-    args = parser.parse_args()
+-    run_spectral_capacity_audit(args.config, args.output_dir)
+-
+-
+-if __name__ == "__main__":
+-    main()
+diff --git a/src/fiwae/spectral_capacity_probe.py b/src/fiwae/spectral_capacity_probe.py
+deleted file mode 100644
+index 7e5d159..0000000
+--- a/src/fiwae/spectral_capacity_probe.py
++++ /dev/null
+@@ -1,200 +0,0 @@
+-from __future__ import annotations
+-
+-from dataclasses import dataclass
+-
+-import numpy as np
+-from scipy.linalg import eigh
+-
+-
+-@dataclass(frozen=True)
+-class LinearSubspace:
+-    mean: np.ndarray
+-    train_weights: np.ndarray
+-    components: np.ndarray
+-    eigenvalues: np.ndarray
+-    total_weighted_variance: float
+-
+-
+-def semantic_to_encoded_weights(
+-    semantic_weights: np.ndarray,
+-    group_indices: tuple[np.ndarray, ...],
+-    feature_count: int,
+-) -> np.ndarray:
+-    """把正语义组质量按组宽守恒扩展，并令编码维权重均值为1。"""
+-    semantic = np.asarray(semantic_weights, dtype=np.float64)
+-    if (
+-        semantic.ndim != 1
+-        or len(semantic) != len(group_indices)
+-        or feature_count <= 0
+-        or not np.isfinite(semantic).all()
+-        or np.any(semantic <= 0)
+-    ):
+-        raise ValueError("语义权重、语义组或编码维数无效。")
+-    encoded = np.zeros(feature_count, dtype=np.float64)
+-    covered = np.zeros(feature_count, dtype=bool)
+-    for weight, raw_indices in zip(semantic, group_indices, strict=True):
+-        indices = np.asarray(raw_indices, dtype=np.int64)
+-        if (
+-            indices.ndim != 1
+-            or len(indices) == 0
+-            or len(np.unique(indices)) != len(indices)
+-            or np.any(indices < 0)
+-            or np.any(indices >= feature_count)
+-            or np.any(covered[indices])
+-        ):
+-            raise ValueError("语义组索引必须非空、唯一、互斥且不越界。")
+-        encoded[indices] = weight / len(indices)
+-        covered[indices] = True
+-    if not np.all(covered):
+-        raise ValueError("语义组必须完整覆盖全部编码维度。")
+-    encoded /= encoded.mean()
+-    return encoded
+-
+-
+-def streaming_mean_covariance(
+-    features: np.ndarray, *, batch_size: int
+-) -> tuple[np.ndarray, np.ndarray]:
+-    """以有界内存计算样本均值和无偏协方差。"""
+-    values = np.asarray(features)
+-    if (
+-        values.ndim != 2
+-        or len(values) < 2
+-        or values.shape[1] == 0
+-        or batch_size <= 0
+-    ):
+-        raise ValueError("协方差输入必须是至少两行的二维矩阵且批大小为正。")
+-    feature_sum = np.zeros(values.shape[1], dtype=np.float64)
+-    for start in range(0, len(values), batch_size):
+-        batch = np.asarray(values[start : start + batch_size], dtype=np.float64)
+-        if not np.isfinite(batch).all():
+-            raise ValueError("协方差输入必须有限。")
+-        feature_sum += batch.sum(axis=0)
+-    mean = feature_sum / len(values)
+-    scatter = np.zeros((values.shape[1], values.shape[1]), dtype=np.float64)
+-    for start in range(0, len(values), batch_size):
+-        centered = np.asarray(values[start : start + batch_size], dtype=np.float64) - mean
+-        scatter += centered.T @ centered
+-    covariance = scatter / (len(values) - 1)
+-    covariance = (covariance + covariance.T) / 2.0
+-    return mean, covariance
+-
+-
+-def fit_weighted_linear_subspace(
+-    mean: np.ndarray,
+-    covariance: np.ndarray,
+-    train_weights: np.ndarray,
+-    *,
+-    rank: int,
+-) -> LinearSubspace:
+-    """求解加权线性AE的PCA闭式主子空间。"""
+-    center = np.asarray(mean, dtype=np.float64)
+-    covariance = np.asarray(covariance, dtype=np.float64)
+-    weights = np.asarray(train_weights, dtype=np.float64)
+-    feature_count = len(center)
+-    if (
+-        center.ndim != 1
+-        or covariance.shape != (feature_count, feature_count)
+-        or weights.shape != (feature_count,)
+-        or not np.isfinite(center).all()
+-        or not np.isfinite(covariance).all()
+-        or not np.isfinite(weights).all()
+-        or np.any(weights <= 0)
+-        or not 0 < rank <= feature_count
+-    ):
+-        raise ValueError("线性子空间输入、权重或秩无效。")
+-    root = np.sqrt(weights)
+-    weighted_covariance = root[:, None] * covariance * root[None, :]
+-    first = feature_count - rank
+-    eigenvalues, components = eigh(
+-        weighted_covariance,
+-        subset_by_index=(first, feature_count - 1),
+-        driver="evr",
+-        check_finite=False,
+-    )
+-    order = np.argsort(eigenvalues)[::-1]
+-    eigenvalues = np.maximum(eigenvalues[order], 0.0)
+-    components = components[:, order]
+-    return LinearSubspace(
+-        mean=center,
+-        train_weights=weights,
+-        components=components,
+-        eigenvalues=eigenvalues,
+-        total_weighted_variance=float(np.trace(weighted_covariance)),
+-    )
+-
+-
+-def reconstruction_scores(
+-    subspace: LinearSubspace,
+-    features: np.ndarray,
+-    score_weights: np.ndarray,
+-    *,
+-    batch_size: int,
+-) -> np.ndarray:
+-    """把训练子空间映回原坐标后，按指定评分权重计算平均平方残差。"""
+-    values = np.asarray(features)
+-    weights = np.asarray(score_weights, dtype=np.float64)
+-    feature_count = len(subspace.mean)
+-    if (
+-        values.ndim != 2
+-        or values.shape[1] != feature_count
+-        or weights.shape != (feature_count,)
+-        or not np.isfinite(weights).all()
+-        or np.any(weights <= 0)
+-        or batch_size <= 0
+-    ):
+-        raise ValueError("重构评分输入、评分权重或批大小无效。")
+-    root = np.sqrt(subspace.train_weights)
+-    scores = np.empty(len(values), dtype=np.float64)
+-    for start in range(0, len(values), batch_size):
+-        stop = min(start + batch_size, len(values))
+-        centered = np.asarray(values[start:stop], dtype=np.float64) - subspace.mean
+-        if not np.isfinite(centered).all():
+-            raise ValueError("重构评分输入必须有限。")
+-        transformed = centered * root
+-        projected = (transformed @ subspace.components) @ subspace.components.T
+-        residual = centered - projected / root
+-        scores[start:stop] = np.mean(np.square(residual) * weights, axis=1)
+-    return scores
+-
+-
+-def hard_support_indices(
+-    semantic_weights: np.ndarray,
+-    group_indices: tuple[np.ndarray, ...],
+-    *,
+-    fraction: float,
+-) -> np.ndarray:
+-    values = np.asarray(semantic_weights, dtype=np.float64)
+-    if (
+-        values.ndim != 1
+-        or len(values) != len(group_indices)
+-        or not np.isfinite(values).all()
+-        or not 0 < fraction <= 1
+-    ):
+-        raise ValueError("硬支持权重或比例无效。")
+-    count = max(1, int(np.ceil(len(values) * fraction)))
+-    selected_groups = np.argsort(-values, kind="stable")[:count]
+-    return np.asarray(
+-        sorted(int(index) for group in selected_groups for index in group_indices[group]),
+-        dtype=np.int64,
+-    )
+-
+-
+-def factorial_effects(macros: dict[str, float]) -> dict[str, float]:
+-    required = {"u_u", "w_u", "u_w", "w_w"}
+-    if set(macros) != required or not np.isfinite(list(macros.values())).all():
+-        raise ValueError(f"因子分解必须精确包含：{sorted(required)}")
+-    return {
+-        "capacity": macros["w_u"] - macros["u_u"],
+-        "scoring": macros["u_w"] - macros["u_u"],
+-        "interaction": (
+-            macros["w_w"] - macros["w_u"] - macros["u_w"] + macros["u_u"]
+-        ),
+-        "combined": macros["w_w"] - macros["u_u"],
+-    }
+-
+-
+-def permutation_p_value(observed: float, permuted: np.ndarray) -> float:
+-    values = np.asarray(permuted, dtype=np.float64)
+-    if values.ndim != 1 or len(values) == 0 or not np.isfinite(values).all():
+-        raise ValueError("置换效应必须是一维、非空且有限。")
+-    return float((1 + np.sum(values >= observed)) / (len(values) + 1))
+diff --git a/tests/test_confirmation_ambiguity_capacity.py b/tests/test_confirmation_ambiguity_capacity.py
+deleted file mode 100644
+index be4e88c..0000000
+--- a/tests/test_confirmation_ambiguity_capacity.py
++++ /dev/null
+@@ -1,67 +0,0 @@
+-import json
+-import zipfile
+-from pathlib import Path
+-
+-import pandas as pd
+-
+-from fiwae.confirmation_ambiguity_capacity import audit_dataset_ambiguity_capacity
+-from fiwae.confirmation_pattern_capacity import _replay_role_csv_float_roundtrip
+-from fiwae.dataset_integrity import row_signatures
+-from fiwae.provenance import sha256
+-
+-
+-def test_ambiguity_capacity_separates_binary_and_attack_conflicts(tmp_path: Path) -> None:
+-    raw = pd.DataFrame(
+-        {
+-            "x": [0.0, 1.0, 2.0, 2.0, 3.0, 3.0, 4.0],
+-            "Label": [0, 1, 1, 1, 0, 1, 1],
+-            "Attack": ["Benign", "A", "A", "B", "Benign", "A", "A"],
+-        }
+-    )
+-    csv = tmp_path / "raw.csv"
+-    raw.to_csv(csv, index=False)
+-    archive = tmp_path / "raw.zip"
+-    with zipfile.ZipFile(archive, "w") as handle:
+-        handle.write(csv, "raw.csv")
+-    parsed = pd.read_csv(csv, dtype={"x": "float64"})
+-    role = _replay_role_csv_float_roundtrip(parsed, {"x": "float64"})
+-    signatures = row_signatures(role, ["x"])
+-    grouped = tmp_path / "demo_grouped_roles.csv.gz"
+-    pd.DataFrame(
+-        {
+-            "source_row_index": [0],
+-            "pattern_signature": [f"{int(signatures[0]):016x}"],
+-            "Attack": ["Benign"],
+-        }
+-    ).to_csv(grouped, index=False, compression="gzip")
+-    grouping = tmp_path / "demo_grouping.json"
+-    grouping.write_text(
+-        json.dumps(
+-            {
+-                "signature_columns": ["x"],
+-                "unique_pattern_count": 1,
+-                "output_sha256": sha256(grouped),
+-            }
+-        ),
+-        encoding="utf-8",
+-    )
+-    report = audit_dataset_ambiguity_capacity(
+-        {
+-            "dataset_id": "demo",
+-            "archive": str(archive),
+-            "member": "raw.csv",
+-            "archive_sha256": sha256(archive),
+-            "row_count": len(raw),
+-            "observed_dtypes": {"x": ["float64"]},
+-        },
+-        grouped,
+-        grouping,
+-        chunk_size=3,
+-        pattern_cap_per_attack=20,
+-    )
+-    by_attack = {item["attack"]: item for item in report["attack_capacity"]}
+-    assert by_attack["A"]["audited_distinct_patterns"] == 4
+-    assert by_attack["A"]["binary_label_unambiguous_patterns"] == 3
+-    assert by_attack["A"]["attack_category_unambiguous_patterns"] == 2
+-    assert by_attack["A"]["cross_binary_label_conflict_patterns"] == 1
+-    assert by_attack["A"]["same_binary_label_cross_attack_conflict_patterns"] == 1
+diff --git a/tests/test_confirmation_artifacts.py b/tests/test_confirmation_artifacts.py
+deleted file mode 100644
+index 0831781..0000000
+--- a/tests/test_confirmation_artifacts.py
++++ /dev/null
+@@ -1,106 +0,0 @@
+-import json
+-from pathlib import Path
+-
+-import joblib
+-import numpy as np
+-import pytest
+-import torch
+-
+-from fiwae.confirmation_artifacts import (
+-    ConfirmationArtifactConfig,
+-    build_confirmation_artifact_manifest,
+-    verify_manifest_artifacts,
+-)
+-from fiwae.model import Autoencoder
+-from fiwae.provenance import sha256
+-
+-
+-def _write_checkpoint(path: Path, method: str, seed: int) -> None:
+-    indices = np.array([0, 2], dtype=np.int64)
+-    input_dim = 2 if method == "hard_selection_ae" else 3
+-    model = Autoencoder(input_dim, (2, 1))
+-    checkpoint: dict[str, object] = {
+-        "state_dict": model.state_dict(),
+-        "input_dim": input_dim,
+-        "hidden_dims": [2, 1],
+-        "seed": seed,
+-    }
+-    if method == "gc_fiw":
+-        checkpoint["weights"] = np.array([0.5, 1.0, 1.5], dtype=np.float64)
+-    if method == "hard_selection_ae":
+-        checkpoint["selected_indices"] = indices
+-    torch.save(checkpoint, path)
+-
+-
+-def _build_fixture(tmp_path: Path) -> ConfirmationArtifactConfig:
+-    arrays = tmp_path / "arrays"
+-    dataset = arrays / "demo"
+-    dataset.mkdir(parents=True)
+-    metadata = {
+-        "fit_role": "ae_train",
+-        "retained_dimension_count": 3,
+-    }
+-    (dataset / "metadata.json").write_text(json.dumps(metadata), encoding="utf-8")
+-    np.save(dataset / "encoded_keep_mask.npy", np.ones(3, dtype=bool))
+-    joblib.dump({"fitted": True}, dataset / "preprocessor.joblib")
+-    (dataset / "resolved_preprocessing.toml").write_text("version = 1\n")
+-    metadata_hash = sha256(dataset / "metadata.json")
+-
+-    roots = {
+-        "ordinary_ae": tmp_path / "ordinary",
+-        "gc_fiw": tmp_path / "gc",
+-        "hard_selection_ae": tmp_path / "hard",
+-    }
+-    seed = 7
+-    for method, root in roots.items():
+-        run = root / "demo" / f"seed_{seed}"
+-        run.mkdir(parents=True)
+-        _write_checkpoint(run / "model.pt", method, seed)
+-        input_dim = 2 if method == "hard_selection_ae" else 3
+-        metrics: dict[str, object] = {
+-            "dataset_id": "demo",
+-            "seed": seed,
+-            "preprocessing_metadata_sha256": metadata_hash,
+-            "model": {"input_dim": input_dim, "hidden_dims": [2, 1]},
+-            "thresholds": {"fixed_fpr_1pct": 0.2, "fixed_fpr_5pct": 0.1},
+-        }
+-        if method == "gc_fiw":
+-            metrics["selected_strength"] = 0.5
+-        if method == "hard_selection_ae":
+-            metrics["selected_retention_fraction"] = 0.5
+-            metrics["selected_encoded_indices"] = [0, 2]
+-        (run / "metrics.json").write_text(json.dumps(metrics), encoding="utf-8")
+-        (run / "resolved_config.toml").write_text("version = 1\n")
+-        auxiliary = {
+-            "ordinary_ae": "scores.npz",
+-            "gc_fiw": "weights_and_scores.npz",
+-            "hard_selection_ae": "selection_and_scores.npz",
+-        }[method]
+-        (run / auxiliary).write_bytes(b"frozen-but-not-loaded")
+-    return ConfirmationArtifactConfig(
+-        arrays_root=arrays,
+-        output_path=tmp_path / "manifest.json",
+-        datasets=("demo",),
+-        seeds=(seed,),
+-        method_roots=roots,
+-    )
+-
+-
+-def test_build_and_verify_confirmation_artifact_manifest(tmp_path: Path) -> None:
+-    config = _build_fixture(tmp_path)
+-    manifest = build_confirmation_artifact_manifest(config, project_root=tmp_path)
+-
+-    assert manifest["confirmation_data_loaded"] is False
+-    assert manifest["per_sample_model_scores_loaded"] is False
+-    assert len(manifest["datasets"][0]["models"]) == 3
+-    verify_manifest_artifacts(manifest)
+-
+-
+-def test_manifest_verification_rejects_mutated_checkpoint(tmp_path: Path) -> None:
+-    config = _build_fixture(tmp_path)
+-    manifest = build_confirmation_artifact_manifest(config, project_root=tmp_path)
+-    checkpoint = Path(manifest["datasets"][0]["models"][0]["checkpoint"]["path"])
+-    checkpoint.write_bytes(b"mutated")
+-
+-    with pytest.raises(ValueError, match="哈希不一致"):
+-        verify_manifest_artifacts(manifest)
+diff --git a/tests/test_confirmation_family_closure_capacity.py b/tests/test_confirmation_family_closure_capacity.py
+deleted file mode 100644
+index b628766..0000000
+--- a/tests/test_confirmation_family_closure_capacity.py
++++ /dev/null
+@@ -1,73 +0,0 @@
+-import json
+-import zipfile
+-from pathlib import Path
+-
+-import pandas as pd
+-
+-from fiwae.confirmation_family_closure_capacity import (
+-    audit_dataset_family_closure_capacity,
+-)
+-from fiwae.confirmation_pattern_capacity import _replay_role_csv_float_roundtrip
+-from fiwae.dataset_integrity import row_signatures
+-from fiwae.provenance import sha256
+-
+-
+-def test_family_closure_accepts_internal_aliases_and_rejects_outside_family(
+-    tmp_path: Path,
+-) -> None:
+-    raw = pd.DataFrame(
+-        {
+-            "x": [0.0, 1.0, 2.0, 2.0, 3.0, 3.0, 4.0, 5.0],
+-            "Label": [0, 0, 1, 1, 1, 1, 1, 1],
+-            "Attack": ["Benign", "Benign", "A1", "A2", "A1", "C", "A2", "C"],
+-        }
+-    )
+-    csv = tmp_path / "raw.csv"
+-    raw.to_csv(csv, index=False)
+-    archive = tmp_path / "raw.zip"
+-    with zipfile.ZipFile(archive, "w") as handle:
+-        handle.write(csv, "raw.csv")
+-    parsed = pd.read_csv(csv, dtype={"x": "float64"})
+-    role = _replay_role_csv_float_roundtrip(parsed, {"x": "float64"})
+-    signatures = row_signatures(role, ["x"])
+-    grouped = tmp_path / "demo_grouped_roles.csv.gz"
+-    pd.DataFrame(
+-        {
+-            "source_row_index": [0],
+-            "pattern_signature": [f"{int(signatures[0]):016x}"],
+-            "Attack": ["Benign"],
+-        }
+-    ).to_csv(grouped, index=False, compression="gzip")
+-    grouping = tmp_path / "demo_grouping.json"
+-    grouping.write_text(
+-        json.dumps(
+-            {
+-                "signature_columns": ["x"],
+-                "unique_pattern_count": 1,
+-                "output_sha256": sha256(grouped),
+-            }
+-        ),
+-        encoding="utf-8",
+-    )
+-    result = audit_dataset_family_closure_capacity(
+-        {
+-            "dataset_id": "demo",
+-            "archive": str(archive),
+-            "member": "raw.csv",
+-            "archive_sha256": sha256(archive),
+-            "row_count": len(raw),
+-            "observed_dtypes": {"x": ["float64"]},
+-        },
+-        grouped,
+-        grouping,
+-        mapping={"Benign": ("Benign",), "Web": ("A1", "A2"), "Other": ("C",)},
+-        chunk_size=3,
+-        pattern_cap_per_family=20,
+-    )
+-
+-    by_family = {item["family"]: item for item in result["family_capacity"]}
+-    assert by_family["Web"]["audited_distinct_patterns"] == 3
+-    assert by_family["Web"]["binary_label_unambiguous_patterns"] == 3
+-    assert by_family["Web"]["family_closed_patterns"] == 2
+-    assert by_family["Web"]["outside_family_attack_conflict_patterns"] == 1
+-    assert by_family["Other"]["family_closed_patterns"] == 1
+diff --git a/tests/test_confirmation_generation.py b/tests/test_confirmation_generation.py
+deleted file mode 100644
+index 5426587..0000000
+--- a/tests/test_confirmation_generation.py
++++ /dev/null
+@@ -1,163 +0,0 @@
+-import json
+-import zipfile
+-from pathlib import Path
+-
+-import pandas as pd
+-
+-from fiwae.confirmation_generation import (
+-    materialize_confirmation_selection,
+-    select_confirmation_sources,
+-)
+-from fiwae.confirmation_pattern_capacity import _replay_role_csv_float_roundtrip
+-from fiwae.dataset_integrity import row_signatures
+-from fiwae.provenance import sha256
+-
+-
+-def _fixture(tmp_path: Path) -> tuple[dict[str, object], Path, Path]:
+-    raw = pd.DataFrame(
+-        {
+-            "x": [1.0, 1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0],
+-            "y": list(range(11)),
+-            "Label": [0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1],
+-            "Attack": ["Benign"] * 5 + ["A"] * 3 + ["B"] * 3,
+-        }
+-    )
+-    csv = tmp_path / "raw.csv"
+-    raw.to_csv(csv, index=False, float_format="%.15g")
+-    archive = tmp_path / "raw.zip"
+-    with zipfile.ZipFile(archive, "w") as handle:
+-        handle.write(csv, arcname="raw.csv")
+-
+-    parsed = pd.read_csv(csv, dtype={"x": "float64", "y": "int64"})
+-    role_view = _replay_role_csv_float_roundtrip(
+-        parsed, {"x": "float64", "y": "int64"}
+-    )
+-    signatures = row_signatures(role_view, ["x", "y"])
+-    grouped = tmp_path / "demo_grouped_roles.csv.gz"
+-    pd.DataFrame(
+-        {
+-            "source_row_index": [0],
+-            "pattern_signature": [f"{int(signatures[0]):016x}"],
+-            "Attack": ["Benign"],
+-        }
+-    ).to_csv(grouped, index=False, compression="gzip")
+-    grouping = tmp_path / "demo_grouping.json"
+-    grouping.write_text(
+-        json.dumps(
+-            {
+-                "signature_columns": ["x", "y"],
+-                "unique_pattern_count": 1,
+-                "output_sha256": sha256(grouped),
+-            }
+-        ),
+-        encoding="utf-8",
+-    )
+-    report: dict[str, object] = {
+-        "dataset_id": "demo",
+-        "archive": str(archive),
+-        "member": "raw.csv",
+-        "archive_sha256": sha256(archive),
+-        "row_count": len(raw),
+-        "observed_dtypes": {"x": ["float64"], "y": ["int64"]},
+-    }
+-    return report, grouped, grouping
+-
+-
+-def test_stream_selection_and_materialization_are_guarded(tmp_path: Path) -> None:
+-    report, grouped, grouping = _fixture(tmp_path)
+-    selection, manifest = select_confirmation_sources(
+-        report,
+-        grouped,
+-        grouping,
+-        quotas={"Benign": 2, "A": 2, "B": 2},
+-        seed=17,
+-        chunk_size=4,
+-        reserve_multiplier=2,
+-    )
+-
+-    assert manifest["confirmation_data_materialized"] is False
+-    assert 0 not in selection["source_row_index"].tolist()
+-    assert selection["pattern_signature"].is_unique
+-    output = tmp_path / "confirmation.csv.gz"
+-    materialized = materialize_confirmation_selection(
+-        report, grouping, selection, output, chunk_size=3
+-    )
+-    frame = pd.read_csv(output)
+-    assert materialized["rows"] == 6
+-    assert frame["source_row_index"].tolist() == selection["source_row_index"].tolist()
+-    assert frame["pattern_signature"].tolist() == selection["pattern_signature"].tolist()
+-    assert frame["RawAttack"].tolist() == frame["Attack"].tolist()
+-
+-
+-def test_stream_selection_accepts_raw_labels_inside_one_semantic_family(tmp_path: Path) -> None:
+-    raw = pd.DataFrame(
+-        {
+-            "x": [0.0, 1.0, 2.0, 2.0, 3.0],
+-            "y": [0, 1, 2, 2, 3],
+-            "Label": [0, 0, 1, 1, 1],
+-            "Attack": ["Benign", "Benign", "A1", "A2", "A1"],
+-        }
+-    )
+-    csv = tmp_path / "semantic.csv"
+-    raw.to_csv(csv, index=False, float_format="%.15g")
+-    archive = tmp_path / "semantic.zip"
+-    with zipfile.ZipFile(archive, "w") as handle:
+-        handle.write(csv, arcname="semantic.csv")
+-    parsed = pd.read_csv(csv, dtype={"x": "float64", "y": "int64"})
+-    signatures = row_signatures(
+-        _replay_role_csv_float_roundtrip(parsed, {"x": "float64", "y": "int64"}),
+-        ["x", "y"],
+-    )
+-    grouped = tmp_path / "semantic_grouped_roles.csv.gz"
+-    pd.DataFrame(
+-        {
+-            "source_row_index": [0],
+-            "pattern_signature": [f"{int(signatures[0]):016x}"],
+-            "Attack": ["Benign"],
+-        }
+-    ).to_csv(grouped, index=False, compression="gzip")
+-    grouping = tmp_path / "semantic_grouping.json"
+-    grouping.write_text(
+-        json.dumps(
+-            {
+-                "signature_columns": ["x", "y"],
+-                "unique_pattern_count": 1,
+-                "output_sha256": sha256(grouped),
+-            }
+-        ),
+-        encoding="utf-8",
+-    )
+-    report = {
+-        "dataset_id": "semantic-demo",
+-        "archive": str(archive),
+-        "member": "semantic.csv",
+-        "archive_sha256": sha256(archive),
+-        "row_count": len(raw),
+-        "observed_dtypes": {"x": ["float64"], "y": ["int64"]},
+-    }
+-    mapping = {"Benign": ("Benign",), "Web application": ("A1", "A2")}
+-    selection, _ = select_confirmation_sources(
+-        report,
+-        grouped,
+-        grouping,
+-        quotas={"Benign": 1, "Web application": 2},
+-        seed=17,
+-        chunk_size=2,
+-        reserve_multiplier=2,
+-        source_attacks_by_family=mapping,
+-        candidate_limit_overrides={"Web application": 20},
+-    )
+-
+-    assert set(selection["Attack"]) == {"Benign", "Web application"}
+-    assert f"{int(signatures[2]):016x}" in selection["pattern_signature"].tolist()
+-    output = tmp_path / "semantic_confirmation.csv.gz"
+-    materialize_confirmation_selection(
+-        report,
+-        grouping,
+-        selection,
+-        output,
+-        chunk_size=2,
+-        source_attacks_by_family=mapping,
+-    )
+-    frame = pd.read_csv(output)
+-    assert set(frame.loc[frame["Attack"] == "Web application", "RawAttack"]) == {"A1"}
+diff --git a/tests/test_confirmation_guardrails.py b/tests/test_confirmation_guardrails.py
+deleted file mode 100644
+index b1c8264..0000000
+--- a/tests/test_confirmation_guardrails.py
++++ /dev/null
+@@ -1,160 +0,0 @@
+-from pathlib import Path
+-
+-import joblib
+-import numpy as np
+-import pandas as pd
+-import pytest
+-import torch
+-
+-from fiwae.confirmation_guardrails import (
+-    deterministic_pattern_sample,
+-    score_frozen_checkpoint,
+-    transform_confirmation_features,
+-    validate_confirmation_frame,
+-)
+-from fiwae.model import Autoencoder
+-
+-
+-class TransformOnlyPreprocessor:
+-    def transform(self, frame: pd.DataFrame) -> np.ndarray:
+-        return frame[["x", "y"]].to_numpy(dtype=np.float64)
+-
+-    def fit(self, *_args: object, **_kwargs: object) -> None:
+-        raise AssertionError("确认入口禁止调用fit。")
+-
+-
+-def _candidate_frame() -> pd.DataFrame:
+-    return pd.DataFrame(
+-        {
+-            "source_row_index": range(10),
+-            "pattern_signature": [f"{value:016x}" for value in [1, 1, 2, 3, 4, 5, 6, 7, 8, 9]],
+-            "Label": [0, 0, 0, 0, 1, 1, 1, 1, 1, 1],
+-            "Attack": ["Benign"] * 4 + ["A"] * 3 + ["B"] * 3,
+-            "x": np.arange(10, dtype=float),
+-            "y": np.arange(10, dtype=float) + 1,
+-        }
+-    )
+-
+-
+-def test_deterministic_pattern_sample_enforces_all_guards() -> None:
+-    frame = _candidate_frame()
+-    first = deterministic_pattern_sample(
+-        frame,
+-        old_source_rows=np.array([2]),
+-        old_pattern_signatures=np.array([3], dtype=np.uint64),
+-        quotas={"Benign": 1, "A": 2, "B": 2},
+-        seed=17,
+-        dataset_id="demo",
+-    )
+-    second = deterministic_pattern_sample(
+-        frame,
+-        old_source_rows=np.array([2]),
+-        old_pattern_signatures=np.array([3], dtype=np.uint64),
+-        quotas={"Benign": 1, "A": 2, "B": 2},
+-        seed=17,
+-        dataset_id="demo",
+-    )
+-
+-    pd.testing.assert_frame_equal(first, second)
+-    assert first["source_row_index"].is_unique
+-    assert first["pattern_signature"].is_unique
+-    assert 2 not in first["source_row_index"].tolist()
+-    assert "0000000000000003" not in first["pattern_signature"].tolist()
+-
+-
+-def test_confirmation_validation_rejects_old_pattern() -> None:
+-    frame = _candidate_frame().iloc[[4]].copy()
+-    with pytest.raises(ValueError, match="旧角色特征模式"):
+-        validate_confirmation_frame(
+-            frame,
+-            old_source_rows=np.array([], dtype=np.int64),
+-            old_pattern_signatures=np.array([4], dtype=np.uint64),
+-            quotas={"A": 1},
+-        )
+-
+-
+-def test_confirmation_validation_enforces_raw_attack_family_mapping() -> None:
+-    frame = _candidate_frame().iloc[[4]].copy()
+-    frame["Attack"] = "Web application"
+-    frame["RawAttack"] = "A"
+-    validate_confirmation_frame(
+-        frame,
+-        old_source_rows=np.array([], dtype=np.int64),
+-        old_pattern_signatures=np.array([], dtype=np.uint64),
+-        quotas={"Web application": 1},
+-        source_attacks_by_family={"Web application": ("A", "B")},
+-    )
+-    frame["RawAttack"] = "C"
+-    with pytest.raises(ValueError, match="不属于冻结语义家族"):
+-        validate_confirmation_frame(
+-            frame,
+-            old_source_rows=np.array([], dtype=np.int64),
+-            old_pattern_signatures=np.array([], dtype=np.uint64),
+-            quotas={"Web application": 1},
+-            source_attacks_by_family={"Web application": ("A", "B")},
+-        )
+-
+-
+-def test_transform_uses_transform_only_and_keep_mask(tmp_path: Path) -> None:
+-    preprocessor = tmp_path / "preprocessor.joblib"
+-    joblib.dump(TransformOnlyPreprocessor(), preprocessor)
+-    keep = tmp_path / "keep.npy"
+-    np.save(keep, np.array([True, False]))
+-    config = tmp_path / "preprocessing.toml"
+-    config.write_text(
+-        """version = 1
+-output_dtype = "float32"
+-remove_constant_dimensions = true
+-exclude_columns = ["source_row_index", "pattern_signature", "Label", "Attack"]
+-categorical_columns = []
+-bitmask_columns = []
+-roles = ["ae_train"]
+-""",
+-        encoding="utf-8",
+-    )
+-
+-    frame = _candidate_frame().iloc[:2].copy()
+-    frame["RawAttack"] = frame["Attack"]
+-    transformed = transform_confirmation_features(
+-        frame,
+-        preprocessor_path=preprocessor,
+-        keep_mask_path=keep,
+-        preprocessing_config_path=config,
+-    )
+-
+-    assert transformed.dtype == np.float32
+-    assert transformed.shape == (2, 1)
+-
+-
+-def _zero_checkpoint(path: Path, method: str) -> None:
+-    selected = np.array([0, 2], dtype=np.int64)
+-    input_dim = 2 if method == "hard_selection_ae" else 3
+-    model = Autoencoder(input_dim, (2, 1))
+-    for parameter in model.parameters():
+-        parameter.data.zero_()
+-    checkpoint: dict[str, object] = {
+-        "state_dict": model.state_dict(),
+-        "input_dim": input_dim,
+-        "hidden_dims": [2, 1],
+-        "seed": 7,
+-    }
+-    if method == "gc_fiw":
+-        checkpoint["weights"] = np.array([0.5, 1.0, 1.5], dtype=np.float64)
+-    if method == "hard_selection_ae":
+-        checkpoint["selected_indices"] = selected
+-    torch.save(checkpoint, path)
+-
+-
+-def test_frozen_scoring_reproduces_three_score_definitions(tmp_path: Path) -> None:
+-    features = np.array([[1.0, 2.0, 3.0]], dtype=np.float32)
+-    results = {}
+-    for method in ("ordinary_ae", "gc_fiw", "hard_selection_ae"):
+-        checkpoint = tmp_path / f"{method}.pt"
+-        _zero_checkpoint(checkpoint, method)
+-        results[method] = score_frozen_checkpoint(
+-            features, checkpoint_path=checkpoint, method=method, batch_size=1
+-        )[0]
+-
+-    assert results["ordinary_ae"] == pytest.approx((1 + 4 + 9) / 3)
+-    assert results["gc_fiw"] == pytest.approx((0.5 + 4 + 13.5) / 3)
+-    assert results["hard_selection_ae"] == pytest.approx((1 + 9) / 2)
+diff --git a/tests/test_confirmation_pattern_capacity.py b/tests/test_confirmation_pattern_capacity.py
+deleted file mode 100644
+index 914b33b..0000000
+--- a/tests/test_confirmation_pattern_capacity.py
++++ /dev/null
+@@ -1,127 +0,0 @@
+-import json
+-import zipfile
+-from pathlib import Path
+-
+-import pandas as pd
+-import pytest
+-
+-from fiwae.confirmation_pattern_capacity import (
+-    audit_dataset_pattern_capacity,
+-    render_markdown,
+-)
+-from fiwae.dataset_integrity import row_signatures
+-from fiwae.provenance import sha256
+-
+-
+-def _build_fixture(tmp_path: Path) -> tuple[dict[str, object], Path, Path]:
+-    raw = pd.DataFrame(
+-        {
+-            "x": [
+-                5.754037860253813e301,
+-                5.754037860253813e301,
+-                2.0,
+-                3.0,
+-                3.0,
+-                4.0,
+-                4.0,
+-                5.5,
+-            ],
+-            "y": [10, 10, 20, 30, 30, 40, 40, 50],
+-            "Label": [0, 0, 0, 1, 1, 1, 1, 1],
+-            "Attack": [
+-                "Benign",
+-                "Benign",
+-                "Benign",
+-                "Rare",
+-                "Rare",
+-                "Rare",
+-                "Rare",
+-                "Rare",
+-            ],
+-        }
+-    )
+-    csv_path = tmp_path / "raw.csv"
+-    # 前两个分块的 x 看起来像整数，末块才出现小数；审计必须使用冻结类型，
+-    # 不能让分块类型推断改变同一旧行的模式签名。
+-    raw.to_csv(csv_path, index=False, float_format="%.15g")
+-    archive_path = tmp_path / "raw.zip"
+-    with zipfile.ZipFile(archive_path, "w") as archive:
+-        archive.write(csv_path, arcname="raw.csv")
+-
+-    parsed = pd.read_csv(csv_path, dtype={"x": "float64", "y": "int64"})
+-    parsed["x"] = pd.to_numeric(parsed["x"].astype(str)).astype("float64")
+-    signatures = row_signatures(parsed, ["x", "y"])
+-    grouped_path = tmp_path / "demo_grouped_roles.csv.gz"
+-    pd.DataFrame(
+-        {
+-            "source_row_index": [0, 3],
+-            "pattern_signature": [f"{int(signatures[i]):016x}" for i in (0, 3)],
+-            "Attack": ["Benign", "Rare"],
+-        }
+-    ).to_csv(grouped_path, index=False, compression="gzip")
+-    grouping_path = tmp_path / "demo_grouping.json"
+-    grouping_path.write_text(
+-        json.dumps(
+-            {
+-                "signature_columns": ["x", "y"],
+-                "unique_pattern_count": 2,
+-                "output_sha256": sha256(grouped_path),
+-            }
+-        ),
+-        encoding="utf-8",
+-    )
+-    source_report: dict[str, object] = {
+-        "dataset_id": "demo",
+-        "title": "Demo",
+-        "archive": str(archive_path),
+-        "member": "raw.csv",
+-        "archive_sha256": sha256(archive_path),
+-        "row_count": 8,
+-        "attack_counts": {"Benign": 3, "Rare": 5},
+-        "observed_dtypes": {"x": ["float64"], "y": ["int64"]},
+-    }
+-    return source_report, grouped_path, grouping_path
+-
+-
+-def test_pattern_capacity_excludes_used_rows_and_old_patterns(tmp_path: Path) -> None:
+-    source_report, grouped_path, grouping_path = _build_fixture(tmp_path)
+-
+-    report = audit_dataset_pattern_capacity(
+-        source_report,
+-        grouped_path,
+-        grouping_path,
+-        chunk_size=3,
+-        distinct_pattern_cap_per_attack=1,
+-        verify_archive=True,
+-    )
+-    by_attack = {item["attack"]: item for item in report["attack_capacity"]}
+-
+-    assert report["verified_used_signature_rows"] == 2
+-    assert report["canonical_signature_dtypes"] == {"x": "float64", "y": "int64"}
+-    assert by_attack["Benign"]["unused_rows_overlapping_old_patterns"] == 1
+-    assert by_attack["Benign"]["eligible_pattern_isolated_rows"] == 1
+-    assert by_attack["Benign"]["distinct_eligible_pattern_count_is_exact"] is True
+-    assert by_attack["Rare"]["unused_rows_overlapping_old_patterns"] == 1
+-    assert by_attack["Rare"]["eligible_pattern_isolated_rows"] == 3
+-    assert by_attack["Rare"]["distinct_pattern_count_display"] == ">=1"
+-    assert "未加载模型分数" in render_markdown({"datasets": [report]})
+-
+-
+-def test_pattern_capacity_fails_closed_on_signature_mismatch(tmp_path: Path) -> None:
+-    source_report, grouped_path, grouping_path = _build_fixture(tmp_path)
+-    grouped = pd.read_csv(grouped_path)
+-    grouped.loc[0, "pattern_signature"] = "0000000000000000"
+-    grouped.to_csv(grouped_path, index=False, compression="gzip")
+-    metadata = json.loads(grouping_path.read_text(encoding="utf-8"))
+-    metadata["output_sha256"] = sha256(grouped_path)
+-    grouping_path.write_text(json.dumps(metadata), encoding="utf-8")
+-
+-    with pytest.raises(ValueError, match="模式签名无法复现"):
+-        audit_dataset_pattern_capacity(
+-            source_report,
+-            grouped_path,
+-            grouping_path,
+-            chunk_size=4,
+-            distinct_pattern_cap_per_attack=10,
+-            verify_archive=False,
+-        )
+diff --git a/tests/test_confirmation_pipeline.py b/tests/test_confirmation_pipeline.py
+deleted file mode 100644
+index 6fcf8f6..0000000
+--- a/tests/test_confirmation_pipeline.py
++++ /dev/null
+@@ -1,127 +0,0 @@
+-from pathlib import Path
+-
+-import numpy as np
+-import pandas as pd
+-import pytest
+-
+-from fiwae.confirmation_pipeline import (
+-    FROZEN_ARTIFACT_MANIFEST_SHA256,
+-    FROZEN_CANDIDATE_LIMIT_OVERRIDES,
+-    FROZEN_FAMILIES,
+-    _mark_confirmation_data_materialized,
+-    _model_metrics,
+-    _paired_summary,
+-    _portable_string_array,
+-    load_confirmation_config,
+-)
+-
+-
+-def test_materialization_marker_overrides_selection_stage_flag() -> None:
+-    marked = _mark_confirmation_data_materialized(
+-        {"dataset_id": "demo", "confirmation_data_materialized": False}
+-    )
+-
+-    assert marked == {"dataset_id": "demo", "confirmation_data_materialized": True}
+-
+-
+-def test_score_string_arrays_do_not_require_pickle() -> None:
+-    values = _portable_string_array(pd.Series(["Web application", "ddos"]))
+-
+-    assert values.dtype.kind == "U"
+-
+-
+-def test_confirmation_config_is_bound_to_decision_and_quotas(tmp_path: Path) -> None:
+-    config = tmp_path / "confirmation.toml"
+-    cse_families = ",\n".join(
+-        "{ name = " + repr(name) + ", source_attacks = " + repr(list(attacks)) + " }"
+-        for name, attacks in FROZEN_FAMILIES["nf_cse_cic_ids2018_v2"]
+-    )
+-    ton_families = ",\n".join(
+-        "{ name = " + repr(name) + ", source_attacks = " + repr(list(attacks)) + " }"
+-        for name, attacks in FROZEN_FAMILIES["nf_ton_iot_v2"]
+-    )
+-    config.write_text(
+-        f"""version = 3
+-decision_id = "0063"
+-seed = 20260901
+-chunk_size = 250000
+-reserve_multiplier = 4
+-score_batch_size = 4096
+-[paths]
+-source_audit = "audit.json"
+-grouped_dir = "grouped"
+-artifact_manifest = "artifacts.json"
+-artifact_manifest_sha256 = "{FROZEN_ARTIFACT_MANIFEST_SHA256}"
+-confirmation_data_dir = "data"
+-confirmation_results_dir = "results"
+-[[datasets]]
+-id = "nf_cse_cic_ids2018_v2"
+-normal_quota = 20000
+-attack_quota = 200
+-candidate_limit_overrides = [{{ family = "Web application", limit = 20000 }}]
+-families = [{cse_families}]
+-[[datasets]]
+-id = "nf_ton_iot_v2"
+-normal_quota = 20000
+-attack_quota = 200
+-candidate_limit_overrides = []
+-families = [{ton_families}]
+-""",
+-        encoding="utf-8",
+-    )
+-
+-    loaded = load_confirmation_config(config)
+-
+-    assert loaded.decision_id == "0063"
+-    assert loaded.datasets[0].quotas["Benign"] == 20000
+-    assert loaded.datasets[0].quotas["Web application"] == 200
+-    assert loaded.datasets[0].source_attacks_by_family["Web application"] == (
+-        "Brute Force -Web",
+-        "Brute Force -XSS",
+-        "SQL Injection",
+-    )
+-    assert loaded.datasets[0].candidate_limits == FROZEN_CANDIDATE_LIMIT_OVERRIDES[
+-        "nf_cse_cic_ids2018_v2"
+-    ]
+-
+-
+-def _report(method: str, seed: int, recall: float, fpr: float) -> dict[str, object]:
+-    return {
+-        "method": method,
+-        "seed": seed,
+-        "metrics": {
+-            "threshold_metrics": {
+-                "fixed_fpr_1pct": {"recall": recall, "false_positive_rate": fpr}
+-            },
+-            "family_macro_recall": recall - 0.1,
+-            "worst_family_recall": recall - 0.2,
+-            "standardized_pauc_0_01": recall + 0.05,
+-        },
+-    }
+-
+-
+-def test_confirmation_metrics_and_paired_summary() -> None:
+-    labels = np.array([0, 0, 1, 1])
+-    attacks = np.array(["Benign", "Benign", "A", "B"])
+-    scores = np.array([0.1, 0.2, 0.8, 0.9])
+-    metrics = _model_metrics(
+-        labels,
+-        attacks,
+-        scores,
+-        {"fixed_fpr_1pct": 0.5, "fixed_fpr_5pct": 0.4},
+-    )
+-    assert metrics["family_macro_recall"] == 1.0
+-    assert metrics["worst_family_recall"] == 1.0
+-
+-    reports = []
+-    for seed in (1, 2):
+-        reports.extend(
+-            [
+-                _report("ordinary_ae", seed, 0.4, 0.01),
+-                _report("gc_fiw", seed, 0.5, 0.012),
+-                _report("hard_selection_ae", seed, 0.6, 0.009),
+-            ]
+-        )
+-    paired = _paired_summary(reports)
+-    assert paired["gc_fiw"]["recall"]["mean_difference"] == pytest.approx(0.1)
+-    assert paired["hard_selection_ae"]["recall"]["fiw_wins"] == 2
+diff --git a/tests/test_feature_importance.py b/tests/test_feature_importance.py
+index 99d9a0c..33d4166 100644
+--- a/tests/test_feature_importance.py
++++ b/tests/test_feature_importance.py
+@@ -1,5 +1,4 @@
+ import numpy as np
+-import pytest
+ 
+ from fiwae.feature_importance import (
+     _semantic_weights,
+@@ -84,30 +83,3 @@ def test_top_feature_selection_preserves_group_dimensions() -> None:
+     )
+ 
+     assert np.array_equal(selected, np.array([1, 2, 3]))
+-
+-
+-@pytest.mark.parametrize("width", [1, 4, 8])
+-@pytest.mark.parametrize("strength", [0.0, 0.25, 0.5, 1.0])
+-def test_mixed_group_share_keeps_ordinary_mse_width_term(width, strength) -> None:
+-    """核验论文公式，不更改既有权重实现或拟合任何模型。"""
+-    groups = {"single": [0], "expanded": list(range(1, width + 1))}
+-    importance = np.array([0.5] + [0.5 / width] * width)
+-    encoded, semantic = _semantic_weights(importance, groups)
+-    mixed = blend_with_uniform(encoded, strength)
+-    share = mixed[1:].sum() / mixed.sum()
+-    expected = (1 - strength) * width / (width + 1)
+-    expected += strength * semantic["expanded"] / sum(semantic.values())
+-    assert share == pytest.approx(expected, abs=1e-7)
+-
+-
+-def test_fixed_semantic_weights_do_not_imply_mixed_encoding_invariance() -> None:
+-    shares = []
+-    for width in (4, 8):
+-        weights, _ = _semantic_weights(
+-            np.array([0.5] + [0.5 / width] * width),
+-            {"single": [0], "expanded": list(range(1, width + 1))},
+-        )
+-        mixed = blend_with_uniform(weights, 0.5)
+-        shares.append(float(mixed[1:].sum() / mixed.sum()))
+-    assert shares == pytest.approx([0.65, 25 / 36], abs=1e-7)
+-    assert shares[1] > shares[0]
+diff --git a/tests/test_jisa_revision.py b/tests/test_jisa_revision.py
+deleted file mode 100644
+index ad4f7f6..0000000
+--- a/tests/test_jisa_revision.py
++++ /dev/null
+@@ -1,74 +0,0 @@
+-"""稿件一致性检查；不拟合模型、不重算实验评分。"""
+-
+-import json
+-import re
+-import subprocess
+-import sys
+-from pathlib import Path
+-
+-ROOT = Path(__file__).resolve().parents[1]
+-MANUSCRIPT = ROOT / "manuscript_jisa"
+-
+-
+-def test_abstract_and_highlights_match_limits_and_source():
+-    main = (MANUSCRIPT / "main.tex").read_text()
+-    abstract = re.search(r"\\begin\{abstract\}\s*(.*?)\s*\\end\{abstract\}", main, re.S)[1]
+-    plain = (MANUSCRIPT / "abstract.txt").read_text().strip()
+-    assert abstract.replace(r"\%", "%") == plain
+-    assert len(plain.split()) <= 250
+-    highlights = (MANUSCRIPT / "highlights.txt").read_text().splitlines()
+-    assert 3 <= len(highlights) <= 5
+-    assert all(len(line.removeprefix("- ")) <= 85 for line in highlights)
+-
+-
+-def test_ai_statement_and_figures_are_synchronized():
+-    main = (MANUSCRIPT / "main.tex").read_text()
+-    statement = (MANUSCRIPT / "generative_ai_statement.txt").read_text().strip()
+-    assert statement in main
+-    for section in (MANUSCRIPT / "sections").glob("*.tex"):
+-        text = section.read_text()
+-        for figure in re.findall(r"\\begin\{figure\}(.*?)\\end\{figure\}", text, re.S):
+-            assert "OpenAI Codex" in figure
+-            path = re.search(r"\\includegraphics\[.*?\]\{(.*?)\}", figure)[1]
+-            assert (MANUSCRIPT / path).is_file()
+-
+-
+-def test_appendix_selected_strengths_match_archived_summaries():
+-    appendix = (MANUSCRIPT / "sections/appendix_audit.tex").read_text()
+-    grouped = {}
+-    paths = sorted(
+-        (ROOT / "results/netflow_v2_group_conserving_fiw").glob("fiw_pilot_metrics_seed_*.json")
+-    )
+-    assert len(paths) == 5
+-    for path in paths:
+-        for unit in json.loads(path.read_text()):
+-            grouped.setdefault(unit["dataset_id"], []).append(unit["selected_strength"])
+-    domains = {"bot_iot": "BoT", "cse_cic_ids2018": "CSE", "ton_iot": "ToN", "unsw_nb15": "UNSW"}
+-    for name, label in domains.items():
+-        values = grouped[f"nf_{name}_v2"]
+-        assert f"{label} & " + " & ".join(f"{value:.2f}" for value in values) in appendix
+-    assert sum(value < 1 for values in grouped.values() for value in values) == 12
+-
+-
+-def test_internal_revision_cannot_build_a_submission_package():
+-    completed = subprocess.run(
+-        [sys.executable, "paper_preparation/build_jisa_submission.py"],
+-        cwd=ROOT,
+-        capture_output=True,
+-        text=True,
+-    )
+-    assert completed.returncode != 0
+-    assert "禁止混用修订源码与旧冻结PDF" in completed.stderr
+-
+-
+-def test_all_citation_keys_resolve_and_appendix_prefix_is_not_duplicated():
+-    text = (MANUSCRIPT / "main.tex").read_text()
+-    text += "\n".join(path.read_text() for path in (MANUSCRIPT / "sections").glob("*.tex"))
+-    cited = {
+-        key.strip()
+-        for group in re.findall(r"\\cite\w*\{([^}]+)\}", text)
+-        for key in group.split(",")
+-    }
+-    listed = set(re.findall(r"@\w+\{([^,]+),", (MANUSCRIPT / "references.bib").read_text()))
+-    assert cited == listed
+-    assert r"Appendix~\ref{app:" not in text
+diff --git a/tests/test_paper_assets.py b/tests/test_paper_assets.py
+deleted file mode 100644
+index f193e9a..0000000
+--- a/tests/test_paper_assets.py
++++ /dev/null
+@@ -1,18 +0,0 @@
+-from __future__ import annotations
+-
+-import subprocess
+-import sys
+-from pathlib import Path
+-
+-
+-def test_frozen_paper_asset_inputs_are_consistent() -> None:
+-    root = Path(__file__).resolve().parents[1]
+-    completed = subprocess.run(
+-        [sys.executable, "paper_preparation/generate_assets.py", "--check-only"],
+-        cwd=root,
+-        check=False,
+-        capture_output=True,
+-        text=True,
+-    )
+-    assert completed.returncode == 0, completed.stderr
+-    assert "论文资产输入核验通过" in completed.stdout
+diff --git a/tests/test_spectral_capacity_probe.py b/tests/test_spectral_capacity_probe.py
+deleted file mode 100644
+index 0bf75cf..0000000
+--- a/tests/test_spectral_capacity_probe.py
++++ /dev/null
+@@ -1,128 +0,0 @@
+-from pathlib import Path
+-
+-import numpy as np
+-import pytest
+-
+-from fiwae.netflow_spectral_capacity_premise import (
+-    evaluate_capacity_gates,
+-    load_authorized_role,
+-    load_spectral_capacity_config,
+-)
+-from fiwae.spectral_capacity_probe import (
+-    factorial_effects,
+-    fit_weighted_linear_subspace,
+-    hard_support_indices,
+-    permutation_p_value,
+-    reconstruction_scores,
+-    semantic_to_encoded_weights,
+-    streaming_mean_covariance,
+-)
+-
+-
+-def test_semantic_expansion_conserves_relative_group_mass() -> None:
+-    groups = (np.asarray([0]), np.asarray([1, 2, 3]))
+-    encoded = semantic_to_encoded_weights(np.asarray([2.0, 1.0]), groups, 4)
+-    assert encoded.mean() == pytest.approx(1.0)
+-    assert encoded[groups[0]].sum() / encoded[groups[1]].sum() == pytest.approx(2.0)
+-    assert encoded[1] == pytest.approx(encoded[2])
+-
+-
+-def test_semantic_expansion_rejects_overlap_and_missing_dimensions() -> None:
+-    with pytest.raises(ValueError, match="互斥"):
+-        semantic_to_encoded_weights(
+-            np.ones(2), (np.asarray([0, 1]), np.asarray([1, 2])), 3
+-        )
+-    with pytest.raises(ValueError, match="完整覆盖"):
+-        semantic_to_encoded_weights(np.ones(1), (np.asarray([0]),), 2)
+-
+-
+-def test_streaming_covariance_matches_numpy() -> None:
+-    values = np.asarray([[1.0, 2.0], [2.0, 5.0], [4.0, 3.0], [8.0, 7.0]])
+-    mean, covariance = streaming_mean_covariance(values, batch_size=2)
+-    assert mean.tolist() == pytest.approx(values.mean(axis=0).tolist())
+-    assert covariance == pytest.approx(np.cov(values, rowvar=False))
+-
+-
+-def test_weighted_subspace_matches_explicit_transformed_pca() -> None:
+-    train = np.asarray(
+-        [[-2.0, 0.0], [-1.0, 0.5], [1.0, -0.5], [2.0, 0.0], [0.0, 2.0]]
+-    )
+-    query = np.asarray([[1.5, 1.0], [-0.5, 2.0]])
+-    weights = np.asarray([4.0, 0.5])
+-    mean, covariance = streaming_mean_covariance(train, batch_size=3)
+-    subspace = fit_weighted_linear_subspace(mean, covariance, weights, rank=1)
+-    actual = reconstruction_scores(subspace, query, np.ones(2), batch_size=1)
+-
+-    transformed = (train - mean) * np.sqrt(weights)
+-    _, _, right = np.linalg.svd(transformed, full_matrices=False)
+-    component = right[0]
+-    transformed_query = (query - mean) * np.sqrt(weights)
+-    projected = (transformed_query @ component[:, None]) @ component[None, :]
+-    residual = query - mean - projected / np.sqrt(weights)
+-    expected = np.mean(np.square(residual), axis=1)
+-    assert actual == pytest.approx(expected)
+-
+-
+-def test_uniform_subspace_reconstruction_matches_ordinary_pca_projection() -> None:
+-    rng = np.random.default_rng(8)
+-    train = rng.normal(size=(40, 4))
+-    query = rng.normal(size=(7, 4))
+-    mean, covariance = streaming_mean_covariance(train, batch_size=9)
+-    subspace = fit_weighted_linear_subspace(mean, covariance, np.ones(4), rank=2)
+-    actual = reconstruction_scores(subspace, query, np.ones(4), batch_size=3)
+-    centered = query - mean
+-    expected = np.mean(
+-        np.square(centered - (centered @ subspace.components) @ subspace.components.T),
+-        axis=1,
+-    )
+-    assert actual == pytest.approx(expected)
+-
+-
+-def test_factorial_effects_and_permutation_p_value() -> None:
+-    effects = factorial_effects({"u_u": 0.2, "w_u": 0.3, "u_w": 0.25, "w_w": 0.4})
+-    assert effects == pytest.approx(
+-        {"capacity": 0.1, "scoring": 0.05, "interaction": 0.05, "combined": 0.2}
+-    )
+-    assert permutation_p_value(0.1, np.asarray([-0.1, 0.1, 0.2])) == pytest.approx(0.75)
+-
+-
+-def test_hard_support_uses_stable_top_groups() -> None:
+-    selected = hard_support_indices(
+-        np.asarray([1.0, 3.0, 2.0, 0.0]),
+-        tuple(np.asarray([index]) for index in range(4)),
+-        fraction=0.5,
+-    )
+-    assert selected.tolist() == [1, 2]
+-
+-
+-def test_capacity_gate_requires_effect_attribution_and_family_protection() -> None:
+-    row = {
+-        "methods": {"w_u": {"false_positive_rates": [0.01]}},
+-        "effects": {"capacity": 0.03, "worst_family_capacity_gain": -0.01},
+-        "attribution": {"random_permutation_p_value": 0.04},
+-    }
+-    gates = {
+-        "minimum_validation_fpr": 0.005,
+-        "maximum_validation_fpr": 0.015,
+-        "minimum_capacity_macro_gain": 0.02,
+-        "maximum_random_permutation_p_value": 0.05,
+-        "maximum_worst_family_deficit": 0.02,
+-    }
+-    assert evaluate_capacity_gates(row, gates)["domain_supported"] is True
+-    row["effects"]["worst_family_capacity_gain"] = -0.03
+-    assert evaluate_capacity_gates(row, gates)["domain_supported"] is False
+-
+-
+-def test_official_test_role_is_rejected_before_loading(tmp_path: Path) -> None:
+-    with pytest.raises(ValueError, match="禁止加载"):
+-        load_authorized_role(tmp_path, "test_balanced")
+-
+-
+-def test_frozen_spectral_capacity_config_loads() -> None:
+-    config = load_spectral_capacity_config(
+-        Path("configs/netflow_v2_spectral_capacity_premise.toml")
+-    )
+-    assert config.rank == 16
+-    assert config.importance_strength == 1.0
+-    assert config.random_permutations == 99
+-    assert "nf_bot_iot_v2" not in config.promotion_datasets

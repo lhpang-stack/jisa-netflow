@@ -1,0 +1,1801 @@
+{
+  "decision_sha256": "a223efde4b347dc3c8c532a17ef9956cb0be14d14ead8d89f92631fc1a420145",
+  "evaluations": {
+    "test_balanced": {
+      "common_coverage": {
+        "all_attack": 30000,
+        "all_normal": 30000,
+        "all_rows": 60000,
+        "attack": 29904,
+        "families": {
+          "Benign": {
+            "all": 30000,
+            "retained": 29980
+          },
+          "backdoor": {
+            "all": 99,
+            "retained": 99
+          },
+          "ddos": {
+            "all": 5606,
+            "retained": 5606
+          },
+          "dos": {
+            "all": 1983,
+            "retained": 1945
+          },
+          "injection": {
+            "all": 1915,
+            "retained": 1915
+          },
+          "mitm": {
+            "all": 61,
+            "retained": 61
+          },
+          "password": {
+            "all": 3208,
+            "retained": 3208
+          },
+          "ransomware": {
+            "all": 51,
+            "retained": 51
+          },
+          "scanning": {
+            "all": 10273,
+            "retained": 10273
+          },
+          "xss": {
+            "all": 6804,
+            "retained": 6746
+          }
+        },
+        "mask_sha256": "d89cd15436f927a25950a7b554bda383cbb3c4207b33a0ed84ecebff42a1348f",
+        "normal": 29980,
+        "rows": 59884
+      },
+      "input_sha256": {
+        "X": "44a9135f6f0141d459cfe36f640b3e032e158ca1feab2307f2e49d38fe216bcf",
+        "attack": "e7f3d3b55938fc5ae8e252dd2ae2925d460af15fe5f9c73170ef9d333aea9024",
+        "source_row_index": "806c2ec2811c2043f4142f09103f487a7b4849b9465cd074989e9aad977e6b3a",
+        "y": "2a825e0bffda2561271925fcbe924687ab922180d210fad1b11f4e10bfbcf675"
+      },
+      "methods": {
+        "hard": {
+          "common": {
+            "0.01": {
+              "family": {
+                "backdoor": {
+                  "count": 99,
+                  "detected": 99,
+                  "recall": 1.0
+                },
+                "ddos": {
+                  "count": 5606,
+                  "detected": 4744,
+                  "recall": 0.8462361755262219
+                },
+                "dos": {
+                  "count": 1945,
+                  "detected": 96,
+                  "recall": 0.049357326478149104
+                },
+                "injection": {
+                  "count": 1915,
+                  "detected": 794,
+                  "recall": 0.414621409921671
+                },
+                "mitm": {
+                  "count": 61,
+                  "detected": 12,
+                  "recall": 0.19672131147540983
+                },
+                "password": {
+                  "count": 3208,
+                  "detected": 1087,
+                  "recall": 0.33884039900249374
+                },
+                "ransomware": {
+                  "count": 51,
+                  "detected": 42,
+                  "recall": 0.8235294117647058
+                },
+                "scanning": {
+                  "count": 10273,
+                  "detected": 844,
+                  "recall": 0.08215711087316266
+                },
+                "xss": {
+                  "count": 6746,
+                  "detected": 504,
+                  "recall": 0.07471093981618737
+                }
+              },
+              "fp": 298,
+              "fpr": 0.009939959973315544,
+              "n": 59884,
+              "recall": 0.2749464954521134,
+              "standardized_pauc_1pct": 0.5927793867771234,
+              "tp": 8222
+            },
+            "0.05": {
+              "family": {
+                "backdoor": {
+                  "count": 99,
+                  "detected": 99,
+                  "recall": 1.0
+                },
+                "ddos": {
+                  "count": 5606,
+                  "detected": 5460,
+                  "recall": 0.9739564752051374
+                },
+                "dos": {
+                  "count": 1945,
+                  "detected": 151,
+                  "recall": 0.07763496143958869
+                },
+                "injection": {
+                  "count": 1915,
+                  "detected": 1811,
+                  "recall": 0.9456919060052219
+                },
+                "mitm": {
+                  "count": 61,
+                  "detected": 23,
+                  "recall": 0.3770491803278688
+                },
+                "password": {
+                  "count": 3208,
+                  "detected": 3173,
+                  "recall": 0.9890897755610972
+                },
+                "ransomware": {
+                  "count": 51,
+                  "detected": 50,
+                  "recall": 0.9803921568627451
+                },
+                "scanning": {
+                  "count": 10273,
+                  "detected": 1152,
+                  "recall": 0.11213861578896135
+                },
+                "xss": {
+                  "count": 6746,
+                  "detected": 3370,
+                  "recall": 0.4995552920249037
+                }
+              },
+              "fp": 1526,
+              "fpr": 0.050900600400266845,
+              "n": 59884,
+              "recall": 0.5112693953986088,
+              "standardized_pauc_1pct": 0.5927793867771234,
+              "tp": 15289
+            }
+          },
+          "own": {
+            "0.01": {
+              "family": {
+                "backdoor": {
+                  "count": 99,
+                  "detected": 99,
+                  "recall": 1.0
+                },
+                "ddos": {
+                  "count": 5606,
+                  "detected": 4744,
+                  "recall": 0.8462361755262219
+                },
+                "dos": {
+                  "count": 1945,
+                  "detected": 96,
+                  "recall": 0.049357326478149104
+                },
+                "injection": {
+                  "count": 1915,
+                  "detected": 794,
+                  "recall": 0.414621409921671
+                },
+                "mitm": {
+                  "count": 61,
+                  "detected": 12,
+                  "recall": 0.19672131147540983
+                },
+                "password": {
+                  "count": 3208,
+                  "detected": 1087,
+                  "recall": 0.33884039900249374
+                },
+                "ransomware": {
+                  "count": 51,
+                  "detected": 42,
+                  "recall": 0.8235294117647058
+                },
+                "scanning": {
+                  "count": 10273,
+                  "detected": 844,
+                  "recall": 0.08215711087316266
+                },
+                "xss": {
+                  "count": 6746,
+                  "detected": 504,
+                  "recall": 0.07471093981618737
+                }
+              },
+              "fp": 298,
+              "fpr": 0.009939959973315544,
+              "n": 59884,
+              "recall": 0.2749464954521134,
+              "standardized_pauc_1pct": 0.5927793867771234,
+              "tp": 8222
+            },
+            "0.05": {
+              "family": {
+                "backdoor": {
+                  "count": 99,
+                  "detected": 99,
+                  "recall": 1.0
+                },
+                "ddos": {
+                  "count": 5606,
+                  "detected": 5460,
+                  "recall": 0.9739564752051374
+                },
+                "dos": {
+                  "count": 1945,
+                  "detected": 151,
+                  "recall": 0.07763496143958869
+                },
+                "injection": {
+                  "count": 1915,
+                  "detected": 1811,
+                  "recall": 0.9456919060052219
+                },
+                "mitm": {
+                  "count": 61,
+                  "detected": 23,
+                  "recall": 0.3770491803278688
+                },
+                "password": {
+                  "count": 3208,
+                  "detected": 3173,
+                  "recall": 0.9890897755610972
+                },
+                "ransomware": {
+                  "count": 51,
+                  "detected": 50,
+                  "recall": 0.9803921568627451
+                },
+                "scanning": {
+                  "count": 10273,
+                  "detected": 1152,
+                  "recall": 0.11213861578896135
+                },
+                "xss": {
+                  "count": 6746,
+                  "detected": 3370,
+                  "recall": 0.4995552920249037
+                }
+              },
+              "fp": 1526,
+              "fpr": 0.050900600400266845,
+              "n": 59884,
+              "recall": 0.5112693953986088,
+              "standardized_pauc_1pct": 0.5927793867771234,
+              "tp": 15289
+            }
+          },
+          "own_coverage": {
+            "all_attack": 30000,
+            "all_normal": 30000,
+            "all_rows": 60000,
+            "attack": 29904,
+            "families": {
+              "Benign": {
+                "all": 30000,
+                "retained": 29980
+              },
+              "backdoor": {
+                "all": 99,
+                "retained": 99
+              },
+              "ddos": {
+                "all": 5606,
+                "retained": 5606
+              },
+              "dos": {
+                "all": 1983,
+                "retained": 1945
+              },
+              "injection": {
+                "all": 1915,
+                "retained": 1915
+              },
+              "mitm": {
+                "all": 61,
+                "retained": 61
+              },
+              "password": {
+                "all": 3208,
+                "retained": 3208
+              },
+              "ransomware": {
+                "all": 51,
+                "retained": 51
+              },
+              "scanning": {
+                "all": 10273,
+                "retained": 10273
+              },
+              "xss": {
+                "all": 6804,
+                "retained": 6746
+              }
+            },
+            "mask_sha256": "d89cd15436f927a25950a7b554bda383cbb3c4207b33a0ed84ecebff42a1348f",
+            "normal": 29980,
+            "rows": 59884
+          }
+        },
+        "ordinary": {
+          "common": {
+            "0.01": {
+              "family": {
+                "backdoor": {
+                  "count": 99,
+                  "detected": 99,
+                  "recall": 1.0
+                },
+                "ddos": {
+                  "count": 5606,
+                  "detected": 3261,
+                  "recall": 0.5816981805208705
+                },
+                "dos": {
+                  "count": 1945,
+                  "detected": 96,
+                  "recall": 0.049357326478149104
+                },
+                "injection": {
+                  "count": 1915,
+                  "detected": 542,
+                  "recall": 0.28302872062663187
+                },
+                "mitm": {
+                  "count": 61,
+                  "detected": 12,
+                  "recall": 0.19672131147540983
+                },
+                "password": {
+                  "count": 3208,
+                  "detected": 1240,
+                  "recall": 0.3865336658354115
+                },
+                "ransomware": {
+                  "count": 51,
+                  "detected": 38,
+                  "recall": 0.7450980392156863
+                },
+                "scanning": {
+                  "count": 10273,
+                  "detected": 212,
+                  "recall": 0.020636620266718583
+                },
+                "xss": {
+                  "count": 6746,
+                  "detected": 311,
+                  "recall": 0.04610139341832197
+                }
+              },
+              "fp": 284,
+              "fpr": 0.009472981987991994,
+              "n": 59884,
+              "recall": 0.19432182985553773,
+              "standardized_pauc_1pct": 0.5641195231344145,
+              "tp": 5811
+            },
+            "0.05": {
+              "family": {
+                "backdoor": {
+                  "count": 99,
+                  "detected": 99,
+                  "recall": 1.0
+                },
+                "ddos": {
+                  "count": 5606,
+                  "detected": 5429,
+                  "recall": 0.9684266856938994
+                },
+                "dos": {
+                  "count": 1945,
+                  "detected": 112,
+                  "recall": 0.05758354755784062
+                },
+                "injection": {
+                  "count": 1915,
+                  "detected": 1530,
+                  "recall": 0.7989556135770235
+                },
+                "mitm": {
+                  "count": 61,
+                  "detected": 18,
+                  "recall": 0.29508196721311475
+                },
+                "password": {
+                  "count": 3208,
+                  "detected": 2729,
+                  "recall": 0.8506857855361596
+                },
+                "ransomware": {
+                  "count": 51,
+                  "detected": 50,
+                  "recall": 0.9803921568627451
+                },
+                "scanning": {
+                  "count": 10273,
+                  "detected": 1282,
+                  "recall": 0.12479314708459067
+                },
+                "xss": {
+                  "count": 6746,
+                  "detected": 2684,
+                  "recall": 0.3978654017195375
+                }
+              },
+              "fp": 1538,
+              "fpr": 0.051300867244829886,
+              "n": 59884,
+              "recall": 0.4659242910647405,
+              "standardized_pauc_1pct": 0.5641195231344145,
+              "tp": 13933
+            }
+          },
+          "own": {
+            "0.01": {
+              "family": {
+                "backdoor": {
+                  "count": 99,
+                  "detected": 99,
+                  "recall": 1.0
+                },
+                "ddos": {
+                  "count": 5606,
+                  "detected": 3261,
+                  "recall": 0.5816981805208705
+                },
+                "dos": {
+                  "count": 1945,
+                  "detected": 96,
+                  "recall": 0.049357326478149104
+                },
+                "injection": {
+                  "count": 1915,
+                  "detected": 542,
+                  "recall": 0.28302872062663187
+                },
+                "mitm": {
+                  "count": 61,
+                  "detected": 12,
+                  "recall": 0.19672131147540983
+                },
+                "password": {
+                  "count": 3208,
+                  "detected": 1240,
+                  "recall": 0.3865336658354115
+                },
+                "ransomware": {
+                  "count": 51,
+                  "detected": 38,
+                  "recall": 0.7450980392156863
+                },
+                "scanning": {
+                  "count": 10273,
+                  "detected": 212,
+                  "recall": 0.020636620266718583
+                },
+                "xss": {
+                  "count": 6746,
+                  "detected": 311,
+                  "recall": 0.04610139341832197
+                }
+              },
+              "fp": 284,
+              "fpr": 0.009472981987991994,
+              "n": 59884,
+              "recall": 0.19432182985553773,
+              "standardized_pauc_1pct": 0.5641195231344145,
+              "tp": 5811
+            },
+            "0.05": {
+              "family": {
+                "backdoor": {
+                  "count": 99,
+                  "detected": 99,
+                  "recall": 1.0
+                },
+                "ddos": {
+                  "count": 5606,
+                  "detected": 5429,
+                  "recall": 0.9684266856938994
+                },
+                "dos": {
+                  "count": 1945,
+                  "detected": 112,
+                  "recall": 0.05758354755784062
+                },
+                "injection": {
+                  "count": 1915,
+                  "detected": 1530,
+                  "recall": 0.7989556135770235
+                },
+                "mitm": {
+                  "count": 61,
+                  "detected": 18,
+                  "recall": 0.29508196721311475
+                },
+                "password": {
+                  "count": 3208,
+                  "detected": 2729,
+                  "recall": 0.8506857855361596
+                },
+                "ransomware": {
+                  "count": 51,
+                  "detected": 50,
+                  "recall": 0.9803921568627451
+                },
+                "scanning": {
+                  "count": 10273,
+                  "detected": 1282,
+                  "recall": 0.12479314708459067
+                },
+                "xss": {
+                  "count": 6746,
+                  "detected": 2684,
+                  "recall": 0.3978654017195375
+                }
+              },
+              "fp": 1538,
+              "fpr": 0.051300867244829886,
+              "n": 59884,
+              "recall": 0.4659242910647405,
+              "standardized_pauc_1pct": 0.5641195231344145,
+              "tp": 13933
+            }
+          },
+          "own_coverage": {
+            "all_attack": 30000,
+            "all_normal": 30000,
+            "all_rows": 60000,
+            "attack": 29904,
+            "families": {
+              "Benign": {
+                "all": 30000,
+                "retained": 29980
+              },
+              "backdoor": {
+                "all": 99,
+                "retained": 99
+              },
+              "ddos": {
+                "all": 5606,
+                "retained": 5606
+              },
+              "dos": {
+                "all": 1983,
+                "retained": 1945
+              },
+              "injection": {
+                "all": 1915,
+                "retained": 1915
+              },
+              "mitm": {
+                "all": 61,
+                "retained": 61
+              },
+              "password": {
+                "all": 3208,
+                "retained": 3208
+              },
+              "ransomware": {
+                "all": 51,
+                "retained": 51
+              },
+              "scanning": {
+                "all": 10273,
+                "retained": 10273
+              },
+              "xss": {
+                "all": 6804,
+                "retained": 6746
+              }
+            },
+            "mask_sha256": "d89cd15436f927a25950a7b554bda383cbb3c4207b33a0ed84ecebff42a1348f",
+            "normal": 29980,
+            "rows": 59884
+          }
+        },
+        "rf": {
+          "common": {
+            "0.01": {
+              "family": {
+                "backdoor": {
+                  "count": 99,
+                  "detected": 99,
+                  "recall": 1.0
+                },
+                "ddos": {
+                  "count": 5606,
+                  "detected": 3503,
+                  "recall": 0.6248662147698893
+                },
+                "dos": {
+                  "count": 1945,
+                  "detected": 97,
+                  "recall": 0.04987146529562982
+                },
+                "injection": {
+                  "count": 1915,
+                  "detected": 634,
+                  "recall": 0.33107049608355094
+                },
+                "mitm": {
+                  "count": 61,
+                  "detected": 13,
+                  "recall": 0.21311475409836064
+                },
+                "password": {
+                  "count": 3208,
+                  "detected": 1455,
+                  "recall": 0.45355361596009974
+                },
+                "ransomware": {
+                  "count": 51,
+                  "detected": 41,
+                  "recall": 0.803921568627451
+                },
+                "scanning": {
+                  "count": 10273,
+                  "detected": 840,
+                  "recall": 0.08176774067945099
+                },
+                "xss": {
+                  "count": 6746,
+                  "detected": 1244,
+                  "recall": 0.1844055736732879
+                }
+              },
+              "fp": 285,
+              "fpr": 0.009506337558372248,
+              "n": 59884,
+              "recall": 0.2650481540930979,
+              "standardized_pauc_1pct": 0.5769965789615273,
+              "tp": 7926
+            },
+            "0.05": {
+              "family": {
+                "backdoor": {
+                  "count": 99,
+                  "detected": 99,
+                  "recall": 1.0
+                },
+                "ddos": {
+                  "count": 5606,
+                  "detected": 5464,
+                  "recall": 0.9746699964323938
+                },
+                "dos": {
+                  "count": 1945,
+                  "detected": 161,
+                  "recall": 0.08277634961439588
+                },
+                "injection": {
+                  "count": 1915,
+                  "detected": 1331,
+                  "recall": 0.6950391644908617
+                },
+                "mitm": {
+                  "count": 61,
+                  "detected": 21,
+                  "recall": 0.3442622950819672
+                },
+                "password": {
+                  "count": 3208,
+                  "detected": 2596,
+                  "recall": 0.8092269326683291
+                },
+                "ransomware": {
+                  "count": 51,
+                  "detected": 47,
+                  "recall": 0.9215686274509803
+                },
+                "scanning": {
+                  "count": 10273,
+                  "detected": 1290,
+                  "recall": 0.125571887472014
+                },
+                "xss": {
+                  "count": 6746,
+                  "detected": 3045,
+                  "recall": 0.4513785947227987
+                }
+              },
+              "fp": 1541,
+              "fpr": 0.051400933955970646,
+              "n": 59884,
+              "recall": 0.46997057249866236,
+              "standardized_pauc_1pct": 0.5769965789615273,
+              "tp": 14054
+            }
+          },
+          "own": {
+            "0.01": {
+              "family": {
+                "backdoor": {
+                  "count": 99,
+                  "detected": 99,
+                  "recall": 1.0
+                },
+                "ddos": {
+                  "count": 5606,
+                  "detected": 3503,
+                  "recall": 0.6248662147698893
+                },
+                "dos": {
+                  "count": 1945,
+                  "detected": 97,
+                  "recall": 0.04987146529562982
+                },
+                "injection": {
+                  "count": 1915,
+                  "detected": 634,
+                  "recall": 0.33107049608355094
+                },
+                "mitm": {
+                  "count": 61,
+                  "detected": 13,
+                  "recall": 0.21311475409836064
+                },
+                "password": {
+                  "count": 3208,
+                  "detected": 1455,
+                  "recall": 0.45355361596009974
+                },
+                "ransomware": {
+                  "count": 51,
+                  "detected": 41,
+                  "recall": 0.803921568627451
+                },
+                "scanning": {
+                  "count": 10273,
+                  "detected": 840,
+                  "recall": 0.08176774067945099
+                },
+                "xss": {
+                  "count": 6746,
+                  "detected": 1244,
+                  "recall": 0.1844055736732879
+                }
+              },
+              "fp": 285,
+              "fpr": 0.009506337558372248,
+              "n": 59884,
+              "recall": 0.2650481540930979,
+              "standardized_pauc_1pct": 0.5769965789615273,
+              "tp": 7926
+            },
+            "0.05": {
+              "family": {
+                "backdoor": {
+                  "count": 99,
+                  "detected": 99,
+                  "recall": 1.0
+                },
+                "ddos": {
+                  "count": 5606,
+                  "detected": 5464,
+                  "recall": 0.9746699964323938
+                },
+                "dos": {
+                  "count": 1945,
+                  "detected": 161,
+                  "recall": 0.08277634961439588
+                },
+                "injection": {
+                  "count": 1915,
+                  "detected": 1331,
+                  "recall": 0.6950391644908617
+                },
+                "mitm": {
+                  "count": 61,
+                  "detected": 21,
+                  "recall": 0.3442622950819672
+                },
+                "password": {
+                  "count": 3208,
+                  "detected": 2596,
+                  "recall": 0.8092269326683291
+                },
+                "ransomware": {
+                  "count": 51,
+                  "detected": 47,
+                  "recall": 0.9215686274509803
+                },
+                "scanning": {
+                  "count": 10273,
+                  "detected": 1290,
+                  "recall": 0.125571887472014
+                },
+                "xss": {
+                  "count": 6746,
+                  "detected": 3045,
+                  "recall": 0.4513785947227987
+                }
+              },
+              "fp": 1541,
+              "fpr": 0.051400933955970646,
+              "n": 59884,
+              "recall": 0.46997057249866236,
+              "standardized_pauc_1pct": 0.5769965789615273,
+              "tp": 14054
+            }
+          },
+          "own_coverage": {
+            "all_attack": 30000,
+            "all_normal": 30000,
+            "all_rows": 60000,
+            "attack": 29904,
+            "families": {
+              "Benign": {
+                "all": 30000,
+                "retained": 29980
+              },
+              "backdoor": {
+                "all": 99,
+                "retained": 99
+              },
+              "ddos": {
+                "all": 5606,
+                "retained": 5606
+              },
+              "dos": {
+                "all": 1983,
+                "retained": 1945
+              },
+              "injection": {
+                "all": 1915,
+                "retained": 1915
+              },
+              "mitm": {
+                "all": 61,
+                "retained": 61
+              },
+              "password": {
+                "all": 3208,
+                "retained": 3208
+              },
+              "ransomware": {
+                "all": 51,
+                "retained": 51
+              },
+              "scanning": {
+                "all": 10273,
+                "retained": 10273
+              },
+              "xss": {
+                "all": 6804,
+                "retained": 6746
+              }
+            },
+            "mask_sha256": "d89cd15436f927a25950a7b554bda383cbb3c4207b33a0ed84ecebff42a1348f",
+            "normal": 29980,
+            "rows": 59884
+          }
+        }
+      },
+      "references": [
+        "ae_train",
+        "feature_weight",
+        "threshold_calibration",
+        "validation"
+      ]
+    },
+    "test_natural": {
+      "common_coverage": {
+        "all_attack": 63995,
+        "all_normal": 36005,
+        "all_rows": 100000,
+        "attack": 63791,
+        "families": {
+          "Benign": {
+            "all": 36005,
+            "retained": 35974
+          },
+          "backdoor": {
+            "all": 202,
+            "retained": 202
+          },
+          "ddos": {
+            "all": 11949,
+            "retained": 11949
+          },
+          "dos": {
+            "all": 4171,
+            "retained": 4094
+          },
+          "injection": {
+            "all": 4078,
+            "retained": 4078
+          },
+          "mitm": {
+            "all": 146,
+            "retained": 145
+          },
+          "password": {
+            "all": 6792,
+            "retained": 6791
+          },
+          "ransomware": {
+            "all": 119,
+            "retained": 119
+          },
+          "scanning": {
+            "all": 22140,
+            "retained": 22140
+          },
+          "xss": {
+            "all": 14398,
+            "retained": 14273
+          }
+        },
+        "mask_sha256": "8fb15d5d61353d5974b23cbb749255721697d902adc30dd462224c2879353fc8",
+        "normal": 35974,
+        "rows": 99765
+      },
+      "input_sha256": {
+        "X": "f96889d8cd5dde3ccadd2c0c06e47414861d2deb274508eadc55d698ae474fe4",
+        "attack": "47738af7cd2e6da668b8724b21ed22508ae2f5e6868899190e613146a41c7a53",
+        "source_row_index": "8af2bc3483cfb12b3037dc1c5521e1bc4d732c93552a12f69eedd7772784a554",
+        "y": "da24301094b6e059a2cc5d03444f70a41b99904cfd3f7e56ac92a14da7da8619"
+      },
+      "methods": {
+        "hard": {
+          "common": {
+            "0.01": {
+              "family": {
+                "backdoor": {
+                  "count": 202,
+                  "detected": 201,
+                  "recall": 0.995049504950495
+                },
+                "ddos": {
+                  "count": 11949,
+                  "detected": 10131,
+                  "recall": 0.8478533768516194
+                },
+                "dos": {
+                  "count": 4094,
+                  "detected": 233,
+                  "recall": 0.05691255495847582
+                },
+                "injection": {
+                  "count": 4078,
+                  "detected": 1691,
+                  "recall": 0.4146640510053948
+                },
+                "mitm": {
+                  "count": 145,
+                  "detected": 34,
+                  "recall": 0.23448275862068965
+                },
+                "password": {
+                  "count": 6791,
+                  "detected": 2369,
+                  "recall": 0.3488440583124724
+                },
+                "ransomware": {
+                  "count": 119,
+                  "detected": 103,
+                  "recall": 0.865546218487395
+                },
+                "scanning": {
+                  "count": 22140,
+                  "detected": 1903,
+                  "recall": 0.08595302619692864
+                },
+                "xss": {
+                  "count": 14273,
+                  "detected": 1062,
+                  "recall": 0.07440622153716808
+                }
+              },
+              "fp": 398,
+              "fpr": 0.011063545894256963,
+              "n": 99765,
+              "recall": 0.27789186562367735,
+              "standardized_pauc_1pct": 0.5909112817847516,
+              "tp": 17727
+            },
+            "0.05": {
+              "family": {
+                "backdoor": {
+                  "count": 202,
+                  "detected": 201,
+                  "recall": 0.995049504950495
+                },
+                "ddos": {
+                  "count": 11949,
+                  "detected": 11627,
+                  "recall": 0.9730521382542472
+                },
+                "dos": {
+                  "count": 4094,
+                  "detected": 406,
+                  "recall": 0.0991695163654128
+                },
+                "injection": {
+                  "count": 4078,
+                  "detected": 3874,
+                  "recall": 0.9499754781755763
+                },
+                "mitm": {
+                  "count": 145,
+                  "detected": 56,
+                  "recall": 0.38620689655172413
+                },
+                "password": {
+                  "count": 6791,
+                  "detected": 6737,
+                  "recall": 0.9920482992195553
+                },
+                "ransomware": {
+                  "count": 119,
+                  "detected": 119,
+                  "recall": 1.0
+                },
+                "scanning": {
+                  "count": 22140,
+                  "detected": 2586,
+                  "recall": 0.11680216802168021
+                },
+                "xss": {
+                  "count": 14273,
+                  "detected": 7008,
+                  "recall": 0.49099698731871366
+                }
+              },
+              "fp": 1838,
+              "fpr": 0.05109245566242286,
+              "n": 99765,
+              "recall": 0.5112633443589221,
+              "standardized_pauc_1pct": 0.5909112817847516,
+              "tp": 32614
+            }
+          },
+          "own": {
+            "0.01": {
+              "family": {
+                "backdoor": {
+                  "count": 202,
+                  "detected": 201,
+                  "recall": 0.995049504950495
+                },
+                "ddos": {
+                  "count": 11949,
+                  "detected": 10131,
+                  "recall": 0.8478533768516194
+                },
+                "dos": {
+                  "count": 4094,
+                  "detected": 233,
+                  "recall": 0.05691255495847582
+                },
+                "injection": {
+                  "count": 4078,
+                  "detected": 1691,
+                  "recall": 0.4146640510053948
+                },
+                "mitm": {
+                  "count": 145,
+                  "detected": 34,
+                  "recall": 0.23448275862068965
+                },
+                "password": {
+                  "count": 6791,
+                  "detected": 2369,
+                  "recall": 0.3488440583124724
+                },
+                "ransomware": {
+                  "count": 119,
+                  "detected": 103,
+                  "recall": 0.865546218487395
+                },
+                "scanning": {
+                  "count": 22140,
+                  "detected": 1903,
+                  "recall": 0.08595302619692864
+                },
+                "xss": {
+                  "count": 14273,
+                  "detected": 1062,
+                  "recall": 0.07440622153716808
+                }
+              },
+              "fp": 398,
+              "fpr": 0.011063545894256963,
+              "n": 99765,
+              "recall": 0.27789186562367735,
+              "standardized_pauc_1pct": 0.5909112817847516,
+              "tp": 17727
+            },
+            "0.05": {
+              "family": {
+                "backdoor": {
+                  "count": 202,
+                  "detected": 201,
+                  "recall": 0.995049504950495
+                },
+                "ddos": {
+                  "count": 11949,
+                  "detected": 11627,
+                  "recall": 0.9730521382542472
+                },
+                "dos": {
+                  "count": 4094,
+                  "detected": 406,
+                  "recall": 0.0991695163654128
+                },
+                "injection": {
+                  "count": 4078,
+                  "detected": 3874,
+                  "recall": 0.9499754781755763
+                },
+                "mitm": {
+                  "count": 145,
+                  "detected": 56,
+                  "recall": 0.38620689655172413
+                },
+                "password": {
+                  "count": 6791,
+                  "detected": 6737,
+                  "recall": 0.9920482992195553
+                },
+                "ransomware": {
+                  "count": 119,
+                  "detected": 119,
+                  "recall": 1.0
+                },
+                "scanning": {
+                  "count": 22140,
+                  "detected": 2586,
+                  "recall": 0.11680216802168021
+                },
+                "xss": {
+                  "count": 14273,
+                  "detected": 7008,
+                  "recall": 0.49099698731871366
+                }
+              },
+              "fp": 1838,
+              "fpr": 0.05109245566242286,
+              "n": 99765,
+              "recall": 0.5112633443589221,
+              "standardized_pauc_1pct": 0.5909112817847516,
+              "tp": 32614
+            }
+          },
+          "own_coverage": {
+            "all_attack": 63995,
+            "all_normal": 36005,
+            "all_rows": 100000,
+            "attack": 63791,
+            "families": {
+              "Benign": {
+                "all": 36005,
+                "retained": 35974
+              },
+              "backdoor": {
+                "all": 202,
+                "retained": 202
+              },
+              "ddos": {
+                "all": 11949,
+                "retained": 11949
+              },
+              "dos": {
+                "all": 4171,
+                "retained": 4094
+              },
+              "injection": {
+                "all": 4078,
+                "retained": 4078
+              },
+              "mitm": {
+                "all": 146,
+                "retained": 145
+              },
+              "password": {
+                "all": 6792,
+                "retained": 6791
+              },
+              "ransomware": {
+                "all": 119,
+                "retained": 119
+              },
+              "scanning": {
+                "all": 22140,
+                "retained": 22140
+              },
+              "xss": {
+                "all": 14398,
+                "retained": 14273
+              }
+            },
+            "mask_sha256": "8fb15d5d61353d5974b23cbb749255721697d902adc30dd462224c2879353fc8",
+            "normal": 35974,
+            "rows": 99765
+          }
+        },
+        "ordinary": {
+          "common": {
+            "0.01": {
+              "family": {
+                "backdoor": {
+                  "count": 202,
+                  "detected": 201,
+                  "recall": 0.995049504950495
+                },
+                "ddos": {
+                  "count": 11949,
+                  "detected": 6886,
+                  "recall": 0.5762825341032722
+                },
+                "dos": {
+                  "count": 4094,
+                  "detected": 235,
+                  "recall": 0.05740107474352711
+                },
+                "injection": {
+                  "count": 4078,
+                  "detected": 1176,
+                  "recall": 0.2883766552231486
+                },
+                "mitm": {
+                  "count": 145,
+                  "detected": 34,
+                  "recall": 0.23448275862068965
+                },
+                "password": {
+                  "count": 6791,
+                  "detected": 2680,
+                  "recall": 0.39463996465910767
+                },
+                "ransomware": {
+                  "count": 119,
+                  "detected": 97,
+                  "recall": 0.8151260504201681
+                },
+                "scanning": {
+                  "count": 22140,
+                  "detected": 445,
+                  "recall": 0.02009936766034327
+                },
+                "xss": {
+                  "count": 14273,
+                  "detected": 657,
+                  "recall": 0.046030967561129406
+                }
+              },
+              "fp": 352,
+              "fpr": 0.009784844609996108,
+              "n": 99765,
+              "recall": 0.19455722594096345,
+              "standardized_pauc_1pct": 0.5611052400895834,
+              "tp": 12411
+            },
+            "0.05": {
+              "family": {
+                "backdoor": {
+                  "count": 202,
+                  "detected": 201,
+                  "recall": 0.995049504950495
+                },
+                "ddos": {
+                  "count": 11949,
+                  "detected": 11560,
+                  "recall": 0.9674449744748514
+                },
+                "dos": {
+                  "count": 4094,
+                  "detected": 268,
+                  "recall": 0.06546165119687347
+                },
+                "injection": {
+                  "count": 4078,
+                  "detected": 3281,
+                  "recall": 0.8045610593428151
+                },
+                "mitm": {
+                  "count": 145,
+                  "detected": 44,
+                  "recall": 0.30344827586206896
+                },
+                "password": {
+                  "count": 6791,
+                  "detected": 5770,
+                  "recall": 0.8496539537623325
+                },
+                "ransomware": {
+                  "count": 119,
+                  "detected": 119,
+                  "recall": 1.0
+                },
+                "scanning": {
+                  "count": 22140,
+                  "detected": 2899,
+                  "recall": 0.13093947606142728
+                },
+                "xss": {
+                  "count": 14273,
+                  "detected": 5590,
+                  "recall": 0.3916485672248301
+                }
+              },
+              "fp": 1837,
+              "fpr": 0.05106465780841719,
+              "n": 99765,
+              "recall": 0.4660845573827029,
+              "standardized_pauc_1pct": 0.5611052400895834,
+              "tp": 29732
+            }
+          },
+          "own": {
+            "0.01": {
+              "family": {
+                "backdoor": {
+                  "count": 202,
+                  "detected": 201,
+                  "recall": 0.995049504950495
+                },
+                "ddos": {
+                  "count": 11949,
+                  "detected": 6886,
+                  "recall": 0.5762825341032722
+                },
+                "dos": {
+                  "count": 4094,
+                  "detected": 235,
+                  "recall": 0.05740107474352711
+                },
+                "injection": {
+                  "count": 4078,
+                  "detected": 1176,
+                  "recall": 0.2883766552231486
+                },
+                "mitm": {
+                  "count": 145,
+                  "detected": 34,
+                  "recall": 0.23448275862068965
+                },
+                "password": {
+                  "count": 6792,
+                  "detected": 2681,
+                  "recall": 0.3947290930506478
+                },
+                "ransomware": {
+                  "count": 119,
+                  "detected": 97,
+                  "recall": 0.8151260504201681
+                },
+                "scanning": {
+                  "count": 22140,
+                  "detected": 445,
+                  "recall": 0.02009936766034327
+                },
+                "xss": {
+                  "count": 14273,
+                  "detected": 657,
+                  "recall": 0.046030967561129406
+                }
+              },
+              "fp": 352,
+              "fpr": 0.00978402868499319,
+              "n": 99769,
+              "recall": 0.19456985201906196,
+              "standardized_pauc_1pct": 0.5611134777672859,
+              "tp": 12412
+            },
+            "0.05": {
+              "family": {
+                "backdoor": {
+                  "count": 202,
+                  "detected": 201,
+                  "recall": 0.995049504950495
+                },
+                "ddos": {
+                  "count": 11949,
+                  "detected": 11560,
+                  "recall": 0.9674449744748514
+                },
+                "dos": {
+                  "count": 4094,
+                  "detected": 268,
+                  "recall": 0.06546165119687347
+                },
+                "injection": {
+                  "count": 4078,
+                  "detected": 3281,
+                  "recall": 0.8045610593428151
+                },
+                "mitm": {
+                  "count": 145,
+                  "detected": 44,
+                  "recall": 0.30344827586206896
+                },
+                "password": {
+                  "count": 6792,
+                  "detected": 5771,
+                  "recall": 0.849676089517079
+                },
+                "ransomware": {
+                  "count": 119,
+                  "detected": 119,
+                  "recall": 1.0
+                },
+                "scanning": {
+                  "count": 22140,
+                  "detected": 2899,
+                  "recall": 0.13093947606142728
+                },
+                "xss": {
+                  "count": 14273,
+                  "detected": 5590,
+                  "recall": 0.3916485672248301
+                }
+              },
+              "fp": 1840,
+              "fpr": 0.05114378630791895,
+              "n": 99769,
+              "recall": 0.4660929270127916,
+              "standardized_pauc_1pct": 0.5611134777672859,
+              "tp": 29733
+            }
+          },
+          "own_coverage": {
+            "all_attack": 63995,
+            "all_normal": 36005,
+            "all_rows": 100000,
+            "attack": 63792,
+            "families": {
+              "Benign": {
+                "all": 36005,
+                "retained": 35977
+              },
+              "backdoor": {
+                "all": 202,
+                "retained": 202
+              },
+              "ddos": {
+                "all": 11949,
+                "retained": 11949
+              },
+              "dos": {
+                "all": 4171,
+                "retained": 4094
+              },
+              "injection": {
+                "all": 4078,
+                "retained": 4078
+              },
+              "mitm": {
+                "all": 146,
+                "retained": 145
+              },
+              "password": {
+                "all": 6792,
+                "retained": 6792
+              },
+              "ransomware": {
+                "all": 119,
+                "retained": 119
+              },
+              "scanning": {
+                "all": 22140,
+                "retained": 22140
+              },
+              "xss": {
+                "all": 14398,
+                "retained": 14273
+              }
+            },
+            "mask_sha256": "f479be47d69d6ca063709158702416f20af8dc5f7cfb2fd533925fa8b793013f",
+            "normal": 35977,
+            "rows": 99769
+          }
+        },
+        "rf": {
+          "common": {
+            "0.01": {
+              "family": {
+                "backdoor": {
+                  "count": 202,
+                  "detected": 201,
+                  "recall": 0.995049504950495
+                },
+                "ddos": {
+                  "count": 11949,
+                  "detected": 7437,
+                  "recall": 0.62239517951293
+                },
+                "dos": {
+                  "count": 4094,
+                  "detected": 240,
+                  "recall": 0.05862237420615535
+                },
+                "injection": {
+                  "count": 4078,
+                  "detected": 1345,
+                  "recall": 0.32981853849926435
+                },
+                "mitm": {
+                  "count": 145,
+                  "detected": 34,
+                  "recall": 0.23448275862068965
+                },
+                "password": {
+                  "count": 6791,
+                  "detected": 3157,
+                  "recall": 0.46487998821970256
+                },
+                "ransomware": {
+                  "count": 119,
+                  "detected": 105,
+                  "recall": 0.8823529411764706
+                },
+                "scanning": {
+                  "count": 22140,
+                  "detected": 1899,
+                  "recall": 0.08577235772357723
+                },
+                "xss": {
+                  "count": 14273,
+                  "detected": 2581,
+                  "recall": 0.1808309395361872
+                }
+              },
+              "fp": 350,
+              "fpr": 0.009729248901984767,
+              "n": 99765,
+              "recall": 0.2664795974353749,
+              "standardized_pauc_1pct": 0.5726056305308441,
+              "tp": 16999
+            },
+            "0.05": {
+              "family": {
+                "backdoor": {
+                  "count": 202,
+                  "detected": 201,
+                  "recall": 0.995049504950495
+                },
+                "ddos": {
+                  "count": 11949,
+                  "detected": 11654,
+                  "recall": 0.9753117415683321
+                },
+                "dos": {
+                  "count": 4094,
+                  "detected": 410,
+                  "recall": 0.10014655593551539
+                },
+                "injection": {
+                  "count": 4078,
+                  "detected": 2831,
+                  "recall": 0.694212849435998
+                },
+                "mitm": {
+                  "count": 145,
+                  "detected": 50,
+                  "recall": 0.3448275862068966
+                },
+                "password": {
+                  "count": 6791,
+                  "detected": 5513,
+                  "recall": 0.8118097481961419
+                },
+                "ransomware": {
+                  "count": 119,
+                  "detected": 116,
+                  "recall": 0.9747899159663865
+                },
+                "scanning": {
+                  "count": 22140,
+                  "detected": 2899,
+                  "recall": 0.13093947606142728
+                },
+                "xss": {
+                  "count": 14273,
+                  "detected": 6363,
+                  "recall": 0.44580676802354097
+                }
+              },
+              "fp": 1809,
+              "fpr": 0.05028631789625841,
+              "n": 99765,
+              "recall": 0.4708657961154395,
+              "standardized_pauc_1pct": 0.5726056305308441,
+              "tp": 30037
+            }
+          },
+          "own": {
+            "0.01": {
+              "family": {
+                "backdoor": {
+                  "count": 202,
+                  "detected": 201,
+                  "recall": 0.995049504950495
+                },
+                "ddos": {
+                  "count": 11949,
+                  "detected": 7437,
+                  "recall": 0.62239517951293
+                },
+                "dos": {
+                  "count": 4094,
+                  "detected": 240,
+                  "recall": 0.05862237420615535
+                },
+                "injection": {
+                  "count": 4078,
+                  "detected": 1345,
+                  "recall": 0.32981853849926435
+                },
+                "mitm": {
+                  "count": 145,
+                  "detected": 34,
+                  "recall": 0.23448275862068965
+                },
+                "password": {
+                  "count": 6792,
+                  "detected": 3158,
+                  "recall": 0.4649587750294464
+                },
+                "ransomware": {
+                  "count": 119,
+                  "detected": 105,
+                  "recall": 0.8823529411764706
+                },
+                "scanning": {
+                  "count": 22140,
+                  "detected": 1899,
+                  "recall": 0.08577235772357723
+                },
+                "xss": {
+                  "count": 14273,
+                  "detected": 2581,
+                  "recall": 0.1808309395361872
+                }
+              },
+              "fp": 350,
+              "fpr": 0.009728437612919366,
+              "n": 99769,
+              "recall": 0.26649109606220217,
+              "standardized_pauc_1pct": 0.5726151889299973,
+              "tp": 17000
+            },
+            "0.05": {
+              "family": {
+                "backdoor": {
+                  "count": 202,
+                  "detected": 201,
+                  "recall": 0.995049504950495
+                },
+                "ddos": {
+                  "count": 11949,
+                  "detected": 11654,
+                  "recall": 0.9753117415683321
+                },
+                "dos": {
+                  "count": 4094,
+                  "detected": 410,
+                  "recall": 0.10014655593551539
+                },
+                "injection": {
+                  "count": 4078,
+                  "detected": 2831,
+                  "recall": 0.694212849435998
+                },
+                "mitm": {
+                  "count": 145,
+                  "detected": 50,
+                  "recall": 0.3448275862068966
+                },
+                "password": {
+                  "count": 6792,
+                  "detected": 5514,
+                  "recall": 0.8118374558303887
+                },
+                "ransomware": {
+                  "count": 119,
+                  "detected": 116,
+                  "recall": 0.9747899159663865
+                },
+                "scanning": {
+                  "count": 22140,
+                  "detected": 2899,
+                  "recall": 0.13093947606142728
+                },
+                "xss": {
+                  "count": 14273,
+                  "detected": 6363,
+                  "recall": 0.44580676802354097
+                }
+              },
+              "fp": 1812,
+              "fpr": 0.0503655112988854,
+              "n": 99769,
+              "recall": 0.470874090795084,
+              "standardized_pauc_1pct": 0.5726151889299973,
+              "tp": 30038
+            }
+          },
+          "own_coverage": {
+            "all_attack": 63995,
+            "all_normal": 36005,
+            "all_rows": 100000,
+            "attack": 63792,
+            "families": {
+              "Benign": {
+                "all": 36005,
+                "retained": 35977
+              },
+              "backdoor": {
+                "all": 202,
+                "retained": 202
+              },
+              "ddos": {
+                "all": 11949,
+                "retained": 11949
+              },
+              "dos": {
+                "all": 4171,
+                "retained": 4094
+              },
+              "injection": {
+                "all": 4078,
+                "retained": 4078
+              },
+              "mitm": {
+                "all": 146,
+                "retained": 145
+              },
+              "password": {
+                "all": 6792,
+                "retained": 6792
+              },
+              "ransomware": {
+                "all": 119,
+                "retained": 119
+              },
+              "scanning": {
+                "all": 22140,
+                "retained": 22140
+              },
+              "xss": {
+                "all": 14398,
+                "retained": 14273
+              }
+            },
+            "mask_sha256": "f479be47d69d6ca063709158702416f20af8dc5f7cfb2fd533925fa8b793013f",
+            "normal": 35977,
+            "rows": 99769
+          }
+        }
+      },
+      "references": [
+        "ae_train",
+        "feature_weight",
+        "threshold_calibration",
+        "validation"
+      ]
+    }
+  }
+}

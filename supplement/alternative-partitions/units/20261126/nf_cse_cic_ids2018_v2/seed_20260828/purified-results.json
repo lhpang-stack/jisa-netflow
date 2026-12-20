@@ -1,0 +1,2561 @@
+{
+  "decision_sha256": "c8a8310cf515cf891c27e0b4a011aefc190142c4fcff5df80b616a0aed6d15e2",
+  "evaluations": {
+    "test_balanced": {
+      "common_coverage": {
+        "all_attack": 30000,
+        "all_normal": 30000,
+        "all_rows": 60000,
+        "attack": 29992,
+        "families": {
+          "Benign": {
+            "all": 30000,
+            "retained": 29950
+          },
+          "Bot": {
+            "all": 1925,
+            "retained": 1925
+          },
+          "Brute Force -Web": {
+            "all": 101,
+            "retained": 100
+          },
+          "Brute Force -XSS": {
+            "all": 92,
+            "retained": 92
+          },
+          "DDOS attack-HOIC": {
+            "all": 13787,
+            "retained": 13783
+          },
+          "DDOS attack-LOIC-UDP": {
+            "all": 111,
+            "retained": 111
+          },
+          "DDoS attacks-LOIC-HTTP": {
+            "all": 4038,
+            "retained": 4038
+          },
+          "DoS attacks-GoldenEye": {
+            "all": 438,
+            "retained": 438
+          },
+          "DoS attacks-Hulk": {
+            "all": 5654,
+            "retained": 5654
+          },
+          "DoS attacks-SlowHTTPTest": {
+            "all": 258,
+            "retained": 258
+          },
+          "DoS attacks-Slowloris": {
+            "all": 198,
+            "retained": 198
+          },
+          "FTP-BruteForce": {
+            "all": 404,
+            "retained": 404
+          },
+          "Infilteration": {
+            "all": 1596,
+            "retained": 1593
+          },
+          "SQL Injection": {
+            "all": 85,
+            "retained": 85
+          },
+          "SSH-Bruteforce": {
+            "all": 1313,
+            "retained": 1313
+          }
+        },
+        "mask_sha256": "0d0a175825d0611275766f353b962db3c955427715f614dd95acd2b3f2d14870",
+        "normal": 29950,
+        "rows": 59942
+      },
+      "input_sha256": {
+        "X": "069ca2d57c3b6041f589a258a24227ae9bbd00d6cd2fcfb335da2f38dcef62a5",
+        "attack": "3ad1232bae747c7defdf1c27e3e30ff3bbeaee35803082f3069372b96190a0d4",
+        "source_row_index": "1b5697c20708323e7357b1bee2637a818a74ce0a9023fca24d3b0755ef2bf9f1",
+        "y": "669f8cf7e20981c0f7052672873ff31c521e0e4b962c2bbc4bfb6c4084dfce81"
+      },
+      "methods": {
+        "hard": {
+          "common": {
+            "0.01": {
+              "family": {
+                "Bot": {
+                  "count": 1925,
+                  "detected": 134,
+                  "recall": 0.06961038961038961
+                },
+                "Brute Force -Web": {
+                  "count": 100,
+                  "detected": 25,
+                  "recall": 0.25
+                },
+                "Brute Force -XSS": {
+                  "count": 92,
+                  "detected": 15,
+                  "recall": 0.16304347826086957
+                },
+                "DDOS attack-HOIC": {
+                  "count": 13783,
+                  "detected": 1930,
+                  "recall": 0.14002757019516796
+                },
+                "DDOS attack-LOIC-UDP": {
+                  "count": 111,
+                  "detected": 111,
+                  "recall": 1.0
+                },
+                "DDoS attacks-LOIC-HTTP": {
+                  "count": 4038,
+                  "detected": 3594,
+                  "recall": 0.8900445765230312
+                },
+                "DoS attacks-GoldenEye": {
+                  "count": 438,
+                  "detected": 432,
+                  "recall": 0.9863013698630136
+                },
+                "DoS attacks-Hulk": {
+                  "count": 5654,
+                  "detected": 5083,
+                  "recall": 0.8990095507605235
+                },
+                "DoS attacks-SlowHTTPTest": {
+                  "count": 258,
+                  "detected": 258,
+                  "recall": 1.0
+                },
+                "DoS attacks-Slowloris": {
+                  "count": 198,
+                  "detected": 147,
+                  "recall": 0.7424242424242424
+                },
+                "FTP-BruteForce": {
+                  "count": 404,
+                  "detected": 404,
+                  "recall": 1.0
+                },
+                "Infilteration": {
+                  "count": 1593,
+                  "detected": 367,
+                  "recall": 0.23038292529817953
+                },
+                "SQL Injection": {
+                  "count": 85,
+                  "detected": 13,
+                  "recall": 0.15294117647058825
+                },
+                "SSH-Bruteforce": {
+                  "count": 1313,
+                  "detected": 1313,
+                  "recall": 1.0
+                }
+              },
+              "fp": 356,
+              "fpr": 0.011886477462437395,
+              "n": 59942,
+              "recall": 0.4609895972259269,
+              "standardized_pauc_1pct": 0.6211962902302088,
+              "tp": 13826
+            },
+            "0.05": {
+              "family": {
+                "Bot": {
+                  "count": 1925,
+                  "detected": 1925,
+                  "recall": 1.0
+                },
+                "Brute Force -Web": {
+                  "count": 100,
+                  "detected": 96,
+                  "recall": 0.96
+                },
+                "Brute Force -XSS": {
+                  "count": 92,
+                  "detected": 83,
+                  "recall": 0.9021739130434783
+                },
+                "DDOS attack-HOIC": {
+                  "count": 13783,
+                  "detected": 13171,
+                  "recall": 0.9555974751505478
+                },
+                "DDOS attack-LOIC-UDP": {
+                  "count": 111,
+                  "detected": 111,
+                  "recall": 1.0
+                },
+                "DDoS attacks-LOIC-HTTP": {
+                  "count": 4038,
+                  "detected": 4038,
+                  "recall": 1.0
+                },
+                "DoS attacks-GoldenEye": {
+                  "count": 438,
+                  "detected": 438,
+                  "recall": 1.0
+                },
+                "DoS attacks-Hulk": {
+                  "count": 5654,
+                  "detected": 5498,
+                  "recall": 0.9724089140431553
+                },
+                "DoS attacks-SlowHTTPTest": {
+                  "count": 258,
+                  "detected": 258,
+                  "recall": 1.0
+                },
+                "DoS attacks-Slowloris": {
+                  "count": 198,
+                  "detected": 168,
+                  "recall": 0.8484848484848485
+                },
+                "FTP-BruteForce": {
+                  "count": 404,
+                  "detected": 404,
+                  "recall": 1.0
+                },
+                "Infilteration": {
+                  "count": 1593,
+                  "detected": 456,
+                  "recall": 0.2862523540489642
+                },
+                "SQL Injection": {
+                  "count": 85,
+                  "detected": 75,
+                  "recall": 0.8823529411764706
+                },
+                "SSH-Bruteforce": {
+                  "count": 1313,
+                  "detected": 1313,
+                  "recall": 1.0
+                }
+              },
+              "fp": 1547,
+              "fpr": 0.05165275459098498,
+              "n": 59942,
+              "recall": 0.9347159242464658,
+              "standardized_pauc_1pct": 0.6211962902302088,
+              "tp": 28034
+            }
+          },
+          "own": {
+            "0.01": {
+              "family": {
+                "Bot": {
+                  "count": 1925,
+                  "detected": 134,
+                  "recall": 0.06961038961038961
+                },
+                "Brute Force -Web": {
+                  "count": 100,
+                  "detected": 25,
+                  "recall": 0.25
+                },
+                "Brute Force -XSS": {
+                  "count": 92,
+                  "detected": 15,
+                  "recall": 0.16304347826086957
+                },
+                "DDOS attack-HOIC": {
+                  "count": 13783,
+                  "detected": 1930,
+                  "recall": 0.14002757019516796
+                },
+                "DDOS attack-LOIC-UDP": {
+                  "count": 111,
+                  "detected": 111,
+                  "recall": 1.0
+                },
+                "DDoS attacks-LOIC-HTTP": {
+                  "count": 4038,
+                  "detected": 3594,
+                  "recall": 0.8900445765230312
+                },
+                "DoS attacks-GoldenEye": {
+                  "count": 438,
+                  "detected": 432,
+                  "recall": 0.9863013698630136
+                },
+                "DoS attacks-Hulk": {
+                  "count": 5654,
+                  "detected": 5083,
+                  "recall": 0.8990095507605235
+                },
+                "DoS attacks-SlowHTTPTest": {
+                  "count": 258,
+                  "detected": 258,
+                  "recall": 1.0
+                },
+                "DoS attacks-Slowloris": {
+                  "count": 198,
+                  "detected": 147,
+                  "recall": 0.7424242424242424
+                },
+                "FTP-BruteForce": {
+                  "count": 404,
+                  "detected": 404,
+                  "recall": 1.0
+                },
+                "Infilteration": {
+                  "count": 1593,
+                  "detected": 367,
+                  "recall": 0.23038292529817953
+                },
+                "SQL Injection": {
+                  "count": 85,
+                  "detected": 13,
+                  "recall": 0.15294117647058825
+                },
+                "SSH-Bruteforce": {
+                  "count": 1313,
+                  "detected": 1313,
+                  "recall": 1.0
+                }
+              },
+              "fp": 356,
+              "fpr": 0.011886477462437395,
+              "n": 59942,
+              "recall": 0.4609895972259269,
+              "standardized_pauc_1pct": 0.6211962902302088,
+              "tp": 13826
+            },
+            "0.05": {
+              "family": {
+                "Bot": {
+                  "count": 1925,
+                  "detected": 1925,
+                  "recall": 1.0
+                },
+                "Brute Force -Web": {
+                  "count": 100,
+                  "detected": 96,
+                  "recall": 0.96
+                },
+                "Brute Force -XSS": {
+                  "count": 92,
+                  "detected": 83,
+                  "recall": 0.9021739130434783
+                },
+                "DDOS attack-HOIC": {
+                  "count": 13783,
+                  "detected": 13171,
+                  "recall": 0.9555974751505478
+                },
+                "DDOS attack-LOIC-UDP": {
+                  "count": 111,
+                  "detected": 111,
+                  "recall": 1.0
+                },
+                "DDoS attacks-LOIC-HTTP": {
+                  "count": 4038,
+                  "detected": 4038,
+                  "recall": 1.0
+                },
+                "DoS attacks-GoldenEye": {
+                  "count": 438,
+                  "detected": 438,
+                  "recall": 1.0
+                },
+                "DoS attacks-Hulk": {
+                  "count": 5654,
+                  "detected": 5498,
+                  "recall": 0.9724089140431553
+                },
+                "DoS attacks-SlowHTTPTest": {
+                  "count": 258,
+                  "detected": 258,
+                  "recall": 1.0
+                },
+                "DoS attacks-Slowloris": {
+                  "count": 198,
+                  "detected": 168,
+                  "recall": 0.8484848484848485
+                },
+                "FTP-BruteForce": {
+                  "count": 404,
+                  "detected": 404,
+                  "recall": 1.0
+                },
+                "Infilteration": {
+                  "count": 1593,
+                  "detected": 456,
+                  "recall": 0.2862523540489642
+                },
+                "SQL Injection": {
+                  "count": 85,
+                  "detected": 75,
+                  "recall": 0.8823529411764706
+                },
+                "SSH-Bruteforce": {
+                  "count": 1313,
+                  "detected": 1313,
+                  "recall": 1.0
+                }
+              },
+              "fp": 1547,
+              "fpr": 0.05165275459098498,
+              "n": 59942,
+              "recall": 0.9347159242464658,
+              "standardized_pauc_1pct": 0.6211962902302088,
+              "tp": 28034
+            }
+          },
+          "own_coverage": {
+            "all_attack": 30000,
+            "all_normal": 30000,
+            "all_rows": 60000,
+            "attack": 29992,
+            "families": {
+              "Benign": {
+                "all": 30000,
+                "retained": 29950
+              },
+              "Bot": {
+                "all": 1925,
+                "retained": 1925
+              },
+              "Brute Force -Web": {
+                "all": 101,
+                "retained": 100
+              },
+              "Brute Force -XSS": {
+                "all": 92,
+                "retained": 92
+              },
+              "DDOS attack-HOIC": {
+                "all": 13787,
+                "retained": 13783
+              },
+              "DDOS attack-LOIC-UDP": {
+                "all": 111,
+                "retained": 111
+              },
+              "DDoS attacks-LOIC-HTTP": {
+                "all": 4038,
+                "retained": 4038
+              },
+              "DoS attacks-GoldenEye": {
+                "all": 438,
+                "retained": 438
+              },
+              "DoS attacks-Hulk": {
+                "all": 5654,
+                "retained": 5654
+              },
+              "DoS attacks-SlowHTTPTest": {
+                "all": 258,
+                "retained": 258
+              },
+              "DoS attacks-Slowloris": {
+                "all": 198,
+                "retained": 198
+              },
+              "FTP-BruteForce": {
+                "all": 404,
+                "retained": 404
+              },
+              "Infilteration": {
+                "all": 1596,
+                "retained": 1593
+              },
+              "SQL Injection": {
+                "all": 85,
+                "retained": 85
+              },
+              "SSH-Bruteforce": {
+                "all": 1313,
+                "retained": 1313
+              }
+            },
+            "mask_sha256": "0d0a175825d0611275766f353b962db3c955427715f614dd95acd2b3f2d14870",
+            "normal": 29950,
+            "rows": 59942
+          }
+        },
+        "ordinary": {
+          "common": {
+            "0.01": {
+              "family": {
+                "Bot": {
+                  "count": 1925,
+                  "detected": 133,
+                  "recall": 0.06909090909090909
+                },
+                "Brute Force -Web": {
+                  "count": 100,
+                  "detected": 23,
+                  "recall": 0.23
+                },
+                "Brute Force -XSS": {
+                  "count": 92,
+                  "detected": 15,
+                  "recall": 0.16304347826086957
+                },
+                "DDOS attack-HOIC": {
+                  "count": 13783,
+                  "detected": 1196,
+                  "recall": 0.08677356163389682
+                },
+                "DDOS attack-LOIC-UDP": {
+                  "count": 111,
+                  "detected": 111,
+                  "recall": 1.0
+                },
+                "DDoS attacks-LOIC-HTTP": {
+                  "count": 4038,
+                  "detected": 3334,
+                  "recall": 0.8256562654779593
+                },
+                "DoS attacks-GoldenEye": {
+                  "count": 438,
+                  "detected": 414,
+                  "recall": 0.9452054794520548
+                },
+                "DoS attacks-Hulk": {
+                  "count": 5654,
+                  "detected": 4586,
+                  "recall": 0.8111071807569862
+                },
+                "DoS attacks-SlowHTTPTest": {
+                  "count": 258,
+                  "detected": 258,
+                  "recall": 1.0
+                },
+                "DoS attacks-Slowloris": {
+                  "count": 198,
+                  "detected": 149,
+                  "recall": 0.7525252525252525
+                },
+                "FTP-BruteForce": {
+                  "count": 404,
+                  "detected": 404,
+                  "recall": 1.0
+                },
+                "Infilteration": {
+                  "count": 1593,
+                  "detected": 71,
+                  "recall": 0.044569993722536096
+                },
+                "SQL Injection": {
+                  "count": 85,
+                  "detected": 8,
+                  "recall": 0.09411764705882353
+                },
+                "SSH-Bruteforce": {
+                  "count": 1313,
+                  "detected": 209,
+                  "recall": 0.15917745620715917
+                }
+              },
+              "fp": 363,
+              "fpr": 0.012120200333889816,
+              "n": 59942,
+              "recall": 0.36379701253667646,
+              "standardized_pauc_1pct": 0.6074302627097541,
+              "tp": 10911
+            },
+            "0.05": {
+              "family": {
+                "Bot": {
+                  "count": 1925,
+                  "detected": 1925,
+                  "recall": 1.0
+                },
+                "Brute Force -Web": {
+                  "count": 100,
+                  "detected": 66,
+                  "recall": 0.66
+                },
+                "Brute Force -XSS": {
+                  "count": 92,
+                  "detected": 43,
+                  "recall": 0.4673913043478261
+                },
+                "DDOS attack-HOIC": {
+                  "count": 13783,
+                  "detected": 7922,
+                  "recall": 0.5747660161067982
+                },
+                "DDOS attack-LOIC-UDP": {
+                  "count": 111,
+                  "detected": 111,
+                  "recall": 1.0
+                },
+                "DDoS attacks-LOIC-HTTP": {
+                  "count": 4038,
+                  "detected": 4038,
+                  "recall": 1.0
+                },
+                "DoS attacks-GoldenEye": {
+                  "count": 438,
+                  "detected": 438,
+                  "recall": 1.0
+                },
+                "DoS attacks-Hulk": {
+                  "count": 5654,
+                  "detected": 5405,
+                  "recall": 0.9559603820304209
+                },
+                "DoS attacks-SlowHTTPTest": {
+                  "count": 258,
+                  "detected": 258,
+                  "recall": 1.0
+                },
+                "DoS attacks-Slowloris": {
+                  "count": 198,
+                  "detected": 149,
+                  "recall": 0.7525252525252525
+                },
+                "FTP-BruteForce": {
+                  "count": 404,
+                  "detected": 404,
+                  "recall": 1.0
+                },
+                "Infilteration": {
+                  "count": 1593,
+                  "detected": 444,
+                  "recall": 0.2787193973634652
+                },
+                "SQL Injection": {
+                  "count": 85,
+                  "detected": 39,
+                  "recall": 0.4588235294117647
+                },
+                "SSH-Bruteforce": {
+                  "count": 1313,
+                  "detected": 1313,
+                  "recall": 1.0
+                }
+              },
+              "fp": 1584,
+              "fpr": 0.0528881469115192,
+              "n": 59942,
+              "recall": 0.7520338757001868,
+              "standardized_pauc_1pct": 0.6074302627097541,
+              "tp": 22555
+            }
+          },
+          "own": {
+            "0.01": {
+              "family": {
+                "Bot": {
+                  "count": 1925,
+                  "detected": 133,
+                  "recall": 0.06909090909090909
+                },
+                "Brute Force -Web": {
+                  "count": 100,
+                  "detected": 23,
+                  "recall": 0.23
+                },
+                "Brute Force -XSS": {
+                  "count": 92,
+                  "detected": 15,
+                  "recall": 0.16304347826086957
+                },
+                "DDOS attack-HOIC": {
+                  "count": 13783,
+                  "detected": 1196,
+                  "recall": 0.08677356163389682
+                },
+                "DDOS attack-LOIC-UDP": {
+                  "count": 111,
+                  "detected": 111,
+                  "recall": 1.0
+                },
+                "DDoS attacks-LOIC-HTTP": {
+                  "count": 4038,
+                  "detected": 3334,
+                  "recall": 0.8256562654779593
+                },
+                "DoS attacks-GoldenEye": {
+                  "count": 438,
+                  "detected": 414,
+                  "recall": 0.9452054794520548
+                },
+                "DoS attacks-Hulk": {
+                  "count": 5654,
+                  "detected": 4586,
+                  "recall": 0.8111071807569862
+                },
+                "DoS attacks-SlowHTTPTest": {
+                  "count": 258,
+                  "detected": 258,
+                  "recall": 1.0
+                },
+                "DoS attacks-Slowloris": {
+                  "count": 198,
+                  "detected": 149,
+                  "recall": 0.7525252525252525
+                },
+                "FTP-BruteForce": {
+                  "count": 404,
+                  "detected": 404,
+                  "recall": 1.0
+                },
+                "Infilteration": {
+                  "count": 1593,
+                  "detected": 71,
+                  "recall": 0.044569993722536096
+                },
+                "SQL Injection": {
+                  "count": 85,
+                  "detected": 8,
+                  "recall": 0.09411764705882353
+                },
+                "SSH-Bruteforce": {
+                  "count": 1313,
+                  "detected": 209,
+                  "recall": 0.15917745620715917
+                }
+              },
+              "fp": 363,
+              "fpr": 0.012114941761505857,
+              "n": 59955,
+              "recall": 0.36379701253667646,
+              "standardized_pauc_1pct": 0.6074568917718244,
+              "tp": 10911
+            },
+            "0.05": {
+              "family": {
+                "Bot": {
+                  "count": 1925,
+                  "detected": 1925,
+                  "recall": 1.0
+                },
+                "Brute Force -Web": {
+                  "count": 100,
+                  "detected": 66,
+                  "recall": 0.66
+                },
+                "Brute Force -XSS": {
+                  "count": 92,
+                  "detected": 43,
+                  "recall": 0.4673913043478261
+                },
+                "DDOS attack-HOIC": {
+                  "count": 13783,
+                  "detected": 7922,
+                  "recall": 0.5747660161067982
+                },
+                "DDOS attack-LOIC-UDP": {
+                  "count": 111,
+                  "detected": 111,
+                  "recall": 1.0
+                },
+                "DDoS attacks-LOIC-HTTP": {
+                  "count": 4038,
+                  "detected": 4038,
+                  "recall": 1.0
+                },
+                "DoS attacks-GoldenEye": {
+                  "count": 438,
+                  "detected": 438,
+                  "recall": 1.0
+                },
+                "DoS attacks-Hulk": {
+                  "count": 5654,
+                  "detected": 5405,
+                  "recall": 0.9559603820304209
+                },
+                "DoS attacks-SlowHTTPTest": {
+                  "count": 258,
+                  "detected": 258,
+                  "recall": 1.0
+                },
+                "DoS attacks-Slowloris": {
+                  "count": 198,
+                  "detected": 149,
+                  "recall": 0.7525252525252525
+                },
+                "FTP-BruteForce": {
+                  "count": 404,
+                  "detected": 404,
+                  "recall": 1.0
+                },
+                "Infilteration": {
+                  "count": 1593,
+                  "detected": 444,
+                  "recall": 0.2787193973634652
+                },
+                "SQL Injection": {
+                  "count": 85,
+                  "detected": 39,
+                  "recall": 0.4588235294117647
+                },
+                "SSH-Bruteforce": {
+                  "count": 1313,
+                  "detected": 1313,
+                  "recall": 1.0
+                }
+              },
+              "fp": 1585,
+              "fpr": 0.0528985749090545,
+              "n": 59955,
+              "recall": 0.7520338757001868,
+              "standardized_pauc_1pct": 0.6074568917718244,
+              "tp": 22555
+            }
+          },
+          "own_coverage": {
+            "all_attack": 30000,
+            "all_normal": 30000,
+            "all_rows": 60000,
+            "attack": 29992,
+            "families": {
+              "Benign": {
+                "all": 30000,
+                "retained": 29963
+              },
+              "Bot": {
+                "all": 1925,
+                "retained": 1925
+              },
+              "Brute Force -Web": {
+                "all": 101,
+                "retained": 100
+              },
+              "Brute Force -XSS": {
+                "all": 92,
+                "retained": 92
+              },
+              "DDOS attack-HOIC": {
+                "all": 13787,
+                "retained": 13783
+              },
+              "DDOS attack-LOIC-UDP": {
+                "all": 111,
+                "retained": 111
+              },
+              "DDoS attacks-LOIC-HTTP": {
+                "all": 4038,
+                "retained": 4038
+              },
+              "DoS attacks-GoldenEye": {
+                "all": 438,
+                "retained": 438
+              },
+              "DoS attacks-Hulk": {
+                "all": 5654,
+                "retained": 5654
+              },
+              "DoS attacks-SlowHTTPTest": {
+                "all": 258,
+                "retained": 258
+              },
+              "DoS attacks-Slowloris": {
+                "all": 198,
+                "retained": 198
+              },
+              "FTP-BruteForce": {
+                "all": 404,
+                "retained": 404
+              },
+              "Infilteration": {
+                "all": 1596,
+                "retained": 1593
+              },
+              "SQL Injection": {
+                "all": 85,
+                "retained": 85
+              },
+              "SSH-Bruteforce": {
+                "all": 1313,
+                "retained": 1313
+              }
+            },
+            "mask_sha256": "fe89723c9d449bb6b3bdcd31fc295ce4ccdcc24341444dad80904e8560b0c452",
+            "normal": 29963,
+            "rows": 59955
+          }
+        },
+        "rf": {
+          "common": {
+            "0.01": {
+              "family": {
+                "Bot": {
+                  "count": 1925,
+                  "detected": 1847,
+                  "recall": 0.9594805194805195
+                },
+                "Brute Force -Web": {
+                  "count": 100,
+                  "detected": 25,
+                  "recall": 0.25
+                },
+                "Brute Force -XSS": {
+                  "count": 92,
+                  "detected": 15,
+                  "recall": 0.16304347826086957
+                },
+                "DDOS attack-HOIC": {
+                  "count": 13783,
+                  "detected": 1845,
+                  "recall": 0.13386055285496626
+                },
+                "DDOS attack-LOIC-UDP": {
+                  "count": 111,
+                  "detected": 111,
+                  "recall": 1.0
+                },
+                "DDoS attacks-LOIC-HTTP": {
+                  "count": 4038,
+                  "detected": 3535,
+                  "recall": 0.8754333828628034
+                },
+                "DoS attacks-GoldenEye": {
+                  "count": 438,
+                  "detected": 421,
+                  "recall": 0.9611872146118722
+                },
+                "DoS attacks-Hulk": {
+                  "count": 5654,
+                  "detected": 5178,
+                  "recall": 0.9158118146444995
+                },
+                "DoS attacks-SlowHTTPTest": {
+                  "count": 258,
+                  "detected": 258,
+                  "recall": 1.0
+                },
+                "DoS attacks-Slowloris": {
+                  "count": 198,
+                  "detected": 149,
+                  "recall": 0.7525252525252525
+                },
+                "FTP-BruteForce": {
+                  "count": 404,
+                  "detected": 404,
+                  "recall": 1.0
+                },
+                "Infilteration": {
+                  "count": 1593,
+                  "detected": 366,
+                  "recall": 0.2297551789077213
+                },
+                "SQL Injection": {
+                  "count": 85,
+                  "detected": 15,
+                  "recall": 0.17647058823529413
+                },
+                "SSH-Bruteforce": {
+                  "count": 1313,
+                  "detected": 1313,
+                  "recall": 1.0
+                }
+              },
+              "fp": 326,
+              "fpr": 0.010884808013355592,
+              "n": 59942,
+              "recall": 0.5162043211523073,
+              "standardized_pauc_1pct": 0.6181605229318412,
+              "tp": 15482
+            },
+            "0.05": {
+              "family": {
+                "Bot": {
+                  "count": 1925,
+                  "detected": 1925,
+                  "recall": 1.0
+                },
+                "Brute Force -Web": {
+                  "count": 100,
+                  "detected": 99,
+                  "recall": 0.99
+                },
+                "Brute Force -XSS": {
+                  "count": 92,
+                  "detected": 89,
+                  "recall": 0.967391304347826
+                },
+                "DDOS attack-HOIC": {
+                  "count": 13783,
+                  "detected": 13783,
+                  "recall": 1.0
+                },
+                "DDOS attack-LOIC-UDP": {
+                  "count": 111,
+                  "detected": 111,
+                  "recall": 1.0
+                },
+                "DDoS attacks-LOIC-HTTP": {
+                  "count": 4038,
+                  "detected": 4038,
+                  "recall": 1.0
+                },
+                "DoS attacks-GoldenEye": {
+                  "count": 438,
+                  "detected": 438,
+                  "recall": 1.0
+                },
+                "DoS attacks-Hulk": {
+                  "count": 5654,
+                  "detected": 5465,
+                  "recall": 0.9665723381676689
+                },
+                "DoS attacks-SlowHTTPTest": {
+                  "count": 258,
+                  "detected": 258,
+                  "recall": 1.0
+                },
+                "DoS attacks-Slowloris": {
+                  "count": 198,
+                  "detected": 149,
+                  "recall": 0.7525252525252525
+                },
+                "FTP-BruteForce": {
+                  "count": 404,
+                  "detected": 404,
+                  "recall": 1.0
+                },
+                "Infilteration": {
+                  "count": 1593,
+                  "detected": 460,
+                  "recall": 0.28876333961079725
+                },
+                "SQL Injection": {
+                  "count": 85,
+                  "detected": 81,
+                  "recall": 0.9529411764705882
+                },
+                "SSH-Bruteforce": {
+                  "count": 1313,
+                  "detected": 1313,
+                  "recall": 1.0
+                }
+              },
+              "fp": 1563,
+              "fpr": 0.052186978297161936,
+              "n": 59942,
+              "recall": 0.9540210722859429,
+              "standardized_pauc_1pct": 0.6181605229318412,
+              "tp": 28613
+            }
+          },
+          "own": {
+            "0.01": {
+              "family": {
+                "Bot": {
+                  "count": 1925,
+                  "detected": 1847,
+                  "recall": 0.9594805194805195
+                },
+                "Brute Force -Web": {
+                  "count": 100,
+                  "detected": 25,
+                  "recall": 0.25
+                },
+                "Brute Force -XSS": {
+                  "count": 92,
+                  "detected": 15,
+                  "recall": 0.16304347826086957
+                },
+                "DDOS attack-HOIC": {
+                  "count": 13783,
+                  "detected": 1845,
+                  "recall": 0.13386055285496626
+                },
+                "DDOS attack-LOIC-UDP": {
+                  "count": 111,
+                  "detected": 111,
+                  "recall": 1.0
+                },
+                "DDoS attacks-LOIC-HTTP": {
+                  "count": 4038,
+                  "detected": 3535,
+                  "recall": 0.8754333828628034
+                },
+                "DoS attacks-GoldenEye": {
+                  "count": 438,
+                  "detected": 421,
+                  "recall": 0.9611872146118722
+                },
+                "DoS attacks-Hulk": {
+                  "count": 5654,
+                  "detected": 5178,
+                  "recall": 0.9158118146444995
+                },
+                "DoS attacks-SlowHTTPTest": {
+                  "count": 258,
+                  "detected": 258,
+                  "recall": 1.0
+                },
+                "DoS attacks-Slowloris": {
+                  "count": 198,
+                  "detected": 149,
+                  "recall": 0.7525252525252525
+                },
+                "FTP-BruteForce": {
+                  "count": 404,
+                  "detected": 404,
+                  "recall": 1.0
+                },
+                "Infilteration": {
+                  "count": 1593,
+                  "detected": 366,
+                  "recall": 0.2297551789077213
+                },
+                "SQL Injection": {
+                  "count": 85,
+                  "detected": 15,
+                  "recall": 0.17647058823529413
+                },
+                "SSH-Bruteforce": {
+                  "count": 1313,
+                  "detected": 1313,
+                  "recall": 1.0
+                }
+              },
+              "fp": 326,
+              "fpr": 0.01088008543870774,
+              "n": 59955,
+              "recall": 0.5162043211523073,
+              "standardized_pauc_1pct": 0.6182120975367831,
+              "tp": 15482
+            },
+            "0.05": {
+              "family": {
+                "Bot": {
+                  "count": 1925,
+                  "detected": 1925,
+                  "recall": 1.0
+                },
+                "Brute Force -Web": {
+                  "count": 100,
+                  "detected": 99,
+                  "recall": 0.99
+                },
+                "Brute Force -XSS": {
+                  "count": 92,
+                  "detected": 89,
+                  "recall": 0.967391304347826
+                },
+                "DDOS attack-HOIC": {
+                  "count": 13783,
+                  "detected": 13783,
+                  "recall": 1.0
+                },
+                "DDOS attack-LOIC-UDP": {
+                  "count": 111,
+                  "detected": 111,
+                  "recall": 1.0
+                },
+                "DDoS attacks-LOIC-HTTP": {
+                  "count": 4038,
+                  "detected": 4038,
+                  "recall": 1.0
+                },
+                "DoS attacks-GoldenEye": {
+                  "count": 438,
+                  "detected": 438,
+                  "recall": 1.0
+                },
+                "DoS attacks-Hulk": {
+                  "count": 5654,
+                  "detected": 5465,
+                  "recall": 0.9665723381676689
+                },
+                "DoS attacks-SlowHTTPTest": {
+                  "count": 258,
+                  "detected": 258,
+                  "recall": 1.0
+                },
+                "DoS attacks-Slowloris": {
+                  "count": 198,
+                  "detected": 149,
+                  "recall": 0.7525252525252525
+                },
+                "FTP-BruteForce": {
+                  "count": 404,
+                  "detected": 404,
+                  "recall": 1.0
+                },
+                "Infilteration": {
+                  "count": 1593,
+                  "detected": 460,
+                  "recall": 0.28876333961079725
+                },
+                "SQL Injection": {
+                  "count": 85,
+                  "detected": 81,
+                  "recall": 0.9529411764705882
+                },
+                "SSH-Bruteforce": {
+                  "count": 1313,
+                  "detected": 1313,
+                  "recall": 1.0
+                }
+              },
+              "fp": 1563,
+              "fpr": 0.052164336014417785,
+              "n": 59955,
+              "recall": 0.9540210722859429,
+              "standardized_pauc_1pct": 0.6182120975367831,
+              "tp": 28613
+            }
+          },
+          "own_coverage": {
+            "all_attack": 30000,
+            "all_normal": 30000,
+            "all_rows": 60000,
+            "attack": 29992,
+            "families": {
+              "Benign": {
+                "all": 30000,
+                "retained": 29963
+              },
+              "Bot": {
+                "all": 1925,
+                "retained": 1925
+              },
+              "Brute Force -Web": {
+                "all": 101,
+                "retained": 100
+              },
+              "Brute Force -XSS": {
+                "all": 92,
+                "retained": 92
+              },
+              "DDOS attack-HOIC": {
+                "all": 13787,
+                "retained": 13783
+              },
+              "DDOS attack-LOIC-UDP": {
+                "all": 111,
+                "retained": 111
+              },
+              "DDoS attacks-LOIC-HTTP": {
+                "all": 4038,
+                "retained": 4038
+              },
+              "DoS attacks-GoldenEye": {
+                "all": 438,
+                "retained": 438
+              },
+              "DoS attacks-Hulk": {
+                "all": 5654,
+                "retained": 5654
+              },
+              "DoS attacks-SlowHTTPTest": {
+                "all": 258,
+                "retained": 258
+              },
+              "DoS attacks-Slowloris": {
+                "all": 198,
+                "retained": 198
+              },
+              "FTP-BruteForce": {
+                "all": 404,
+                "retained": 404
+              },
+              "Infilteration": {
+                "all": 1596,
+                "retained": 1593
+              },
+              "SQL Injection": {
+                "all": 85,
+                "retained": 85
+              },
+              "SSH-Bruteforce": {
+                "all": 1313,
+                "retained": 1313
+              }
+            },
+            "mask_sha256": "fe89723c9d449bb6b3bdcd31fc295ce4ccdcc24341444dad80904e8560b0c452",
+            "normal": 29963,
+            "rows": 59955
+          }
+        }
+      },
+      "references": [
+        "ae_train",
+        "feature_weight",
+        "threshold_calibration",
+        "validation"
+      ]
+    },
+    "test_natural": {
+      "common_coverage": {
+        "all_attack": 11952,
+        "all_normal": 88048,
+        "all_rows": 100000,
+        "attack": 11949,
+        "families": {
+          "Benign": {
+            "all": 88048,
+            "retained": 87886
+          },
+          "Bot": {
+            "all": 755,
+            "retained": 754
+          },
+          "Brute Force -Web": {
+            "all": 38,
+            "retained": 38
+          },
+          "Brute Force -XSS": {
+            "all": 40,
+            "retained": 40
+          },
+          "DDOS attack-HOIC": {
+            "all": 5638,
+            "retained": 5638
+          },
+          "DDOS attack-LOIC-UDP": {
+            "all": 44,
+            "retained": 44
+          },
+          "DDoS attacks-LOIC-HTTP": {
+            "all": 1535,
+            "retained": 1535
+          },
+          "DoS attacks-GoldenEye": {
+            "all": 173,
+            "retained": 173
+          },
+          "DoS attacks-Hulk": {
+            "all": 2201,
+            "retained": 2201
+          },
+          "DoS attacks-SlowHTTPTest": {
+            "all": 98,
+            "retained": 98
+          },
+          "DoS attacks-Slowloris": {
+            "all": 84,
+            "retained": 84
+          },
+          "FTP-BruteForce": {
+            "all": 185,
+            "retained": 185
+          },
+          "Infilteration": {
+            "all": 631,
+            "retained": 629
+          },
+          "SQL Injection": {
+            "all": 27,
+            "retained": 27
+          },
+          "SSH-Bruteforce": {
+            "all": 503,
+            "retained": 503
+          }
+        },
+        "mask_sha256": "ad4187e5e26838db653927c81d932ff1669b1047cc8d11f435b27a095acaef44",
+        "normal": 87886,
+        "rows": 99835
+      },
+      "input_sha256": {
+        "X": "73f75df6bfa6634710e8195a3b331525b5767e794338faa763b6d95d00f20c72",
+        "attack": "720f05b91ae8072ec93768deb9fbe86e60a070abde6419266c2482d8717f3c93",
+        "source_row_index": "b3224216edc1e83455ed2d5d10b5c197757c215e077b9fc1653dc6e978811109",
+        "y": "a3ec74d574c06377f7abf12fb3a26ddcfe2e4e40be666ce4d054d0d57eb83268"
+      },
+      "methods": {
+        "hard": {
+          "common": {
+            "0.01": {
+              "family": {
+                "Bot": {
+                  "count": 754,
+                  "detected": 44,
+                  "recall": 0.058355437665782495
+                },
+                "Brute Force -Web": {
+                  "count": 38,
+                  "detected": 9,
+                  "recall": 0.23684210526315788
+                },
+                "Brute Force -XSS": {
+                  "count": 40,
+                  "detected": 9,
+                  "recall": 0.225
+                },
+                "DDOS attack-HOIC": {
+                  "count": 5638,
+                  "detected": 768,
+                  "recall": 0.1362185172046825
+                },
+                "DDOS attack-LOIC-UDP": {
+                  "count": 44,
+                  "detected": 44,
+                  "recall": 1.0
+                },
+                "DDoS attacks-LOIC-HTTP": {
+                  "count": 1535,
+                  "detected": 1371,
+                  "recall": 0.8931596091205212
+                },
+                "DoS attacks-GoldenEye": {
+                  "count": 173,
+                  "detected": 167,
+                  "recall": 0.9653179190751445
+                },
+                "DoS attacks-Hulk": {
+                  "count": 2201,
+                  "detected": 2005,
+                  "recall": 0.91094956837801
+                },
+                "DoS attacks-SlowHTTPTest": {
+                  "count": 98,
+                  "detected": 98,
+                  "recall": 1.0
+                },
+                "DoS attacks-Slowloris": {
+                  "count": 84,
+                  "detected": 62,
+                  "recall": 0.7380952380952381
+                },
+                "FTP-BruteForce": {
+                  "count": 185,
+                  "detected": 185,
+                  "recall": 1.0
+                },
+                "Infilteration": {
+                  "count": 629,
+                  "detected": 149,
+                  "recall": 0.2368839427662957
+                },
+                "SQL Injection": {
+                  "count": 27,
+                  "detected": 3,
+                  "recall": 0.1111111111111111
+                },
+                "SSH-Bruteforce": {
+                  "count": 503,
+                  "detected": 503,
+                  "recall": 1.0
+                }
+              },
+              "fp": 1027,
+              "fpr": 0.011685592699633617,
+              "n": 99835,
+              "recall": 0.4533433760147293,
+              "standardized_pauc_1pct": 0.6187798684395556,
+              "tp": 5417
+            },
+            "0.05": {
+              "family": {
+                "Bot": {
+                  "count": 754,
+                  "detected": 754,
+                  "recall": 1.0
+                },
+                "Brute Force -Web": {
+                  "count": 38,
+                  "detected": 31,
+                  "recall": 0.8157894736842105
+                },
+                "Brute Force -XSS": {
+                  "count": 40,
+                  "detected": 37,
+                  "recall": 0.925
+                },
+                "DDOS attack-HOIC": {
+                  "count": 5638,
+                  "detected": 5385,
+                  "recall": 0.95512593118127
+                },
+                "DDOS attack-LOIC-UDP": {
+                  "count": 44,
+                  "detected": 44,
+                  "recall": 1.0
+                },
+                "DDoS attacks-LOIC-HTTP": {
+                  "count": 1535,
+                  "detected": 1535,
+                  "recall": 1.0
+                },
+                "DoS attacks-GoldenEye": {
+                  "count": 173,
+                  "detected": 173,
+                  "recall": 1.0
+                },
+                "DoS attacks-Hulk": {
+                  "count": 2201,
+                  "detected": 2145,
+                  "recall": 0.9745570195365743
+                },
+                "DoS attacks-SlowHTTPTest": {
+                  "count": 98,
+                  "detected": 98,
+                  "recall": 1.0
+                },
+                "DoS attacks-Slowloris": {
+                  "count": 84,
+                  "detected": 70,
+                  "recall": 0.8333333333333334
+                },
+                "FTP-BruteForce": {
+                  "count": 185,
+                  "detected": 185,
+                  "recall": 1.0
+                },
+                "Infilteration": {
+                  "count": 629,
+                  "detected": 190,
+                  "recall": 0.302066772655008
+                },
+                "SQL Injection": {
+                  "count": 27,
+                  "detected": 25,
+                  "recall": 0.9259259259259259
+                },
+                "SSH-Bruteforce": {
+                  "count": 503,
+                  "detected": 503,
+                  "recall": 1.0
+                }
+              },
+              "fp": 4457,
+              "fpr": 0.05071342420863391,
+              "n": 99835,
+              "recall": 0.935224704996234,
+              "standardized_pauc_1pct": 0.6187798684395556,
+              "tp": 11175
+            }
+          },
+          "own": {
+            "0.01": {
+              "family": {
+                "Bot": {
+                  "count": 754,
+                  "detected": 44,
+                  "recall": 0.058355437665782495
+                },
+                "Brute Force -Web": {
+                  "count": 38,
+                  "detected": 9,
+                  "recall": 0.23684210526315788
+                },
+                "Brute Force -XSS": {
+                  "count": 40,
+                  "detected": 9,
+                  "recall": 0.225
+                },
+                "DDOS attack-HOIC": {
+                  "count": 5638,
+                  "detected": 768,
+                  "recall": 0.1362185172046825
+                },
+                "DDOS attack-LOIC-UDP": {
+                  "count": 44,
+                  "detected": 44,
+                  "recall": 1.0
+                },
+                "DDoS attacks-LOIC-HTTP": {
+                  "count": 1535,
+                  "detected": 1371,
+                  "recall": 0.8931596091205212
+                },
+                "DoS attacks-GoldenEye": {
+                  "count": 173,
+                  "detected": 167,
+                  "recall": 0.9653179190751445
+                },
+                "DoS attacks-Hulk": {
+                  "count": 2201,
+                  "detected": 2005,
+                  "recall": 0.91094956837801
+                },
+                "DoS attacks-SlowHTTPTest": {
+                  "count": 98,
+                  "detected": 98,
+                  "recall": 1.0
+                },
+                "DoS attacks-Slowloris": {
+                  "count": 84,
+                  "detected": 62,
+                  "recall": 0.7380952380952381
+                },
+                "FTP-BruteForce": {
+                  "count": 185,
+                  "detected": 185,
+                  "recall": 1.0
+                },
+                "Infilteration": {
+                  "count": 629,
+                  "detected": 149,
+                  "recall": 0.2368839427662957
+                },
+                "SQL Injection": {
+                  "count": 27,
+                  "detected": 3,
+                  "recall": 0.1111111111111111
+                },
+                "SSH-Bruteforce": {
+                  "count": 503,
+                  "detected": 503,
+                  "recall": 1.0
+                }
+              },
+              "fp": 1027,
+              "fpr": 0.011685592699633617,
+              "n": 99835,
+              "recall": 0.4533433760147293,
+              "standardized_pauc_1pct": 0.6187798684395556,
+              "tp": 5417
+            },
+            "0.05": {
+              "family": {
+                "Bot": {
+                  "count": 754,
+                  "detected": 754,
+                  "recall": 1.0
+                },
+                "Brute Force -Web": {
+                  "count": 38,
+                  "detected": 31,
+                  "recall": 0.8157894736842105
+                },
+                "Brute Force -XSS": {
+                  "count": 40,
+                  "detected": 37,
+                  "recall": 0.925
+                },
+                "DDOS attack-HOIC": {
+                  "count": 5638,
+                  "detected": 5385,
+                  "recall": 0.95512593118127
+                },
+                "DDOS attack-LOIC-UDP": {
+                  "count": 44,
+                  "detected": 44,
+                  "recall": 1.0
+                },
+                "DDoS attacks-LOIC-HTTP": {
+                  "count": 1535,
+                  "detected": 1535,
+                  "recall": 1.0
+                },
+                "DoS attacks-GoldenEye": {
+                  "count": 173,
+                  "detected": 173,
+                  "recall": 1.0
+                },
+                "DoS attacks-Hulk": {
+                  "count": 2201,
+                  "detected": 2145,
+                  "recall": 0.9745570195365743
+                },
+                "DoS attacks-SlowHTTPTest": {
+                  "count": 98,
+                  "detected": 98,
+                  "recall": 1.0
+                },
+                "DoS attacks-Slowloris": {
+                  "count": 84,
+                  "detected": 70,
+                  "recall": 0.8333333333333334
+                },
+                "FTP-BruteForce": {
+                  "count": 185,
+                  "detected": 185,
+                  "recall": 1.0
+                },
+                "Infilteration": {
+                  "count": 629,
+                  "detected": 190,
+                  "recall": 0.302066772655008
+                },
+                "SQL Injection": {
+                  "count": 27,
+                  "detected": 25,
+                  "recall": 0.9259259259259259
+                },
+                "SSH-Bruteforce": {
+                  "count": 503,
+                  "detected": 503,
+                  "recall": 1.0
+                }
+              },
+              "fp": 4457,
+              "fpr": 0.05071342420863391,
+              "n": 99835,
+              "recall": 0.935224704996234,
+              "standardized_pauc_1pct": 0.6187798684395556,
+              "tp": 11175
+            }
+          },
+          "own_coverage": {
+            "all_attack": 11952,
+            "all_normal": 88048,
+            "all_rows": 100000,
+            "attack": 11949,
+            "families": {
+              "Benign": {
+                "all": 88048,
+                "retained": 87886
+              },
+              "Bot": {
+                "all": 755,
+                "retained": 754
+              },
+              "Brute Force -Web": {
+                "all": 38,
+                "retained": 38
+              },
+              "Brute Force -XSS": {
+                "all": 40,
+                "retained": 40
+              },
+              "DDOS attack-HOIC": {
+                "all": 5638,
+                "retained": 5638
+              },
+              "DDOS attack-LOIC-UDP": {
+                "all": 44,
+                "retained": 44
+              },
+              "DDoS attacks-LOIC-HTTP": {
+                "all": 1535,
+                "retained": 1535
+              },
+              "DoS attacks-GoldenEye": {
+                "all": 173,
+                "retained": 173
+              },
+              "DoS attacks-Hulk": {
+                "all": 2201,
+                "retained": 2201
+              },
+              "DoS attacks-SlowHTTPTest": {
+                "all": 98,
+                "retained": 98
+              },
+              "DoS attacks-Slowloris": {
+                "all": 84,
+                "retained": 84
+              },
+              "FTP-BruteForce": {
+                "all": 185,
+                "retained": 185
+              },
+              "Infilteration": {
+                "all": 631,
+                "retained": 629
+              },
+              "SQL Injection": {
+                "all": 27,
+                "retained": 27
+              },
+              "SSH-Bruteforce": {
+                "all": 503,
+                "retained": 503
+              }
+            },
+            "mask_sha256": "ad4187e5e26838db653927c81d932ff1669b1047cc8d11f435b27a095acaef44",
+            "normal": 87886,
+            "rows": 99835
+          }
+        },
+        "ordinary": {
+          "common": {
+            "0.01": {
+              "family": {
+                "Bot": {
+                  "count": 754,
+                  "detected": 42,
+                  "recall": 0.05570291777188329
+                },
+                "Brute Force -Web": {
+                  "count": 38,
+                  "detected": 4,
+                  "recall": 0.10526315789473684
+                },
+                "Brute Force -XSS": {
+                  "count": 40,
+                  "detected": 5,
+                  "recall": 0.125
+                },
+                "DDOS attack-HOIC": {
+                  "count": 5638,
+                  "detected": 473,
+                  "recall": 0.08389499822632139
+                },
+                "DDOS attack-LOIC-UDP": {
+                  "count": 44,
+                  "detected": 44,
+                  "recall": 1.0
+                },
+                "DDoS attacks-LOIC-HTTP": {
+                  "count": 1535,
+                  "detected": 1273,
+                  "recall": 0.8293159609120521
+                },
+                "DoS attacks-GoldenEye": {
+                  "count": 173,
+                  "detected": 161,
+                  "recall": 0.930635838150289
+                },
+                "DoS attacks-Hulk": {
+                  "count": 2201,
+                  "detected": 1804,
+                  "recall": 0.8196274420717855
+                },
+                "DoS attacks-SlowHTTPTest": {
+                  "count": 98,
+                  "detected": 98,
+                  "recall": 1.0
+                },
+                "DoS attacks-Slowloris": {
+                  "count": 84,
+                  "detected": 63,
+                  "recall": 0.75
+                },
+                "FTP-BruteForce": {
+                  "count": 185,
+                  "detected": 185,
+                  "recall": 1.0
+                },
+                "Infilteration": {
+                  "count": 629,
+                  "detected": 25,
+                  "recall": 0.0397456279809221
+                },
+                "SQL Injection": {
+                  "count": 27,
+                  "detected": 2,
+                  "recall": 0.07407407407407407
+                },
+                "SSH-Bruteforce": {
+                  "count": 503,
+                  "detected": 75,
+                  "recall": 0.14910536779324055
+                }
+              },
+              "fp": 988,
+              "fpr": 0.011241836014837404,
+              "n": 99835,
+              "recall": 0.3560130554858147,
+              "standardized_pauc_1pct": 0.6057163013849574,
+              "tp": 4254
+            },
+            "0.05": {
+              "family": {
+                "Bot": {
+                  "count": 754,
+                  "detected": 754,
+                  "recall": 1.0
+                },
+                "Brute Force -Web": {
+                  "count": 38,
+                  "detected": 18,
+                  "recall": 0.47368421052631576
+                },
+                "Brute Force -XSS": {
+                  "count": 40,
+                  "detected": 28,
+                  "recall": 0.7
+                },
+                "DDOS attack-HOIC": {
+                  "count": 5638,
+                  "detected": 3239,
+                  "recall": 0.5744945015963108
+                },
+                "DDOS attack-LOIC-UDP": {
+                  "count": 44,
+                  "detected": 44,
+                  "recall": 1.0
+                },
+                "DDoS attacks-LOIC-HTTP": {
+                  "count": 1535,
+                  "detected": 1535,
+                  "recall": 1.0
+                },
+                "DoS attacks-GoldenEye": {
+                  "count": 173,
+                  "detected": 173,
+                  "recall": 1.0
+                },
+                "DoS attacks-Hulk": {
+                  "count": 2201,
+                  "detected": 2111,
+                  "recall": 0.9591094956837801
+                },
+                "DoS attacks-SlowHTTPTest": {
+                  "count": 98,
+                  "detected": 98,
+                  "recall": 1.0
+                },
+                "DoS attacks-Slowloris": {
+                  "count": 84,
+                  "detected": 63,
+                  "recall": 0.75
+                },
+                "FTP-BruteForce": {
+                  "count": 185,
+                  "detected": 185,
+                  "recall": 1.0
+                },
+                "Infilteration": {
+                  "count": 629,
+                  "detected": 175,
+                  "recall": 0.27821939586645467
+                },
+                "SQL Injection": {
+                  "count": 27,
+                  "detected": 6,
+                  "recall": 0.2222222222222222
+                },
+                "SSH-Bruteforce": {
+                  "count": 503,
+                  "detected": 503,
+                  "recall": 1.0
+                }
+              },
+              "fp": 4671,
+              "fpr": 0.05314839678674647,
+              "n": 99835,
+              "recall": 0.7475102519039251,
+              "standardized_pauc_1pct": 0.6057163013849574,
+              "tp": 8932
+            }
+          },
+          "own": {
+            "0.01": {
+              "family": {
+                "Bot": {
+                  "count": 755,
+                  "detected": 43,
+                  "recall": 0.05695364238410596
+                },
+                "Brute Force -Web": {
+                  "count": 38,
+                  "detected": 4,
+                  "recall": 0.10526315789473684
+                },
+                "Brute Force -XSS": {
+                  "count": 40,
+                  "detected": 5,
+                  "recall": 0.125
+                },
+                "DDOS attack-HOIC": {
+                  "count": 5638,
+                  "detected": 473,
+                  "recall": 0.08389499822632139
+                },
+                "DDOS attack-LOIC-UDP": {
+                  "count": 44,
+                  "detected": 44,
+                  "recall": 1.0
+                },
+                "DDoS attacks-LOIC-HTTP": {
+                  "count": 1535,
+                  "detected": 1273,
+                  "recall": 0.8293159609120521
+                },
+                "DoS attacks-GoldenEye": {
+                  "count": 173,
+                  "detected": 161,
+                  "recall": 0.930635838150289
+                },
+                "DoS attacks-Hulk": {
+                  "count": 2201,
+                  "detected": 1804,
+                  "recall": 0.8196274420717855
+                },
+                "DoS attacks-SlowHTTPTest": {
+                  "count": 98,
+                  "detected": 98,
+                  "recall": 1.0
+                },
+                "DoS attacks-Slowloris": {
+                  "count": 84,
+                  "detected": 63,
+                  "recall": 0.75
+                },
+                "FTP-BruteForce": {
+                  "count": 185,
+                  "detected": 185,
+                  "recall": 1.0
+                },
+                "Infilteration": {
+                  "count": 629,
+                  "detected": 25,
+                  "recall": 0.0397456279809221
+                },
+                "SQL Injection": {
+                  "count": 27,
+                  "detected": 2,
+                  "recall": 0.07407407407407407
+                },
+                "SSH-Bruteforce": {
+                  "count": 503,
+                  "detected": 75,
+                  "recall": 0.14910536779324055
+                }
+              },
+              "fp": 988,
+              "fpr": 0.011238766920714367,
+              "n": 99860,
+              "recall": 0.35606694560669455,
+              "standardized_pauc_1pct": 0.6057387184417004,
+              "tp": 4255
+            },
+            "0.05": {
+              "family": {
+                "Bot": {
+                  "count": 755,
+                  "detected": 755,
+                  "recall": 1.0
+                },
+                "Brute Force -Web": {
+                  "count": 38,
+                  "detected": 18,
+                  "recall": 0.47368421052631576
+                },
+                "Brute Force -XSS": {
+                  "count": 40,
+                  "detected": 28,
+                  "recall": 0.7
+                },
+                "DDOS attack-HOIC": {
+                  "count": 5638,
+                  "detected": 3239,
+                  "recall": 0.5744945015963108
+                },
+                "DDOS attack-LOIC-UDP": {
+                  "count": 44,
+                  "detected": 44,
+                  "recall": 1.0
+                },
+                "DDoS attacks-LOIC-HTTP": {
+                  "count": 1535,
+                  "detected": 1535,
+                  "recall": 1.0
+                },
+                "DoS attacks-GoldenEye": {
+                  "count": 173,
+                  "detected": 173,
+                  "recall": 1.0
+                },
+                "DoS attacks-Hulk": {
+                  "count": 2201,
+                  "detected": 2111,
+                  "recall": 0.9591094956837801
+                },
+                "DoS attacks-SlowHTTPTest": {
+                  "count": 98,
+                  "detected": 98,
+                  "recall": 1.0
+                },
+                "DoS attacks-Slowloris": {
+                  "count": 84,
+                  "detected": 63,
+                  "recall": 0.75
+                },
+                "FTP-BruteForce": {
+                  "count": 185,
+                  "detected": 185,
+                  "recall": 1.0
+                },
+                "Infilteration": {
+                  "count": 629,
+                  "detected": 175,
+                  "recall": 0.27821939586645467
+                },
+                "SQL Injection": {
+                  "count": 27,
+                  "detected": 6,
+                  "recall": 0.2222222222222222
+                },
+                "SSH-Bruteforce": {
+                  "count": 503,
+                  "detected": 503,
+                  "recall": 1.0
+                }
+              },
+              "fp": 4672,
+              "fpr": 0.05314526219997725,
+              "n": 99860,
+              "recall": 0.7475313807531381,
+              "standardized_pauc_1pct": 0.6057387184417004,
+              "tp": 8933
+            }
+          },
+          "own_coverage": {
+            "all_attack": 11952,
+            "all_normal": 88048,
+            "all_rows": 100000,
+            "attack": 11950,
+            "families": {
+              "Benign": {
+                "all": 88048,
+                "retained": 87910
+              },
+              "Bot": {
+                "all": 755,
+                "retained": 755
+              },
+              "Brute Force -Web": {
+                "all": 38,
+                "retained": 38
+              },
+              "Brute Force -XSS": {
+                "all": 40,
+                "retained": 40
+              },
+              "DDOS attack-HOIC": {
+                "all": 5638,
+                "retained": 5638
+              },
+              "DDOS attack-LOIC-UDP": {
+                "all": 44,
+                "retained": 44
+              },
+              "DDoS attacks-LOIC-HTTP": {
+                "all": 1535,
+                "retained": 1535
+              },
+              "DoS attacks-GoldenEye": {
+                "all": 173,
+                "retained": 173
+              },
+              "DoS attacks-Hulk": {
+                "all": 2201,
+                "retained": 2201
+              },
+              "DoS attacks-SlowHTTPTest": {
+                "all": 98,
+                "retained": 98
+              },
+              "DoS attacks-Slowloris": {
+                "all": 84,
+                "retained": 84
+              },
+              "FTP-BruteForce": {
+                "all": 185,
+                "retained": 185
+              },
+              "Infilteration": {
+                "all": 631,
+                "retained": 629
+              },
+              "SQL Injection": {
+                "all": 27,
+                "retained": 27
+              },
+              "SSH-Bruteforce": {
+                "all": 503,
+                "retained": 503
+              }
+            },
+            "mask_sha256": "f7a1d3e005c2f0331cbd4c02a83163c97a0bd2716ee64a7be4e3620c40260734",
+            "normal": 87910,
+            "rows": 99860
+          }
+        },
+        "rf": {
+          "common": {
+            "0.01": {
+              "family": {
+                "Bot": {
+                  "count": 754,
+                  "detected": 732,
+                  "recall": 0.9708222811671088
+                },
+                "Brute Force -Web": {
+                  "count": 38,
+                  "detected": 10,
+                  "recall": 0.2631578947368421
+                },
+                "Brute Force -XSS": {
+                  "count": 40,
+                  "detected": 9,
+                  "recall": 0.225
+                },
+                "DDOS attack-HOIC": {
+                  "count": 5638,
+                  "detected": 737,
+                  "recall": 0.130720113515431
+                },
+                "DDOS attack-LOIC-UDP": {
+                  "count": 44,
+                  "detected": 44,
+                  "recall": 1.0
+                },
+                "DDoS attacks-LOIC-HTTP": {
+                  "count": 1535,
+                  "detected": 1352,
+                  "recall": 0.8807817589576548
+                },
+                "DoS attacks-GoldenEye": {
+                  "count": 173,
+                  "detected": 162,
+                  "recall": 0.9364161849710982
+                },
+                "DoS attacks-Hulk": {
+                  "count": 2201,
+                  "detected": 2033,
+                  "recall": 0.9236710586097229
+                },
+                "DoS attacks-SlowHTTPTest": {
+                  "count": 98,
+                  "detected": 98,
+                  "recall": 1.0
+                },
+                "DoS attacks-Slowloris": {
+                  "count": 84,
+                  "detected": 63,
+                  "recall": 0.75
+                },
+                "FTP-BruteForce": {
+                  "count": 185,
+                  "detected": 185,
+                  "recall": 1.0
+                },
+                "Infilteration": {
+                  "count": 629,
+                  "detected": 151,
+                  "recall": 0.24006359300476948
+                },
+                "SQL Injection": {
+                  "count": 27,
+                  "detected": 3,
+                  "recall": 0.1111111111111111
+                },
+                "SSH-Bruteforce": {
+                  "count": 503,
+                  "detected": 503,
+                  "recall": 1.0
+                }
+              },
+              "fp": 948,
+              "fpr": 0.010786700953507953,
+              "n": 99835,
+              "recall": 0.508996568750523,
+              "standardized_pauc_1pct": 0.6132135078261601,
+              "tp": 6082
+            },
+            "0.05": {
+              "family": {
+                "Bot": {
+                  "count": 754,
+                  "detected": 754,
+                  "recall": 1.0
+                },
+                "Brute Force -Web": {
+                  "count": 38,
+                  "detected": 36,
+                  "recall": 0.9473684210526315
+                },
+                "Brute Force -XSS": {
+                  "count": 40,
+                  "detected": 40,
+                  "recall": 1.0
+                },
+                "DDOS attack-HOIC": {
+                  "count": 5638,
+                  "detected": 5638,
+                  "recall": 1.0
+                },
+                "DDOS attack-LOIC-UDP": {
+                  "count": 44,
+                  "detected": 44,
+                  "recall": 1.0
+                },
+                "DDoS attacks-LOIC-HTTP": {
+                  "count": 1535,
+                  "detected": 1535,
+                  "recall": 1.0
+                },
+                "DoS attacks-GoldenEye": {
+                  "count": 173,
+                  "detected": 173,
+                  "recall": 1.0
+                },
+                "DoS attacks-Hulk": {
+                  "count": 2201,
+                  "detected": 2138,
+                  "recall": 0.9713766469786461
+                },
+                "DoS attacks-SlowHTTPTest": {
+                  "count": 98,
+                  "detected": 98,
+                  "recall": 1.0
+                },
+                "DoS attacks-Slowloris": {
+                  "count": 84,
+                  "detected": 63,
+                  "recall": 0.75
+                },
+                "FTP-BruteForce": {
+                  "count": 185,
+                  "detected": 185,
+                  "recall": 1.0
+                },
+                "Infilteration": {
+                  "count": 629,
+                  "detected": 188,
+                  "recall": 0.2988871224165342
+                },
+                "SQL Injection": {
+                  "count": 27,
+                  "detected": 26,
+                  "recall": 0.9629629629629629
+                },
+                "SSH-Bruteforce": {
+                  "count": 503,
+                  "detected": 503,
+                  "recall": 1.0
+                }
+              },
+              "fp": 4641,
+              "fpr": 0.05280704549074938,
+              "n": 99835,
+              "recall": 0.9558122018578961,
+              "standardized_pauc_1pct": 0.6132135078261601,
+              "tp": 11421
+            }
+          },
+          "own": {
+            "0.01": {
+              "family": {
+                "Bot": {
+                  "count": 755,
+                  "detected": 733,
+                  "recall": 0.9708609271523179
+                },
+                "Brute Force -Web": {
+                  "count": 38,
+                  "detected": 10,
+                  "recall": 0.2631578947368421
+                },
+                "Brute Force -XSS": {
+                  "count": 40,
+                  "detected": 9,
+                  "recall": 0.225
+                },
+                "DDOS attack-HOIC": {
+                  "count": 5638,
+                  "detected": 737,
+                  "recall": 0.130720113515431
+                },
+                "DDOS attack-LOIC-UDP": {
+                  "count": 44,
+                  "detected": 44,
+                  "recall": 1.0
+                },
+                "DDoS attacks-LOIC-HTTP": {
+                  "count": 1535,
+                  "detected": 1352,
+                  "recall": 0.8807817589576548
+                },
+                "DoS attacks-GoldenEye": {
+                  "count": 173,
+                  "detected": 162,
+                  "recall": 0.9364161849710982
+                },
+                "DoS attacks-Hulk": {
+                  "count": 2201,
+                  "detected": 2033,
+                  "recall": 0.9236710586097229
+                },
+                "DoS attacks-SlowHTTPTest": {
+                  "count": 98,
+                  "detected": 98,
+                  "recall": 1.0
+                },
+                "DoS attacks-Slowloris": {
+                  "count": 84,
+                  "detected": 63,
+                  "recall": 0.75
+                },
+                "FTP-BruteForce": {
+                  "count": 185,
+                  "detected": 185,
+                  "recall": 1.0
+                },
+                "Infilteration": {
+                  "count": 629,
+                  "detected": 151,
+                  "recall": 0.24006359300476948
+                },
+                "SQL Injection": {
+                  "count": 27,
+                  "detected": 3,
+                  "recall": 0.1111111111111111
+                },
+                "SSH-Bruteforce": {
+                  "count": 503,
+                  "detected": 503,
+                  "recall": 1.0
+                }
+              },
+              "fp": 948,
+              "fpr": 0.010783756114207713,
+              "n": 99860,
+              "recall": 0.5090376569037657,
+              "standardized_pauc_1pct": 0.6132604600758523,
+              "tp": 6083
+            },
+            "0.05": {
+              "family": {
+                "Bot": {
+                  "count": 755,
+                  "detected": 755,
+                  "recall": 1.0
+                },
+                "Brute Force -Web": {
+                  "count": 38,
+                  "detected": 36,
+                  "recall": 0.9473684210526315
+                },
+                "Brute Force -XSS": {
+                  "count": 40,
+                  "detected": 40,
+                  "recall": 1.0
+                },
+                "DDOS attack-HOIC": {
+                  "count": 5638,
+                  "detected": 5638,
+                  "recall": 1.0
+                },
+                "DDOS attack-LOIC-UDP": {
+                  "count": 44,
+                  "detected": 44,
+                  "recall": 1.0
+                },
+                "DDoS attacks-LOIC-HTTP": {
+                  "count": 1535,
+                  "detected": 1535,
+                  "recall": 1.0
+                },
+                "DoS attacks-GoldenEye": {
+                  "count": 173,
+                  "detected": 173,
+                  "recall": 1.0
+                },
+                "DoS attacks-Hulk": {
+                  "count": 2201,
+                  "detected": 2138,
+                  "recall": 0.9713766469786461
+                },
+                "DoS attacks-SlowHTTPTest": {
+                  "count": 98,
+                  "detected": 98,
+                  "recall": 1.0
+                },
+                "DoS attacks-Slowloris": {
+                  "count": 84,
+                  "detected": 63,
+                  "recall": 0.75
+                },
+                "FTP-BruteForce": {
+                  "count": 185,
+                  "detected": 185,
+                  "recall": 1.0
+                },
+                "Infilteration": {
+                  "count": 629,
+                  "detected": 188,
+                  "recall": 0.2988871224165342
+                },
+                "SQL Injection": {
+                  "count": 27,
+                  "detected": 26,
+                  "recall": 0.9629629629629629
+                },
+                "SSH-Bruteforce": {
+                  "count": 503,
+                  "detected": 503,
+                  "recall": 1.0
+                }
+              },
+              "fp": 4641,
+              "fpr": 0.052792628824934594,
+              "n": 99860,
+              "recall": 0.95581589958159,
+              "standardized_pauc_1pct": 0.6132604600758523,
+              "tp": 11422
+            }
+          },
+          "own_coverage": {
+            "all_attack": 11952,
+            "all_normal": 88048,
+            "all_rows": 100000,
+            "attack": 11950,
+            "families": {
+              "Benign": {
+                "all": 88048,
+                "retained": 87910
+              },
+              "Bot": {
+                "all": 755,
+                "retained": 755
+              },
+              "Brute Force -Web": {
+                "all": 38,
+                "retained": 38
+              },
+              "Brute Force -XSS": {
+                "all": 40,
+                "retained": 40
+              },
+              "DDOS attack-HOIC": {
+                "all": 5638,
+                "retained": 5638
+              },
+              "DDOS attack-LOIC-UDP": {
+                "all": 44,
+                "retained": 44
+              },
+              "DDoS attacks-LOIC-HTTP": {
+                "all": 1535,
+                "retained": 1535
+              },
+              "DoS attacks-GoldenEye": {
+                "all": 173,
+                "retained": 173
+              },
+              "DoS attacks-Hulk": {
+                "all": 2201,
+                "retained": 2201
+              },
+              "DoS attacks-SlowHTTPTest": {
+                "all": 98,
+                "retained": 98
+              },
+              "DoS attacks-Slowloris": {
+                "all": 84,
+                "retained": 84
+              },
+              "FTP-BruteForce": {
+                "all": 185,
+                "retained": 185
+              },
+              "Infilteration": {
+                "all": 631,
+                "retained": 629
+              },
+              "SQL Injection": {
+                "all": 27,
+                "retained": 27
+              },
+              "SSH-Bruteforce": {
+                "all": 503,
+                "retained": 503
+              }
+            },
+            "mask_sha256": "f7a1d3e005c2f0331cbd4c02a83163c97a0bd2716ee64a7be4e3620c40260734",
+            "normal": 87910,
+            "rows": 99860
+          }
+        }
+      },
+      "references": [
+        "ae_train",
+        "feature_weight",
+        "threshold_calibration",
+        "validation"
+      ]
+    }
+  }
+}

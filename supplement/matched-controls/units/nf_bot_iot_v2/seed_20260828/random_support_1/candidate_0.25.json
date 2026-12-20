@@ -1,0 +1,81 @@
+{
+  "checkpoint_sha256": "ea075bf8dc5b12778cef7a3fcec8cda77e1605437dfbc4e06d33ac9a5316c3af",
+  "development": {
+    "average_precision": 0.905595892264893,
+    "confusion_matrix": [
+      [
+        14852,
+        148
+      ],
+      [
+        11739,
+        3261
+      ]
+    ],
+    "f1": 0.3542832310283014,
+    "false_negative": 11739,
+    "false_positive": 148,
+    "false_positive_rate": 0.009866666666666666,
+    "mcc": 0.3269627557194737,
+    "precision": 0.9565855089469053,
+    "predicted_anomalies": 3409,
+    "recall": 0.2174,
+    "roc_auc": 0.9148190577777778,
+    "threshold": 0.0026913811452686787,
+    "true_negative": 14852,
+    "true_positive": 3261
+  },
+  "hidden": [
+    128,
+    64,
+    7
+  ],
+  "indices": [
+    0,
+    8,
+    12,
+    13,
+    14,
+    17,
+    18,
+    20,
+    22,
+    34,
+    38,
+    44,
+    526,
+    527
+  ],
+  "method": "random_support_1",
+  "parameters": 21269,
+  "support": [
+    "RETRANSMITTED_IN_PKTS",
+    "FTP_COMMAND_RET_CODE",
+    "RETRANSMITTED_OUT_PKTS",
+    "CLIENT_TCP_FLAGS_BIT_2",
+    "MAX_IP_PKT_LEN",
+    "SHORTEST_FLOW_PKT",
+    "L4_SRC_PORT",
+    "MIN_IP_PKT_LEN",
+    "TCP_FLAGS_BIT_3",
+    "SERVER_TCP_FLAGS_BIT_3",
+    "DST_TO_SRC_AVG_THROUGHPUT",
+    "RETRANSMITTED_IN_BYTES",
+    "DURATION_OUT"
+  ],
+  "thresholds": {
+    "1pct": 0.0026913811452686787,
+    "5pct": 0.00031436680001206696
+  },
+  "training": {
+    "ae_holdout_rows": 7500,
+    "ae_train_rows": 42500,
+    "best_epoch": 50,
+    "best_holdout_loss": 0.0002537192345907291,
+    "epochs_completed": 58,
+    "training_seconds": 6.557635166915134
+  },
+  "value": 0.25,
+  "weights": null,
+  "width": 14
+}

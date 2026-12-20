@@ -1,0 +1,78 @@
+\documentclass[preprint,12pt,authoryear]{elsarticle}
+
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{graphicx}
+\usepackage{microtype}
+\usepackage{multirow}
+\usepackage{siunitx}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\topfraction}{0.90}
+\renewcommand{\bottomfraction}{0.80}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.70}
+\newcolumntype{Y}{>{\centering\arraybackslash}X}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+
+\journal{Journal of Information Security and Applications}
+
+\begin{document}
+
+\begin{frontmatter}
+
+\title{Auditable Feature-Importance Allocation for Low-False-Positive NetFlow Anomaly Detection}
+
+\author[aff1]{Linhan Pang\corref{cor1}}
+\cortext[cor1]{Corresponding author.}
+\ead{pang_linhan@sjtu.edu.cn}
+\affiliation[aff1]{organization={School of Computer Science, Shanghai Jiao Tong University},
+  addressline={No. 800 Dongchuan Road},
+  city={Shanghai},
+  postcode={200240},
+  country={China}}
+
+\begin{abstract}
+A network-flow autoencoder scores errors across encoded columns, but a single categorical field can occupy hundreds of them. We found that imposing a minimum weight on each column inflated some groups' shares to 18--101 times their intended values across four NetFlow benchmarks. Group-mass-conserving feature-importance weighting (GC-FIW) applies the floor to each group's random-forest (RF) importance before distributing its mass across columns. In a prespecified confirmation using frozen detectors and thresholds calibrated for a nominal 1\% false-positive rate (FPR), GC-FIW raised attack recall over an ordinary autoencoder from 0.6218 to 0.7442 in CSE-CIC-IDS2018 and from 0.3794 to 0.4162 in ToN-IoT on new source patterns from known families. Post-review controls on four exploratory partitions found positive mean recall differences over shuffled weights, although five-seed intervals included zero in three domains. Hard RF selection exceeded random group selection by 17.36 and 18.22 percentage points in CSE and UNSW-NB15. In ToN, applying RF weights only at scoring outperformed joint weighting during training and scoring. Distinct source patterns could also produce identical model inputs. Finally, counting the same ToN confirmation normals once per pattern or by source frequency gave mean GC-FIW FPRs of 1.498\% and 0.897\%. RF ranking was most useful for selecting a subset of groups. The estimated false-alert burden also depended on the counting unit.
+\end{abstract}
+
+\begin{keyword}
+intrusion detection \sep autoencoder \sep feature importance \sep NetFlow \sep low-FPR evaluation \sep reproducibility
+\end{keyword}
+
+\end{frontmatter}
+
+\input{sections/01_introduction}
+\input{sections/02_related_work}
+\input{sections/03_method}
+\input{sections/04_experimental_design}
+\input{sections/05_results}
+\input{sections/06_discussion}
+\input{sections/07_conclusion}
+\input{sections/appendix_audit}
+
+\section*{Data and code availability}
+The four source traffic archives are available from the dataset records cited in Section~\ref{sec:experiments}. Version 1 of the Mendeley Data deposit contains the implementation, configurations and original aggregate results~\citep{pang2026gcfwdata}. The supplementary evidence archive accompanying this revision adds the historical source snapshots and decisions, reconstruction scripts, group mappings, sample-membership checks and the results of the post-review comparisons. Its reproduction guide distinguishes recalculating tables, reconstructing selected fits from the public inputs and fitting new controls. The two reconstructed historical confirmation score archives match the SHA-256 digests recorded at submission. The original artifact and data manifests are unavailable. Their recorded digests and newly generated bindings are included in the supplement. Readers can regenerate the processed matrices, fitted models and per-record scores locally.
+
+\section*{Declaration of competing interest}
+The author declares no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+
+\section*{CRediT authorship contribution statement}
+Linhan Pang: Conceptualization, Data curation, Formal analysis, Investigation, Methodology, Project administration, Software, Validation, Visualization, Writing -- original draft, Writing -- review and editing.
+
+\section*{Funding}
+This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.
+
+\section*{Acknowledgments}
+The author thanks the maintainers of the publicly available NetFlow v2 datasets and the open-source software used to conduct and audit this study.
+
+\section*{Declaration of generative AI and AI-assisted technologies in the manuscript preparation process}
+OpenAI Codex assisted with research-material organization, implementation and audit code, manuscript drafting and revision, English-language editing, LaTeX preparation, and reproducible plotting and schematic-layout code. Numerical results are linked to the archived experimental evidence rather than generated by a language model. The author is responsible for checking the methods, references, numerical claims, figures, and final text, and for the content of the submitted work.
+
+\bibliographystyle{elsarticle-harv}
+\bibliography{references}
+
+\end{document}

@@ -1,0 +1,434 @@
+{
+  "nf_bot_iot_v2": {
+    "validation_raw_label_counts": {
+      "DDoS": 7261,
+      "DoS": 6683,
+      "Reconnaissance": 1034,
+      "Theft": 22
+    },
+    "labeled_role_family_counts": {
+      "ddos": {
+        "raw_labels": [
+          "DDoS"
+        ],
+        "feature_weight": 7373,
+        "validation": 7261
+      },
+      "dos": {
+        "raw_labels": [
+          "DoS"
+        ],
+        "feature_weight": 6532,
+        "validation": 6683
+      },
+      "reconnaissance": {
+        "raw_labels": [
+          "Reconnaissance"
+        ],
+        "feature_weight": 1077,
+        "validation": 1034
+      },
+      "other_archive_labels": {
+        "raw_labels": [
+          "Theft"
+        ],
+        "feature_weight": 18,
+        "validation": 22
+      }
+    },
+    "role_binary_counts": {
+      "ae_train": {
+        "rows": 50000,
+        "normal_rows": 50000,
+        "attack_rows": 0
+      },
+      "feature_weight": {
+        "rows": 30000,
+        "normal_rows": 15000,
+        "attack_rows": 15000
+      },
+      "threshold_calibration": {
+        "rows": 15000,
+        "normal_rows": 15000,
+        "attack_rows": 0
+      },
+      "validation": {
+        "rows": 30000,
+        "normal_rows": 15000,
+        "attack_rows": 15000
+      }
+    },
+    "input_array_sha256": {
+      "ae_train": {
+        "X_ae_train.npy": "75b11c3f7b889bcb370651ac9e5eb4d03cb166f25adfdc9b3432fbed0f7855f6",
+        "y_ae_train.npy": "ed52823eccb8514efc835fe152145d8ebe6fc2dc0fa45a7c5a17beac6fc2c241",
+        "attack_ae_train.npy": "d2315b09572ea5f230e64a06bb7173da37828cdfd41682ab738142643b787caf",
+        "source_row_index_ae_train.npy": "b4008d9bf6d5e347e72664fdc1eb07fc80f7a84bddfcda72c9a0dcb0dba5a59d"
+      },
+      "feature_weight": {
+        "X_feature_weight.npy": "36cb9d6f46888f49a290f2d31d645b9210a88da1620988169aa60fa3872c5616",
+        "y_feature_weight.npy": "0ae95395a75cf78efdf72d70b00a61222e2d8d3636e6e5a5e50f7dc6daf1e62b",
+        "attack_feature_weight.npy": "b93d55ee882a2b51ead26c02a6e1817bbbf563b1d355348388e1dd3f5ca18b0c",
+        "source_row_index_feature_weight.npy": "a080932567fe8e70076ef881960315527c8b00075847b488d9cf7a2c28edd161"
+      },
+      "threshold_calibration": {
+        "X_threshold_calibration.npy": "9dd7e9ce0722855de89a86ddff17069d437a4538ab49b79fe783c14dacb19cb3",
+        "y_threshold_calibration.npy": "1839ea36b974114ef64b8decfdb63f95b4b8f8a192bc0bfa4d4363890e0fc067",
+        "attack_threshold_calibration.npy": "a081df899a5d355333f550efb55c3227e45f1ebb0c152e4fcc9251c6cce0c717",
+        "source_row_index_threshold_calibration.npy": "caa3da2ff9deceb22a463e663ffeb39bbffd93b0fe9e96b1940028e12056834f"
+      },
+      "validation": {
+        "X_validation.npy": "61603f37598c1655489048723edc4fcf36f7f2b0d66c9b482335f5492c20ec6d",
+        "y_validation.npy": "0b0220c3bfa5697e18ffd1b07ca39d1a35ced92327f27bae5f7f2e6eda362200",
+        "attack_validation.npy": "2dee1bfc53404758ea0fd2800d49bbf84ed3c19b1ec7a938cc19ab39805b1bda",
+        "source_row_index_validation.npy": "712cc08be5d81f9ac87bbc63722035f3193cac6f455d7c8960135bf5eac6a28e"
+      }
+    }
+  },
+  "nf_cse_cic_ids2018_v2": {
+    "validation_raw_label_counts": {
+      "Bot": 1001,
+      "Brute Force -Web": 60,
+      "Brute Force -XSS": 40,
+      "DDOS attack-HOIC": 6940,
+      "DDOS attack-LOIC-UDP": 59,
+      "DDoS attacks-LOIC-HTTP": 1989,
+      "DoS attacks-GoldenEye": 221,
+      "DoS attacks-Hulk": 2806,
+      "DoS attacks-SlowHTTPTest": 136,
+      "DoS attacks-Slowloris": 95,
+      "FTP-BruteForce": 203,
+      "Infilteration": 757,
+      "SQL Injection": 44,
+      "SSH-Bruteforce": 649
+    },
+    "labeled_role_family_counts": {
+      "botnet": {
+        "raw_labels": [
+          "Bot"
+        ],
+        "feature_weight": 957,
+        "validation": 1001
+      },
+      "web_application": {
+        "raw_labels": [
+          "Brute Force -Web",
+          "Brute Force -XSS",
+          "SQL Injection"
+        ],
+        "feature_weight": 135,
+        "validation": 144
+      },
+      "credential_bruteforce": {
+        "raw_labels": [
+          "FTP-BruteForce",
+          "SSH-Bruteforce"
+        ],
+        "feature_weight": 867,
+        "validation": 852
+      },
+      "ddos": {
+        "raw_labels": [
+          "DDOS attack-HOIC",
+          "DDOS attack-LOIC-UDP",
+          "DDoS attacks-LOIC-HTTP"
+        ],
+        "feature_weight": 9000,
+        "validation": 8988
+      },
+      "dos": {
+        "raw_labels": [
+          "DoS attacks-GoldenEye",
+          "DoS attacks-Hulk",
+          "DoS attacks-SlowHTTPTest",
+          "DoS attacks-Slowloris"
+        ],
+        "feature_weight": 3260,
+        "validation": 3258
+      },
+      "infiltration": {
+        "raw_labels": [
+          "Infilteration"
+        ],
+        "feature_weight": 781,
+        "validation": 757
+      }
+    },
+    "role_binary_counts": {
+      "ae_train": {
+        "rows": 50000,
+        "normal_rows": 50000,
+        "attack_rows": 0
+      },
+      "feature_weight": {
+        "rows": 30000,
+        "normal_rows": 15000,
+        "attack_rows": 15000
+      },
+      "threshold_calibration": {
+        "rows": 15000,
+        "normal_rows": 15000,
+        "attack_rows": 0
+      },
+      "validation": {
+        "rows": 30000,
+        "normal_rows": 15000,
+        "attack_rows": 15000
+      }
+    },
+    "input_array_sha256": {
+      "ae_train": {
+        "X_ae_train.npy": "c9c28a59c6e366576fe3c4125169ec2fb9a69a9031cb1260ea53e6a7a378a504",
+        "y_ae_train.npy": "ed52823eccb8514efc835fe152145d8ebe6fc2dc0fa45a7c5a17beac6fc2c241",
+        "attack_ae_train.npy": "d2315b09572ea5f230e64a06bb7173da37828cdfd41682ab738142643b787caf",
+        "source_row_index_ae_train.npy": "91ec51021b5f07a43c05eb330dd2662176a8ee5c95009b79ae08783401ee28f8"
+      },
+      "feature_weight": {
+        "X_feature_weight.npy": "0fb6e7d07929a6cee5681876c18ea82ae1c72f29685ffae055b0c7ff42f71a34",
+        "y_feature_weight.npy": "5b73abbd87361e3f6c53b1f53985a9261382172d264d69f7613f7ddf98a8aedb",
+        "attack_feature_weight.npy": "3e30485c3cd1d51fb3ba95acaf7d9810a9d46ca3a792e2ec07564ce49dcdd00c",
+        "source_row_index_feature_weight.npy": "b9344e382f5353cdf0b26a1f73ade068d2c62f8756934e04b49dd986eb6a1ee8"
+      },
+      "threshold_calibration": {
+        "X_threshold_calibration.npy": "9c75d876e5af2634e8fe791b29494636920328da3fe305d7e51df67aec2f133e",
+        "y_threshold_calibration.npy": "1839ea36b974114ef64b8decfdb63f95b4b8f8a192bc0bfa4d4363890e0fc067",
+        "attack_threshold_calibration.npy": "a081df899a5d355333f550efb55c3227e45f1ebb0c152e4fcc9251c6cce0c717",
+        "source_row_index_threshold_calibration.npy": "54ee38613a222efee4f9fc549a3a65e186a44ea0d812b22b28957f79cd8abc4a"
+      },
+      "validation": {
+        "X_validation.npy": "f60a852fe23c2170c82e9060d5e942626cd75598c03df6aee9b77f4f3456a092",
+        "y_validation.npy": "c6cf4cea317a77d40131e1bd0d0ab80a45c44f5b99a7ae8a79043137044511cc",
+        "attack_validation.npy": "832e76668e5fc48111948055640f693ab2ad620235d7e94aea6b7a047fadd38c",
+        "source_row_index_validation.npy": "c68e92e5f33b2ba62368f6e4300b39cc9bedb891414186350cfb78d030777414"
+      }
+    }
+  },
+  "nf_ton_iot_v2": {
+    "validation_raw_label_counts": {
+      "backdoor": 48,
+      "ddos": 2780,
+      "dos": 995,
+      "injection": 995,
+      "mitm": 35,
+      "password": 1582,
+      "ransomware": 32,
+      "scanning": 5163,
+      "xss": 3370
+    },
+    "labeled_role_family_counts": {
+      "availability": {
+        "raw_labels": [
+          "ddos",
+          "dos"
+        ],
+        "feature_weight": 3733,
+        "validation": 3775
+      },
+      "injection": {
+        "raw_labels": [
+          "injection",
+          "xss"
+        ],
+        "feature_weight": 4385,
+        "validation": 4365
+      },
+      "credential": {
+        "raw_labels": [
+          "password"
+        ],
+        "feature_weight": 1646,
+        "validation": 1582
+      },
+      "reconnaissance": {
+        "raw_labels": [
+          "scanning"
+        ],
+        "feature_weight": 5138,
+        "validation": 5163
+      },
+      "other_archive_labels": {
+        "raw_labels": [
+          "backdoor",
+          "mitm",
+          "ransomware"
+        ],
+        "feature_weight": 98,
+        "validation": 115
+      }
+    },
+    "role_binary_counts": {
+      "ae_train": {
+        "rows": 50000,
+        "normal_rows": 50000,
+        "attack_rows": 0
+      },
+      "feature_weight": {
+        "rows": 30000,
+        "normal_rows": 15000,
+        "attack_rows": 15000
+      },
+      "threshold_calibration": {
+        "rows": 15000,
+        "normal_rows": 15000,
+        "attack_rows": 0
+      },
+      "validation": {
+        "rows": 30000,
+        "normal_rows": 15000,
+        "attack_rows": 15000
+      }
+    },
+    "input_array_sha256": {
+      "ae_train": {
+        "X_ae_train.npy": "d177c6d3d67ca8e1dd227058a91dbd1b76cd4d1d7efe1f5e9fb5db76183be08b",
+        "y_ae_train.npy": "ed52823eccb8514efc835fe152145d8ebe6fc2dc0fa45a7c5a17beac6fc2c241",
+        "attack_ae_train.npy": "d2315b09572ea5f230e64a06bb7173da37828cdfd41682ab738142643b787caf",
+        "source_row_index_ae_train.npy": "9aaa88ced6b70235af12e1eb3482d603a41758acaff3067b6481b17f0f78e67a"
+      },
+      "feature_weight": {
+        "X_feature_weight.npy": "7a1354ced554a1e94cf89d2243263897b2f288d22969b4932bd2f8205738a0cf",
+        "y_feature_weight.npy": "175e8804da2588edbd74942b57f0183212cb000064997b4e753a16260e446271",
+        "attack_feature_weight.npy": "d47bef32794ef6a07bc0af26d70251c6515cd1513d01694e7000bfc50e3d3851",
+        "source_row_index_feature_weight.npy": "77bc3b440d1477394b8de01a82b79af1b6d9dd18c3c8c1bf2ab16d57b2ed77da"
+      },
+      "threshold_calibration": {
+        "X_threshold_calibration.npy": "aa64a60bc8a13ae0e4cf4d98e2056be80c6d3658207dd554e7ba032d4233fd54",
+        "y_threshold_calibration.npy": "1839ea36b974114ef64b8decfdb63f95b4b8f8a192bc0bfa4d4363890e0fc067",
+        "attack_threshold_calibration.npy": "a081df899a5d355333f550efb55c3227e45f1ebb0c152e4fcc9251c6cce0c717",
+        "source_row_index_threshold_calibration.npy": "27a18b4b4fde25c36368e6e9adcaf643b486433775709edef15c99a828e29cdd"
+      },
+      "validation": {
+        "X_validation.npy": "9181f2466c926e875735409fe7c0d35c6af7ceed77de5c5adc02a91396f8d0f5",
+        "y_validation.npy": "f3c51fdb1df2e5541b23f60f26253943c026ac4af80431d1b9cf8a1d6b23276b",
+        "attack_validation.npy": "b83ad6bf6b8ca4ae536cb52394658b2c099275f8b82a715219a3e36afbec5dab",
+        "source_row_index_validation.npy": "b1de7168fb70b71b40c333a7c2acabfbf50d8e60bf6e234a7954ff11b06d8592"
+      }
+    }
+  },
+  "nf_unsw_nb15_v2": {
+    "validation_raw_label_counts": {
+      "Analysis": 380,
+      "Backdoor": 331,
+      "DoS": 893,
+      "Exploits": 4921,
+      "Fuzzers": 3479,
+      "Generic": 2702,
+      "Reconnaissance": 2033,
+      "Shellcode": 223,
+      "Worms": 38
+    },
+    "labeled_role_family_counts": {
+      "analysis": {
+        "raw_labels": [
+          "Analysis"
+        ],
+        "feature_weight": 374,
+        "validation": 380
+      },
+      "backdoor": {
+        "raw_labels": [
+          "Backdoor"
+        ],
+        "feature_weight": 356,
+        "validation": 331
+      },
+      "dos": {
+        "raw_labels": [
+          "DoS"
+        ],
+        "feature_weight": 944,
+        "validation": 893
+      },
+      "exploits": {
+        "raw_labels": [
+          "Exploits"
+        ],
+        "feature_weight": 5051,
+        "validation": 4921
+      },
+      "fuzzers": {
+        "raw_labels": [
+          "Fuzzers"
+        ],
+        "feature_weight": 3501,
+        "validation": 3479
+      },
+      "generic": {
+        "raw_labels": [
+          "Generic"
+        ],
+        "feature_weight": 2478,
+        "validation": 2702
+      },
+      "reconnaissance": {
+        "raw_labels": [
+          "Reconnaissance"
+        ],
+        "feature_weight": 2003,
+        "validation": 2033
+      },
+      "shellcode": {
+        "raw_labels": [
+          "Shellcode"
+        ],
+        "feature_weight": 256,
+        "validation": 223
+      },
+      "other_archive_labels": {
+        "raw_labels": [
+          "Worms"
+        ],
+        "feature_weight": 37,
+        "validation": 38
+      }
+    },
+    "role_binary_counts": {
+      "ae_train": {
+        "rows": 50000,
+        "normal_rows": 50000,
+        "attack_rows": 0
+      },
+      "feature_weight": {
+        "rows": 30000,
+        "normal_rows": 15000,
+        "attack_rows": 15000
+      },
+      "threshold_calibration": {
+        "rows": 15000,
+        "normal_rows": 15000,
+        "attack_rows": 0
+      },
+      "validation": {
+        "rows": 30000,
+        "normal_rows": 15000,
+        "attack_rows": 15000
+      }
+    },
+    "input_array_sha256": {
+      "ae_train": {
+        "X_ae_train.npy": "ab22f4d7738bd5808ed156cfaa85910f68f19b110982e8e8e4c51a5b9fccda61",
+        "y_ae_train.npy": "ed52823eccb8514efc835fe152145d8ebe6fc2dc0fa45a7c5a17beac6fc2c241",
+        "attack_ae_train.npy": "d2315b09572ea5f230e64a06bb7173da37828cdfd41682ab738142643b787caf",
+        "source_row_index_ae_train.npy": "b8a8283cbadc0fcf04843894b8177eb3f666821f40ba34b25eeb79b7e7fd8956"
+      },
+      "feature_weight": {
+        "X_feature_weight.npy": "bbe5c00cc2d42b0dcb98b5016592b7dfc8f748f7a4de2a5e3d7a6eda7b2f585a",
+        "y_feature_weight.npy": "916133c89f0acb785e01577f9c5a0afacf6a2eff2aa3f3f1fe17d543c367ec27",
+        "attack_feature_weight.npy": "10d4fc2c98c9e1e5a3fb2f29a4baa98a1458609cad2e9bd462a23f1fe9c88653",
+        "source_row_index_feature_weight.npy": "773b173ec9835dbb782d9f4de7a4a8f23330ac02b7b79109bdb277aee6173dc3"
+      },
+      "threshold_calibration": {
+        "X_threshold_calibration.npy": "fd6db0f0e2e2a31a0b64625d0bcfb96798f778ce513f6ff59d0a94dc1963593f",
+        "y_threshold_calibration.npy": "1839ea36b974114ef64b8decfdb63f95b4b8f8a192bc0bfa4d4363890e0fc067",
+        "attack_threshold_calibration.npy": "a081df899a5d355333f550efb55c3227e45f1ebb0c152e4fcc9251c6cce0c717",
+        "source_row_index_threshold_calibration.npy": "b0d013ed202aff21245fb0e7eb4703c4cb0d7a7c91fdece4c7b4f4f795638e51"
+      },
+      "validation": {
+        "X_validation.npy": "e06a1e2635ed1b25c04e70eed313cc82a5e7c6eb9a4588e7307535b1d81fe62b",
+        "y_validation.npy": "775e441f612f9c81f0bb29e8701dad4da912f3a8bb78a189bb11e5a6f75851cb",
+        "attack_validation.npy": "85cb05df7d04b0904e39af31c06eaf3eed78c8cb2cf5dab7f7f84868d7632d7c",
+        "source_row_index_validation.npy": "3d4f9be50a992006bac19b83cd863e7a30fe82dcf68b36026504948024c9fd56"
+      }
+    }
+  }
+}

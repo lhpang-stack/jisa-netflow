@@ -1,0 +1,19 @@
+\begin{table}[tbp]
+\centering
+\caption{Post-review comparisons on the four original balanced test partitions. Entries are mean within-seed differences in attack recall, in percentage points, at each model's frozen nominal-1\% threshold. Uniform gives each group equal mass; Shuffled permutes the observed group weights. The random-support column compares independently development-selected pipelines. The supplement gives achieved FPRs, fixed-budget comparisons, and all five seed differences.}
+\label{tab:matched-controls}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+& \multicolumn{3}{c}{GC-FIW minus} & Hard RF minus & GC-FIW minus \\
+\cmidrule(lr){2-4}
+Domain & Ordinary & Uniform & Shuffled & Random support & Score-only \\
+\midrule
+BoT & +0.34 & +0.18 & +0.24 & +0.21 & +0.25 \\
+CSE & +14.04 & +7.24 & +5.87 & +17.36 & +0.20 \\
+ToN & +5.09 & +1.02 & +3.10 & +3.06 & -7.08 \\
+UNSW & +13.48 & +4.65 & +0.95 & +18.22 & +1.70 \\
+\bottomrule
+\end{tabular}
+\end{table}

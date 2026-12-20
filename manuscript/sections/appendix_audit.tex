@@ -1,0 +1,82 @@
+\appendix
+\section{Reproducibility and artifact binding}
+\label{app:audit}
+
+The confirmation was an artifact-bound evaluation, not a second development round. Table~\ref{tab:appendix-binding} condenses the existing audit trail and introduces no additional experiment, metric, or model choice.
+
+\renewcommand{\thetable}{A.\arabic{table}}
+\renewcommand{\theHtable}{A.\arabic{table}}
+\setcounter{table}{0}
+\begin{table}[H]
+\centering
+\caption{Artifact binding and permitted confirmation actions. This table describes checks applied in the historical procedure. During revision the two score archives were reconstructed byte for byte. The original artifact and data manifests remain unavailable.}
+\label{tab:appendix-binding}
+\scriptsize
+\renewcommand{\arraystretch}{0.94}
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.16\textwidth}>{\raggedright\arraybackslash}p{0.21\textwidth}>{\raggedright\arraybackslash}p{0.20\textwidth}L@{}}
+\toprule
+Object & Created from & Bound before confirmation & Permitted confirmation action \\
+\midrule
+Role membership & Source rows and 41-field pattern signatures & Row IDs, signatures, quotas, and extraction seed & Select records disjoint from all earlier roles \\
+Preprocessor & Normal AE-training records & Imputation, vocabularies, scales, and retained columns & Transform only; no fitting or vocabulary expansion \\
+Semantic importance & Isolated labeled-importance records & RF configuration, semantic mapping, ranking, and weights & Load the stored ranking and weights \\
+AE model & Normal AE-training records & Architecture, parameters, allocation, and seed & Score only; no update or candidate reselection \\
+Threshold & Normal calibration records & Nominal 1\% and 5\% FPR quantiles for each model unit & Apply unchanged; measure realized FPR \\
+Family mapping & Development-time reconciliation & CSE and ToN family names; CSE Web aggregation rule & Report frozen aggregate and family metrics \\
+Evidence record & Frozen scores and manifests & Metrics, hashes, dependencies, and Git revision & Summarize without recalibration or post-hoc exclusion \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The revision replay used the archived model configurations, seeds and development-selected allocations. Both calibration cutoffs matched for every model, as did the complete confirmation metric objects. Repacking the scores in source-row order with the original string representation reproduced both original archives (1,458,161 bytes for CSE and 1,442,650 for ToN). The corresponding digests are provided with the supplement. This verification supports row-level reanalysis even though we have no independent byte-level verification of the historical checkpoint files.
+
+\subsection{Score-blind preparation history}
+
+The first extraction attempt stopped before materialization: only 115 of 800 candidates for CSE's \emph{Brute Force -Web} label survived the label-consistency check, below the quota of 200. A source-data audit then found that the three Web sublabels were not uniquely identifiable from the 41-field patterns. They were merged into \emph{Web application}; no model score informed that revision. The second attempt also stopped before materialization because only 118 of the first 800 candidates passed family-closure checks. A full capacity audit found 407 family-closed patterns among 2,630 distinct Web patterns. The final protocol raised only this candidate-collection cap to 20,000; the family quota, models, thresholds, and extraction seed remained unchanged. The final extraction and subsequent scoring each ran once. Decisions 0059--0063 preserve this sequence; the protocol was frozen before scoring, not immutable from its first draft.
+
+\section{Allocation scope and historical comparison}
+\label{app:allocation}
+\renewcommand{\thetable}{B.\arabic{table}}
+\renewcommand{\theHtable}{B.\arabic{table}}
+\setcounter{table}{0}
+
+Equation~\ref{eq:group-share} follows from $\bar u=\sum_jq_j/d$ and $w_k=(1-\lambda)+\lambda u_k/\bar u$. For example, take two equally weighted semantic groups with widths one and four. The second group receives a fraction $(1-\lambda)4/5+\lambda/2$: 0.8 under ordinary MSE, 0.65 at $\lambda=0.5$, and 0.5 at $\lambda=1$. If its width changes to eight while the semantic weights remain fixed, the fraction at $\lambda=0.5$ becomes $25/36\approx0.6944$, not 0.65. Only the importance component is width-independent.
+
+Across the five fits, the mean share allocated through the width-dependent term was 20\%, 55\%, 60\% and 25\% in BoT, CSE, ToN and UNSW, respectively. The corresponding fraction within an individual group can be very different. In the first CSE fit ($\lambda=0.25$), the 136 retained \texttt{ICMP\_TYPE} columns occupied 136 of 452 dimensions. The ordinary component contributed 0.22566 of total loss mass and the importance component 0.00079. Thus 0.35\% of this group's final share came from the importance component.\par
+
+\begin{table}[H]
+\centering
+\caption{Development-selected GC-FIW strengths, reproduced from the archived exploratory runs. Twelve of twenty units retain an ordinary-MSE component.}
+\label{tab:selected-strengths}
+\small
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Domain & 20260827 & 20260828 & 20260829 & 20260830 & 20260831 \\
+\midrule
+BoT & 1.00 & 0.50 & 1.00 & 0.50 & 1.00 \\
+CSE & 0.25 & 1.00 & 0.25 & 0.50 & 0.25 \\
+ToN & 0.25 & 0.25 & 0.25 & 0.25 & 1.00 \\
+UNSW & 1.00 & 0.50 & 1.00 & 1.00 & 0.25 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Historical implementation comparison on the balanced exploratory track: mean recall at the nominal 1\% FPR point over five seeds. Historical FIW used per-column flooring and is retained only as an audit comparator, not a corrected baseline. These are not confirmation results.}
+\label{tab:historical-fiw}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Domain & Ordinary AE & Historical FIW & GC-FIW & Hard selection \\
+\midrule
+BoT & 0.9525 & 0.9562 & 0.9559 & 0.9539 \\
+CSE & 0.3276 & 0.4563 & 0.4681 & 0.5238 \\
+ToN & 0.2135 & 0.2630 & 0.2644 & 0.2644 \\
+UNSW & 0.6104 & 0.8404 & 0.7562 & 0.9562 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The correction is not a uniformly accuracy-improving change: GC-FIW trails historical FIW by 0.0842 in UNSW. Its purpose is to implement the stated importance allocation without per-column floor inflation. The uniform and shuffled controls in Section~\ref{sec:control-results} address the separate question of assignment.

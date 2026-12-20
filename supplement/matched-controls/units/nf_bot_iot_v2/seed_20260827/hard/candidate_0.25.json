@@ -1,0 +1,80 @@
+{
+  "checkpoint_sha256": "f9595e7cb2dcc6bcc98ee2a9143023f07c6e988506e2def720f875fe98bf8e14",
+  "development": {
+    "average_precision": 0.9940363354640802,
+    "confusion_matrix": [
+      [
+        14833,
+        167
+      ],
+      [
+        954,
+        14046
+      ]
+    ],
+    "f1": 0.961626673056516,
+    "false_negative": 954,
+    "false_positive": 167,
+    "false_positive_rate": 0.011133333333333334,
+    "mcc": 0.9265428163861766,
+    "precision": 0.9882501934848378,
+    "predicted_anomalies": 14213,
+    "recall": 0.9364,
+    "roc_auc": 0.9961136622222223,
+    "threshold": 0.03094603680074215,
+    "true_negative": 14833,
+    "true_positive": 14046
+  },
+  "hidden": [
+    128,
+    64,
+    6
+  ],
+  "indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    7,
+    9,
+    15,
+    16,
+    33,
+    35,
+    40
+  ],
+  "method": "hard",
+  "parameters": 20883,
+  "support": [
+    "L4_DST_PORT",
+    "L4_SRC_PORT",
+    "IN_BYTES",
+    "SRC_TO_DST_SECOND_BYTES",
+    "DURATION_IN",
+    "IN_PKTS",
+    "OUT_BYTES",
+    "MIN_TTL",
+    "DST_TO_SRC_SECOND_BYTES",
+    "TCP_FLAGS_BIT_2",
+    "TCP_FLAGS_BIT_4",
+    "CLIENT_TCP_FLAGS_BIT_4",
+    "OUT_PKTS"
+  ],
+  "thresholds": {
+    "1pct": 0.03094603680074215,
+    "5pct": 0.008257049135863781
+  },
+  "training": {
+    "ae_holdout_rows": 7500,
+    "ae_train_rows": 42500,
+    "best_epoch": 39,
+    "best_holdout_loss": 0.001789514225224654,
+    "epochs_completed": 47,
+    "training_seconds": 4.037051833001897
+  },
+  "value": 0.25,
+  "weights": null,
+  "width": 13
+}

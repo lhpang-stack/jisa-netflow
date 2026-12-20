@@ -1,0 +1,80 @@
+{
+  "checkpoint_sha256": "90f7468922538ae92771b3d521a5870081a0eed8d287d23d90baf80a5deb1a9c",
+  "development": {
+    "average_precision": 0.9866502813197934,
+    "confusion_matrix": [
+      [
+        14821,
+        179
+      ],
+      [
+        788,
+        14212
+      ]
+    ],
+    "f1": 0.9670987717328434,
+    "false_negative": 788,
+    "false_positive": 179,
+    "false_positive_rate": 0.011933333333333334,
+    "mcc": 0.9363053357306118,
+    "precision": 0.9875616704884997,
+    "predicted_anomalies": 14391,
+    "recall": 0.9474666666666667,
+    "roc_auc": 0.9827661777777777,
+    "threshold": 0.023621665313839912,
+    "true_negative": 14821,
+    "true_positive": 14212
+  },
+  "hidden": [
+    128,
+    64,
+    6
+  ],
+  "indices": [
+    3,
+    4,
+    6,
+    7,
+    9,
+    20,
+    21,
+    23,
+    24,
+    26,
+    37,
+    39,
+    44
+  ],
+  "method": "random_support_3",
+  "parameters": 20883,
+  "support": [
+    "NUM_PKTS_128_TO_256_BYTES",
+    "MIN_TTL",
+    "SERVER_TCP_FLAGS_BIT_3",
+    "CLIENT_TCP_FLAGS_BIT_1",
+    "DURATION_IN",
+    "SRC_TO_DST_AVG_THROUGHPUT",
+    "NUM_PKTS_512_TO_1024_BYTES",
+    "OUT_BYTES",
+    "RETRANSMITTED_OUT_PKTS",
+    "IN_PKTS",
+    "CLIENT_TCP_FLAGS_BIT_3",
+    "NUM_PKTS_UP_TO_128_BYTES",
+    "FLOW_DURATION_MILLISECONDS"
+  ],
+  "thresholds": {
+    "1pct": 0.023621665313839912,
+    "5pct": 0.004623622167855501
+  },
+  "training": {
+    "ae_holdout_rows": 7500,
+    "ae_train_rows": 42500,
+    "best_epoch": 39,
+    "best_holdout_loss": 0.003008931378337244,
+    "epochs_completed": 47,
+    "training_seconds": 4.722783084027469
+  },
+  "value": 0.25,
+  "weights": null,
+  "width": 13
+}

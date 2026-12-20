@@ -1,0 +1,1181 @@
+{
+  "domain": "nf_bot_iot_v2",
+  "seed": 20260827,
+  "role": "test_natural",
+  "normal_frequency_available": false,
+  "source_row_id_sha256": "4189cd1fa18266122315dc9dd3a1bd83aae558ddaf9b48050207e2cd3b996cf7",
+  "models": {
+    "ordinary": {
+      "score_origin": "post-review replay of archived fit decisions",
+      "all_checked_historical_summaries_exact": true,
+      "historical_cutoff_recovery": {
+        "fixed_fpr_1pct": true,
+        "fixed_fpr_5pct": true
+      },
+      "thresholds": {
+        "1pct": 0.006781186442822218,
+        "5pct": 0.002295787911862135
+      },
+      "normal_tail": {
+        "normal_records": 358,
+        "unique_observed_signatures": 346,
+        "sum_of_weights": {
+          "role_records": 358.0,
+          "equal_observed_signatures": 346.0
+        },
+        "tail": [
+          {
+            "calibration_quantile": 0.5,
+            "cutoff": 4.1421637433813885e-05,
+            "calibration_survival": 0.5,
+            "survival": {
+              "role_records": 0.5307262569832403,
+              "equal_observed_signatures": 0.5375722543352601
+            }
+          },
+          {
+            "calibration_quantile": 0.75,
+            "cutoff": 0.00015420436102431267,
+            "calibration_survival": 0.25,
+            "survival": {
+              "role_records": 0.23184357541899442,
+              "equal_observed_signatures": 0.2398843930635838
+            }
+          },
+          {
+            "calibration_quantile": 0.9,
+            "cutoff": 0.0008548210025765002,
+            "calibration_survival": 0.1,
+            "survival": {
+              "role_records": 0.08379888268156424,
+              "equal_observed_signatures": 0.08670520231213873
+            }
+          },
+          {
+            "calibration_quantile": 0.925,
+            "cutoff": 0.0013103060191497207,
+            "calibration_survival": 0.075,
+            "survival": {
+              "role_records": 0.06983240223463687,
+              "equal_observed_signatures": 0.07225433526011561
+            }
+          },
+          {
+            "calibration_quantile": 0.95,
+            "cutoff": 0.002295787911862135,
+            "calibration_survival": 0.05,
+            "survival": {
+              "role_records": 0.05307262569832402,
+              "equal_observed_signatures": 0.05491329479768786
+            }
+          },
+          {
+            "calibration_quantile": 0.975,
+            "cutoff": 0.00417090579867363,
+            "calibration_survival": 0.025,
+            "survival": {
+              "role_records": 0.019553072625698324,
+              "equal_observed_signatures": 0.02023121387283237
+            }
+          },
+          {
+            "calibration_quantile": 0.985,
+            "cutoff": 0.005060562398284674,
+            "calibration_survival": 0.015,
+            "survival": {
+              "role_records": 0.01675977653631285,
+              "equal_observed_signatures": 0.017341040462427744
+            }
+          },
+          {
+            "calibration_quantile": 0.99,
+            "cutoff": 0.006781186442822218,
+            "calibration_survival": 0.01,
+            "survival": {
+              "role_records": 0.01675977653631285,
+              "equal_observed_signatures": 0.017341040462427744
+            }
+          },
+          {
+            "calibration_quantile": 0.9925,
+            "cutoff": 0.009349489584565163,
+            "calibration_survival": 0.007533333333333334,
+            "survival": {
+              "role_records": 0.0111731843575419,
+              "equal_observed_signatures": 0.011560693641618497
+            }
+          },
+          {
+            "calibration_quantile": 0.995,
+            "cutoff": 0.016489457339048386,
+            "calibration_survival": 0.005,
+            "survival": {
+              "role_records": 0.00558659217877095,
+              "equal_observed_signatures": 0.005780346820809248
+            }
+          },
+          {
+            "calibration_quantile": 0.9975,
+            "cutoff": 0.027847278863191605,
+            "calibration_survival": 0.002533333333333333,
+            "survival": {
+              "role_records": 0.002793296089385475,
+              "equal_observed_signatures": 0.002890173410404624
+            }
+          },
+          {
+            "calibration_quantile": 0.999,
+            "cutoff": 0.06162634864449501,
+            "calibration_survival": 0.001,
+            "survival": {
+              "role_records": 0.0,
+              "equal_observed_signatures": 0.0
+            }
+          }
+        ]
+      },
+      "by_cohort": {
+        "all": {
+          "normal_retained": 358,
+          "normal_eligible": 358,
+          "attack_retained": 99642,
+          "attack_eligible": 99642,
+          "families": {
+            "DDoS": {
+              "eligible": 48295,
+              "retained": 48295,
+              "recall_1pct": 0.9823584221969148
+            },
+            "DoS": {
+              "eligible": 44257,
+              "retained": 44257,
+              "recall_1pct": 0.9998644282260434
+            },
+            "Reconnaissance": {
+              "eligible": 6962,
+              "retained": 6962,
+              "recall_1pct": 0.5030163746049986
+            },
+            "Theft": {
+              "eligible": 128,
+              "retained": 128,
+              "recall_1pct": 0.4765625
+            }
+          },
+          "fixed": {
+            "1pct": {
+              "fp": 6,
+              "tn": 352,
+              "tp": 95257,
+              "fn": 4385,
+              "fpr": 0.01675977653631285,
+              "recall": 0.9559924529816743
+            },
+            "5pct": {
+              "fp": 19,
+              "tn": 339,
+              "tp": 95619,
+              "fn": 4023,
+              "fpr": 0.05307262569832402,
+              "recall": 0.9596254591437345
+            }
+          },
+          "macro_1pct_over_represented_families": 0.7404504312569892,
+          "families_represented": 4,
+          "common_fpr_diagnostic": [
+            {
+              "budget": 0.001,
+              "achieved": 0.0,
+              "recall": 0.5714156680917686
+            },
+            {
+              "budget": 0.0025,
+              "achieved": 0.0,
+              "recall": 0.5714156680917686
+            },
+            {
+              "budget": 0.005,
+              "achieved": 0.002793296089385475,
+              "recall": 0.575731117400293
+            },
+            {
+              "budget": 0.0075,
+              "achieved": 0.00558659217877095,
+              "recall": 0.9517271833162723
+            },
+            {
+              "budget": 0.01,
+              "achieved": 0.008379888268156424,
+              "recall": 0.9518074707452681
+            },
+            {
+              "budget": 0.02,
+              "achieved": 0.019553072625698324,
+              "recall": 0.9576985608478352
+            },
+            {
+              "budget": 0.05,
+              "achieved": 0.04748603351955307,
+              "recall": 0.9590534112121395
+            }
+          ],
+          "standardized_pauc_0_01": 0.8695884873867368
+        },
+        "full_input_novel": {
+          "normal_retained": 356,
+          "normal_eligible": 358,
+          "attack_retained": 99642,
+          "attack_eligible": 99642,
+          "families": {
+            "DDoS": {
+              "eligible": 48295,
+              "retained": 48295,
+              "recall_1pct": 0.9823584221969148
+            },
+            "DoS": {
+              "eligible": 44257,
+              "retained": 44257,
+              "recall_1pct": 0.9998644282260434
+            },
+            "Reconnaissance": {
+              "eligible": 6962,
+              "retained": 6962,
+              "recall_1pct": 0.5030163746049986
+            },
+            "Theft": {
+              "eligible": 128,
+              "retained": 128,
+              "recall_1pct": 0.4765625
+            }
+          },
+          "fixed": {
+            "1pct": {
+              "fp": 6,
+              "tn": 350,
+              "tp": 95257,
+              "fn": 4385,
+              "fpr": 0.016853932584269662,
+              "recall": 0.9559924529816743
+            },
+            "5pct": {
+              "fp": 19,
+              "tn": 337,
+              "tp": 95619,
+              "fn": 4023,
+              "fpr": 0.05337078651685393,
+              "recall": 0.9596254591437345
+            }
+          },
+          "macro_1pct_over_represented_families": 0.7404504312569892,
+          "families_represented": 4,
+          "common_fpr_diagnostic": [
+            {
+              "budget": 0.001,
+              "achieved": 0.0,
+              "recall": 0.5714156680917686
+            },
+            {
+              "budget": 0.0025,
+              "achieved": 0.0,
+              "recall": 0.5714156680917686
+            },
+            {
+              "budget": 0.005,
+              "achieved": 0.0028089887640449437,
+              "recall": 0.575731117400293
+            },
+            {
+              "budget": 0.0075,
+              "achieved": 0.0056179775280898875,
+              "recall": 0.9517271833162723
+            },
+            {
+              "budget": 0.01,
+              "achieved": 0.008426966292134831,
+              "recall": 0.9518074707452681
+            },
+            {
+              "budget": 0.02,
+              "achieved": 0.019662921348314606,
+              "recall": 0.9576985608478352
+            },
+            {
+              "budget": 0.05,
+              "achieved": 0.047752808988764044,
+              "recall": 0.9590534112121395
+            }
+          ],
+          "standardized_pauc_0_01": 0.868991890975338
+        },
+        "common_novel": {
+          "normal_retained": 356,
+          "normal_eligible": 358,
+          "attack_retained": 99642,
+          "attack_eligible": 99642,
+          "families": {
+            "DDoS": {
+              "eligible": 48295,
+              "retained": 48295,
+              "recall_1pct": 0.9823584221969148
+            },
+            "DoS": {
+              "eligible": 44257,
+              "retained": 44257,
+              "recall_1pct": 0.9998644282260434
+            },
+            "Reconnaissance": {
+              "eligible": 6962,
+              "retained": 6962,
+              "recall_1pct": 0.5030163746049986
+            },
+            "Theft": {
+              "eligible": 128,
+              "retained": 128,
+              "recall_1pct": 0.4765625
+            }
+          },
+          "fixed": {
+            "1pct": {
+              "fp": 6,
+              "tn": 350,
+              "tp": 95257,
+              "fn": 4385,
+              "fpr": 0.016853932584269662,
+              "recall": 0.9559924529816743
+            },
+            "5pct": {
+              "fp": 19,
+              "tn": 337,
+              "tp": 95619,
+              "fn": 4023,
+              "fpr": 0.05337078651685393,
+              "recall": 0.9596254591437345
+            }
+          },
+          "macro_1pct_over_represented_families": 0.7404504312569892,
+          "families_represented": 4,
+          "common_fpr_diagnostic": [
+            {
+              "budget": 0.001,
+              "achieved": 0.0,
+              "recall": 0.5714156680917686
+            },
+            {
+              "budget": 0.0025,
+              "achieved": 0.0,
+              "recall": 0.5714156680917686
+            },
+            {
+              "budget": 0.005,
+              "achieved": 0.0028089887640449437,
+              "recall": 0.575731117400293
+            },
+            {
+              "budget": 0.0075,
+              "achieved": 0.0056179775280898875,
+              "recall": 0.9517271833162723
+            },
+            {
+              "budget": 0.01,
+              "achieved": 0.008426966292134831,
+              "recall": 0.9518074707452681
+            },
+            {
+              "budget": 0.02,
+              "achieved": 0.019662921348314606,
+              "recall": 0.9576985608478352
+            },
+            {
+              "budget": 0.05,
+              "achieved": 0.047752808988764044,
+              "recall": 0.9590534112121395
+            }
+          ],
+          "standardized_pauc_0_01": 0.868991890975338
+        }
+      }
+    },
+    "rf": {
+      "score_origin": "post-review replay of archived fit decisions",
+      "all_checked_historical_summaries_exact": true,
+      "historical_cutoff_recovery": {
+        "fixed_fpr_1pct": true,
+        "fixed_fpr_5pct": true
+      },
+      "thresholds": {
+        "1pct": 0.0385916605591774,
+        "5pct": 0.007078954949975014
+      },
+      "normal_tail": {
+        "normal_records": 358,
+        "unique_observed_signatures": 346,
+        "sum_of_weights": {
+          "role_records": 358.0,
+          "equal_observed_signatures": 346.0
+        },
+        "tail": [
+          {
+            "calibration_quantile": 0.5,
+            "cutoff": 0.00011435046326369047,
+            "calibration_survival": 0.5,
+            "survival": {
+              "role_records": 0.5251396648044693,
+              "equal_observed_signatures": 0.5317919075144508
+            }
+          },
+          {
+            "calibration_quantile": 0.75,
+            "cutoff": 0.0007142360555008054,
+            "calibration_survival": 0.25,
+            "survival": {
+              "role_records": 0.22905027932960895,
+              "equal_observed_signatures": 0.23699421965317918
+            }
+          },
+          {
+            "calibration_quantile": 0.9,
+            "cutoff": 0.0030240570195019245,
+            "calibration_survival": 0.1,
+            "survival": {
+              "role_records": 0.09497206703910614,
+              "equal_observed_signatures": 0.09826589595375723
+            }
+          },
+          {
+            "calibration_quantile": 0.925,
+            "cutoff": 0.00452573923394084,
+            "calibration_survival": 0.075,
+            "survival": {
+              "role_records": 0.07262569832402235,
+              "equal_observed_signatures": 0.07514450867052024
+            }
+          },
+          {
+            "calibration_quantile": 0.95,
+            "cutoff": 0.007078954949975014,
+            "calibration_survival": 0.05,
+            "survival": {
+              "role_records": 0.055865921787709494,
+              "equal_observed_signatures": 0.057803468208092484
+            }
+          },
+          {
+            "calibration_quantile": 0.975,
+            "cutoff": 0.011974746361374855,
+            "calibration_survival": 0.025,
+            "survival": {
+              "role_records": 0.030726256983240222,
+              "equal_observed_signatures": 0.031791907514450865
+            }
+          },
+          {
+            "calibration_quantile": 0.985,
+            "cutoff": 0.02713276632130146,
+            "calibration_survival": 0.015,
+            "survival": {
+              "role_records": 0.0223463687150838,
+              "equal_observed_signatures": 0.023121387283236993
+            }
+          },
+          {
+            "calibration_quantile": 0.99,
+            "cutoff": 0.0385916605591774,
+            "calibration_survival": 0.01,
+            "survival": {
+              "role_records": 0.013966480446927373,
+              "equal_observed_signatures": 0.014450867052023121
+            }
+          },
+          {
+            "calibration_quantile": 0.9925,
+            "cutoff": 0.054313838481903076,
+            "calibration_survival": 0.007533333333333334,
+            "survival": {
+              "role_records": 0.008379888268156424,
+              "equal_observed_signatures": 0.008670520231213872
+            }
+          },
+          {
+            "calibration_quantile": 0.995,
+            "cutoff": 0.09087585657835007,
+            "calibration_survival": 0.005,
+            "survival": {
+              "role_records": 0.002793296089385475,
+              "equal_observed_signatures": 0.002890173410404624
+            }
+          },
+          {
+            "calibration_quantile": 0.9975,
+            "cutoff": 0.15629255771636963,
+            "calibration_survival": 0.002533333333333333,
+            "survival": {
+              "role_records": 0.002793296089385475,
+              "equal_observed_signatures": 0.002890173410404624
+            }
+          },
+          {
+            "calibration_quantile": 0.999,
+            "cutoff": 0.30067047476768494,
+            "calibration_survival": 0.001,
+            "survival": {
+              "role_records": 0.0,
+              "equal_observed_signatures": 0.0
+            }
+          }
+        ]
+      },
+      "by_cohort": {
+        "all": {
+          "normal_retained": 358,
+          "normal_eligible": 358,
+          "attack_retained": 99642,
+          "attack_eligible": 99642,
+          "families": {
+            "DDoS": {
+              "eligible": 48295,
+              "retained": 48295,
+              "recall_1pct": 0.9831038409773268
+            },
+            "DoS": {
+              "eligible": 44257,
+              "retained": 44257,
+              "recall_1pct": 0.9998644282260434
+            },
+            "Reconnaissance": {
+              "eligible": 6962,
+              "retained": 6962,
+              "recall_1pct": 0.5211146222349899
+            },
+            "Theft": {
+              "eligible": 128,
+              "retained": 128,
+              "recall_1pct": 1.0
+            }
+          },
+          "fixed": {
+            "1pct": {
+              "fp": 5,
+              "tn": 353,
+              "tp": 95486,
+              "fn": 4156,
+              "fpr": 0.013966480446927373,
+              "recall": 0.9582906806366793
+            },
+            "5pct": {
+              "fp": 20,
+              "tn": 338,
+              "tp": 99037,
+              "fn": 605,
+              "fpr": 0.055865921787709494,
+              "recall": 0.9939282631821923
+            }
+          },
+          "macro_1pct_over_represented_families": 0.8760207228595901,
+          "families_represented": 4,
+          "common_fpr_diagnostic": [
+            {
+              "budget": 0.001,
+              "achieved": 0.0,
+              "recall": 0.8698038979546777
+            },
+            {
+              "budget": 0.0025,
+              "achieved": 0.0,
+              "recall": 0.8698038979546777
+            },
+            {
+              "budget": 0.005,
+              "achieved": 0.002793296089385475,
+              "recall": 0.9513859617430401
+            },
+            {
+              "budget": 0.0075,
+              "achieved": 0.00558659217877095,
+              "recall": 0.9561630637682905
+            },
+            {
+              "budget": 0.01,
+              "achieved": 0.008379888268156424,
+              "recall": 0.9580598542783164
+            },
+            {
+              "budget": 0.02,
+              "achieved": 0.019553072625698324,
+              "recall": 0.9608598783645451
+            },
+            {
+              "budget": 0.05,
+              "achieved": 0.04748603351955307,
+              "recall": 0.990355472591879
+            }
+          ],
+          "standardized_pauc_0_01": 0.9653333200847017
+        },
+        "full_input_novel": {
+          "normal_retained": 356,
+          "normal_eligible": 358,
+          "attack_retained": 99642,
+          "attack_eligible": 99642,
+          "families": {
+            "DDoS": {
+              "eligible": 48295,
+              "retained": 48295,
+              "recall_1pct": 0.9831038409773268
+            },
+            "DoS": {
+              "eligible": 44257,
+              "retained": 44257,
+              "recall_1pct": 0.9998644282260434
+            },
+            "Reconnaissance": {
+              "eligible": 6962,
+              "retained": 6962,
+              "recall_1pct": 0.5211146222349899
+            },
+            "Theft": {
+              "eligible": 128,
+              "retained": 128,
+              "recall_1pct": 1.0
+            }
+          },
+          "fixed": {
+            "1pct": {
+              "fp": 5,
+              "tn": 351,
+              "tp": 95486,
+              "fn": 4156,
+              "fpr": 0.014044943820224719,
+              "recall": 0.9582906806366793
+            },
+            "5pct": {
+              "fp": 20,
+              "tn": 336,
+              "tp": 99037,
+              "fn": 605,
+              "fpr": 0.056179775280898875,
+              "recall": 0.9939282631821923
+            }
+          },
+          "macro_1pct_over_represented_families": 0.8760207228595901,
+          "families_represented": 4,
+          "common_fpr_diagnostic": [
+            {
+              "budget": 0.001,
+              "achieved": 0.0,
+              "recall": 0.8698038979546777
+            },
+            {
+              "budget": 0.0025,
+              "achieved": 0.0,
+              "recall": 0.8698038979546777
+            },
+            {
+              "budget": 0.005,
+              "achieved": 0.0028089887640449437,
+              "recall": 0.9513859617430401
+            },
+            {
+              "budget": 0.0075,
+              "achieved": 0.0056179775280898875,
+              "recall": 0.9561630637682905
+            },
+            {
+              "budget": 0.01,
+              "achieved": 0.008426966292134831,
+              "recall": 0.9580598542783164
+            },
+            {
+              "budget": 0.02,
+              "achieved": 0.019662921348314606,
+              "recall": 0.9608598783645451
+            },
+            {
+              "budget": 0.05,
+              "achieved": 0.047752808988764044,
+              "recall": 0.990355472591879
+            }
+          ],
+          "standardized_pauc_0_01": 0.9652569648610843
+        },
+        "common_novel": {
+          "normal_retained": 356,
+          "normal_eligible": 358,
+          "attack_retained": 99642,
+          "attack_eligible": 99642,
+          "families": {
+            "DDoS": {
+              "eligible": 48295,
+              "retained": 48295,
+              "recall_1pct": 0.9831038409773268
+            },
+            "DoS": {
+              "eligible": 44257,
+              "retained": 44257,
+              "recall_1pct": 0.9998644282260434
+            },
+            "Reconnaissance": {
+              "eligible": 6962,
+              "retained": 6962,
+              "recall_1pct": 0.5211146222349899
+            },
+            "Theft": {
+              "eligible": 128,
+              "retained": 128,
+              "recall_1pct": 1.0
+            }
+          },
+          "fixed": {
+            "1pct": {
+              "fp": 5,
+              "tn": 351,
+              "tp": 95486,
+              "fn": 4156,
+              "fpr": 0.014044943820224719,
+              "recall": 0.9582906806366793
+            },
+            "5pct": {
+              "fp": 20,
+              "tn": 336,
+              "tp": 99037,
+              "fn": 605,
+              "fpr": 0.056179775280898875,
+              "recall": 0.9939282631821923
+            }
+          },
+          "macro_1pct_over_represented_families": 0.8760207228595901,
+          "families_represented": 4,
+          "common_fpr_diagnostic": [
+            {
+              "budget": 0.001,
+              "achieved": 0.0,
+              "recall": 0.8698038979546777
+            },
+            {
+              "budget": 0.0025,
+              "achieved": 0.0,
+              "recall": 0.8698038979546777
+            },
+            {
+              "budget": 0.005,
+              "achieved": 0.0028089887640449437,
+              "recall": 0.9513859617430401
+            },
+            {
+              "budget": 0.0075,
+              "achieved": 0.0056179775280898875,
+              "recall": 0.9561630637682905
+            },
+            {
+              "budget": 0.01,
+              "achieved": 0.008426966292134831,
+              "recall": 0.9580598542783164
+            },
+            {
+              "budget": 0.02,
+              "achieved": 0.019662921348314606,
+              "recall": 0.9608598783645451
+            },
+            {
+              "budget": 0.05,
+              "achieved": 0.047752808988764044,
+              "recall": 0.990355472591879
+            }
+          ],
+          "standardized_pauc_0_01": 0.9652569648610843
+        }
+      }
+    },
+    "hard": {
+      "score_origin": "post-review replay of archived fit decisions",
+      "all_checked_historical_summaries_exact": true,
+      "historical_cutoff_recovery": {
+        "fixed_fpr_1pct": true,
+        "fixed_fpr_5pct": true
+      },
+      "thresholds": {
+        "1pct": 0.004843028262257576,
+        "5pct": 0.0018110743258148432
+      },
+      "normal_tail": {
+        "normal_records": 358,
+        "unique_observed_signatures": 346,
+        "sum_of_weights": {
+          "role_records": 358.0,
+          "equal_observed_signatures": 346.0
+        },
+        "tail": [
+          {
+            "calibration_quantile": 0.5,
+            "cutoff": 3.2614258088869974e-05,
+            "calibration_survival": 0.5,
+            "survival": {
+              "role_records": 0.5391061452513967,
+              "equal_observed_signatures": 0.546242774566474
+            }
+          },
+          {
+            "calibration_quantile": 0.75,
+            "cutoff": 9.987936937250197e-05,
+            "calibration_survival": 0.25,
+            "survival": {
+              "role_records": 0.2346368715083799,
+              "equal_observed_signatures": 0.24277456647398843
+            }
+          },
+          {
+            "calibration_quantile": 0.9,
+            "cutoff": 0.0005640389281325042,
+            "calibration_survival": 0.1,
+            "survival": {
+              "role_records": 0.10893854748603352,
+              "equal_observed_signatures": 0.11271676300578035
+            }
+          },
+          {
+            "calibration_quantile": 0.925,
+            "cutoff": 0.0009141420014202595,
+            "calibration_survival": 0.075,
+            "survival": {
+              "role_records": 0.07541899441340782,
+              "equal_observed_signatures": 0.07803468208092486
+            }
+          },
+          {
+            "calibration_quantile": 0.95,
+            "cutoff": 0.0018110743258148432,
+            "calibration_survival": 0.05,
+            "survival": {
+              "role_records": 0.0446927374301676,
+              "equal_observed_signatures": 0.046242774566473986
+            }
+          },
+          {
+            "calibration_quantile": 0.975,
+            "cutoff": 0.003425374161452055,
+            "calibration_survival": 0.025,
+            "survival": {
+              "role_records": 0.0223463687150838,
+              "equal_observed_signatures": 0.023121387283236993
+            }
+          },
+          {
+            "calibration_quantile": 0.985,
+            "cutoff": 0.004165357910096645,
+            "calibration_survival": 0.015,
+            "survival": {
+              "role_records": 0.01675977653631285,
+              "equal_observed_signatures": 0.017341040462427744
+            }
+          },
+          {
+            "calibration_quantile": 0.99,
+            "cutoff": 0.004843028262257576,
+            "calibration_survival": 0.01,
+            "survival": {
+              "role_records": 0.0111731843575419,
+              "equal_observed_signatures": 0.011560693641618497
+            }
+          },
+          {
+            "calibration_quantile": 0.9925,
+            "cutoff": 0.00638733571395278,
+            "calibration_survival": 0.007533333333333334,
+            "survival": {
+              "role_records": 0.0111731843575419,
+              "equal_observed_signatures": 0.011560693641618497
+            }
+          },
+          {
+            "calibration_quantile": 0.995,
+            "cutoff": 0.008533068932592869,
+            "calibration_survival": 0.005,
+            "survival": {
+              "role_records": 0.002793296089385475,
+              "equal_observed_signatures": 0.002890173410404624
+            }
+          },
+          {
+            "calibration_quantile": 0.9975,
+            "cutoff": 0.014296649023890495,
+            "calibration_survival": 0.002533333333333333,
+            "survival": {
+              "role_records": 0.002793296089385475,
+              "equal_observed_signatures": 0.002890173410404624
+            }
+          },
+          {
+            "calibration_quantile": 0.999,
+            "cutoff": 0.027112385258078575,
+            "calibration_survival": 0.001,
+            "survival": {
+              "role_records": 0.002793296089385475,
+              "equal_observed_signatures": 0.002890173410404624
+            }
+          }
+        ]
+      },
+      "by_cohort": {
+        "all": {
+          "normal_retained": 358,
+          "normal_eligible": 358,
+          "attack_retained": 99642,
+          "attack_eligible": 99642,
+          "families": {
+            "DDoS": {
+              "eligible": 48295,
+              "retained": 48295,
+              "recall_1pct": 0.9825654829692515
+            },
+            "DoS": {
+              "eligible": 44257,
+              "retained": 44257,
+              "recall_1pct": 0.9998644282260434
+            },
+            "Reconnaissance": {
+              "eligible": 6962,
+              "retained": 6962,
+              "recall_1pct": 0.5126400459638035
+            },
+            "Theft": {
+              "eligible": 128,
+              "retained": 128,
+              "recall_1pct": 1.0
+            }
+          },
+          "fixed": {
+            "1pct": {
+              "fp": 4,
+              "tn": 354,
+              "tp": 95401,
+              "fn": 4241,
+              "fpr": 0.0111731843575419,
+              "recall": 0.9574376267035989
+            },
+            "5pct": {
+              "fp": 16,
+              "tn": 342,
+              "tp": 96204,
+              "fn": 3438,
+              "fpr": 0.0446927374301676,
+              "recall": 0.9654964773890528
+            }
+          },
+          "macro_1pct_over_represented_families": 0.8737674892897747,
+          "families_represented": 4,
+          "common_fpr_diagnostic": [
+            {
+              "budget": 0.001,
+              "achieved": 0.0,
+              "recall": 0.4084723309447823
+            },
+            {
+              "budget": 0.0025,
+              "achieved": 0.0,
+              "recall": 0.4084723309447823
+            },
+            {
+              "budget": 0.005,
+              "achieved": 0.002793296089385475,
+              "recall": 0.954065554685775
+            },
+            {
+              "budget": 0.0075,
+              "achieved": 0.00558659217877095,
+              "recall": 0.9541759499006444
+            },
+            {
+              "budget": 0.01,
+              "achieved": 0.008379888268156424,
+              "recall": 0.9543967403303828
+            },
+            {
+              "budget": 0.02,
+              "achieved": 0.019553072625698324,
+              "recall": 0.9580498183496919
+            },
+            {
+              "budget": 0.05,
+              "achieved": 0.04748603351955307,
+              "recall": 0.97425784307822
+            }
+          ],
+          "standardized_pauc_0_01": 0.9003767363244749
+        },
+        "hard_input_novel": {
+          "normal_retained": 356,
+          "normal_eligible": 358,
+          "attack_retained": 99642,
+          "attack_eligible": 99642,
+          "families": {
+            "DDoS": {
+              "eligible": 48295,
+              "retained": 48295,
+              "recall_1pct": 0.9825654829692515
+            },
+            "DoS": {
+              "eligible": 44257,
+              "retained": 44257,
+              "recall_1pct": 0.9998644282260434
+            },
+            "Reconnaissance": {
+              "eligible": 6962,
+              "retained": 6962,
+              "recall_1pct": 0.5126400459638035
+            },
+            "Theft": {
+              "eligible": 128,
+              "retained": 128,
+              "recall_1pct": 1.0
+            }
+          },
+          "fixed": {
+            "1pct": {
+              "fp": 4,
+              "tn": 352,
+              "tp": 95401,
+              "fn": 4241,
+              "fpr": 0.011235955056179775,
+              "recall": 0.9574376267035989
+            },
+            "5pct": {
+              "fp": 16,
+              "tn": 340,
+              "tp": 96204,
+              "fn": 3438,
+              "fpr": 0.0449438202247191,
+              "recall": 0.9654964773890528
+            }
+          },
+          "macro_1pct_over_represented_families": 0.8737674892897747,
+          "families_represented": 4,
+          "common_fpr_diagnostic": [
+            {
+              "budget": 0.001,
+              "achieved": 0.0,
+              "recall": 0.4084723309447823
+            },
+            {
+              "budget": 0.0025,
+              "achieved": 0.0,
+              "recall": 0.4084723309447823
+            },
+            {
+              "budget": 0.005,
+              "achieved": 0.0028089887640449437,
+              "recall": 0.954065554685775
+            },
+            {
+              "budget": 0.0075,
+              "achieved": 0.0056179775280898875,
+              "recall": 0.9541759499006444
+            },
+            {
+              "budget": 0.01,
+              "achieved": 0.008426966292134831,
+              "recall": 0.9543967403303828
+            },
+            {
+              "budget": 0.02,
+              "achieved": 0.019662921348314606,
+              "recall": 0.9580498183496919
+            },
+            {
+              "budget": 0.05,
+              "achieved": 0.047752808988764044,
+              "recall": 0.97425784307822
+            }
+          ],
+          "standardized_pauc_0_01": 0.8999457978256755
+        },
+        "common_novel": {
+          "normal_retained": 356,
+          "normal_eligible": 358,
+          "attack_retained": 99642,
+          "attack_eligible": 99642,
+          "families": {
+            "DDoS": {
+              "eligible": 48295,
+              "retained": 48295,
+              "recall_1pct": 0.9825654829692515
+            },
+            "DoS": {
+              "eligible": 44257,
+              "retained": 44257,
+              "recall_1pct": 0.9998644282260434
+            },
+            "Reconnaissance": {
+              "eligible": 6962,
+              "retained": 6962,
+              "recall_1pct": 0.5126400459638035
+            },
+            "Theft": {
+              "eligible": 128,
+              "retained": 128,
+              "recall_1pct": 1.0
+            }
+          },
+          "fixed": {
+            "1pct": {
+              "fp": 4,
+              "tn": 352,
+              "tp": 95401,
+              "fn": 4241,
+              "fpr": 0.011235955056179775,
+              "recall": 0.9574376267035989
+            },
+            "5pct": {
+              "fp": 16,
+              "tn": 340,
+              "tp": 96204,
+              "fn": 3438,
+              "fpr": 0.0449438202247191,
+              "recall": 0.9654964773890528
+            }
+          },
+          "macro_1pct_over_represented_families": 0.8737674892897747,
+          "families_represented": 4,
+          "common_fpr_diagnostic": [
+            {
+              "budget": 0.001,
+              "achieved": 0.0,
+              "recall": 0.4084723309447823
+            },
+            {
+              "budget": 0.0025,
+              "achieved": 0.0,
+              "recall": 0.4084723309447823
+            },
+            {
+              "budget": 0.005,
+              "achieved": 0.0028089887640449437,
+              "recall": 0.954065554685775
+            },
+            {
+              "budget": 0.0075,
+              "achieved": 0.0056179775280898875,
+              "recall": 0.9541759499006444
+            },
+            {
+              "budget": 0.01,
+              "achieved": 0.008426966292134831,
+              "recall": 0.9543967403303828
+            },
+            {
+              "budget": 0.02,
+              "achieved": 0.019662921348314606,
+              "recall": 0.9580498183496919
+            },
+            {
+              "budget": 0.05,
+              "achieved": 0.047752808988764044,
+              "recall": 0.97425784307822
+            }
+          ],
+          "standardized_pauc_0_01": 0.8999457978256755
+        }
+      }
+    }
+  },
+  "model_selection_sha256": "44c0e55d552ace7fdc73b6dfd39f0ad25e7caa6ba9be6977fb946e319a8b0e41",
+  "provenance": "historical selected fit reconstruction, per-method and per-role verification recorded"
+}
